@@ -20,7 +20,6 @@ import {
   Max,
   MaxLength,
   Min,
-  ValidateNested,
 } from 'class-validator';
 
 import {
@@ -51,7 +50,7 @@ const INFO_VALUE_SCHEMA = { type: 'string' };
 export class SessionFilterSchemaDto {
   @ApiProperty({
     description:
-      'Key of the property inside variationa_info / variationb_info, and in the same-named search_values objects',
+      'Key of the property inside variationa_info / variationb_info, and in the same-named search body objects',
   })
   name!: string;
 
@@ -286,17 +285,6 @@ export class GroupSessionsQueryDto {
   @Min(1)
   @Max(MAX_NUMBER_OF_SESSIONS)
   number_of_sessions: number = DEFAULT_NUMBER_OF_SESSIONS;
-}
-
-export class GroupSessionsBodyDto {
-  @ApiPropertyOptional({
-    type: SessionSearchValuesDto,
-    description: 'Sessions must match every provided value',
-  })
-  @IsOptional()
-  @ValidateNested()
-  @Type(() => SessionSearchValuesDto)
-  search_values?: SessionSearchValuesDto;
 }
 
 const toArray = ({ value }: { value: unknown }) =>

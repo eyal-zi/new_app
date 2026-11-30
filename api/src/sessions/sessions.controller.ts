@@ -44,7 +44,6 @@ import {
   CreateTrainingSessionFormDto,
   DeleteSessionQueryDto,
   EvaluationSessionDto,
-  GroupSessionsBodyDto,
   GroupSessionsQueryDto,
   InferenceSessionDto,
   SESSION_DETAILS_SCHEMA,
@@ -144,29 +143,37 @@ export class SessionsController {
   @HttpCode(HttpStatus.OK)
   @ApiExtension(READ_ONLY_EXTENSION, true)
   @ApiOperation({ summary: 'Get a group of sessions of any type' })
+  @ApiBody({
+    type: SessionSearchValuesDto,
+    description: 'Sessions must match every provided value',
+  })
   @ApiOkResponse({
     schema: { type: 'array', items: SESSION_DETAILS_SCHEMA },
   })
   groupSessions(
     @Query() query: GroupSessionsQueryDto,
-    @Body() { search_values }: GroupSessionsBodyDto,
+    @Body() searchValues: SessionSearchValuesDto,
   ) {
-    return this.sessions.group(query, search_values);
+    return this.sessions.group(query, searchValues);
   }
 
   @Post(':type/sessions/group')
   @HttpCode(HttpStatus.OK)
   @ApiExtension(READ_ONLY_EXTENSION, true)
   @ApiOperation({ summary: 'Get a group of sessions of a single type' })
+  @ApiBody({
+    type: SessionSearchValuesDto,
+    description: 'Sessions must match every provided value',
+  })
   @ApiOkResponse({
     schema: { type: 'array', items: SESSION_DETAILS_SCHEMA },
   })
   groupSessionsByType(
     @Param() { type }: SessionTypeParamDto,
     @Query() query: GroupSessionsQueryDto,
-    @Body() { search_values }: GroupSessionsBodyDto,
+    @Body() searchValues: SessionSearchValuesDto,
   ) {
-    return this.sessions.group(query, search_values, type);
+    return this.sessions.group(query, searchValues, type);
   }
 
   @Post('sessions/count')
@@ -195,7 +202,7 @@ export class SessionsController {
   @ApiOperation({
     summary: 'Get the extra filters available in the sessions table',
     description:
-      'Each entry is a property of variationa_info / variationb_info that search_values can filter by',
+      'Each entry is a property of variationa_info / variationb_info that the search body can filter by',
   })
   @ApiOkResponse({ type: [SessionFilterSchemaDto] })
   getFilterSchema() {

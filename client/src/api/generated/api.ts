@@ -31,7 +31,6 @@ import type {
   CreatedTrainingSessionDto,
   DeleteSessionParams,
   EvaluationSessionDto,
-  GroupSessionsBodyDto,
   GroupSessionsByTypeParams,
   GroupSessionsParams,
   InferenceSessionDto,
@@ -614,7 +613,7 @@ export const useCreateEvaluationSession = <TError = void,
  * @summary Get a group of sessions of any type
  */
 export const groupSessions = (
-    groupSessionsBodyDto: GroupSessionsBodyDto,
+    sessionSearchValuesDto: SessionSearchValuesDto,
     params?: GroupSessionsParams,
  options?: SecondParameter<typeof request>,signal?: AbortSignal
 ) => {
@@ -623,7 +622,7 @@ export const groupSessions = (
       return request<(InferenceSessionDto | TrainingSessionDto | EvaluationSessionDto)[]>(
       {url: `/sessions/group`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
-      data: groupSessionsBodyDto,
+      data: sessionSearchValuesDto,
         params, signal
     },
       options);
@@ -632,25 +631,25 @@ export const groupSessions = (
 
 
 
-export const getGroupSessionsQueryKey = (groupSessionsBodyDto?: GroupSessionsBodyDto,
+export const getGroupSessionsQueryKey = (sessionSearchValuesDto?: SessionSearchValuesDto,
     params?: GroupSessionsParams,) => {
     return [
-    'POST', `/sessions/group`, ...(params ? [params] : []), groupSessionsBodyDto
+    'POST', `/sessions/group`, ...(params ? [params] : []), sessionSearchValuesDto
     ] as const;
     }
 
 
-export const getGroupSessionsQueryOptions = <TData = Awaited<ReturnType<typeof groupSessions>>, TError = unknown>(groupSessionsBodyDto: GroupSessionsBodyDto,
+export const getGroupSessionsQueryOptions = <TData = Awaited<ReturnType<typeof groupSessions>>, TError = unknown>(sessionSearchValuesDto: SessionSearchValuesDto,
     params?: GroupSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof groupSessions>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGroupSessionsQueryKey(groupSessionsBodyDto,params);
+  const queryKey =  queryOptions?.queryKey ?? getGroupSessionsQueryKey(sessionSearchValuesDto,params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof groupSessions>>> = ({ signal }) => groupSessions(groupSessionsBodyDto,params, requestOptions, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof groupSessions>>> = ({ signal }) => groupSessions(sessionSearchValuesDto,params, requestOptions, signal);
 
 
 
@@ -665,7 +664,7 @@ export type GroupSessionsQueryError = unknown
 
 /** @summary Get a group of sessions of any type */
 export function useGroupSessions<TData = Awaited<ReturnType<typeof groupSessions>>, TError = unknown>(
- groupSessionsBodyDto: GroupSessionsBodyDto,
+ sessionSearchValuesDto: SessionSearchValuesDto,
     params: undefined |  GroupSessionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof groupSessions>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof groupSessions>>,
@@ -677,7 +676,7 @@ export function useGroupSessions<TData = Awaited<ReturnType<typeof groupSessions
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Get a group of sessions of any type */
 export function useGroupSessions<TData = Awaited<ReturnType<typeof groupSessions>>, TError = unknown>(
- groupSessionsBodyDto: GroupSessionsBodyDto,
+ sessionSearchValuesDto: SessionSearchValuesDto,
     params?: GroupSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof groupSessions>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof groupSessions>>,
@@ -689,18 +688,18 @@ export function useGroupSessions<TData = Awaited<ReturnType<typeof groupSessions
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Get a group of sessions of any type */
 export function useGroupSessions<TData = Awaited<ReturnType<typeof groupSessions>>, TError = unknown>(
- groupSessionsBodyDto: GroupSessionsBodyDto,
+ sessionSearchValuesDto: SessionSearchValuesDto,
     params?: GroupSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof groupSessions>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Get a group of sessions of any type */
 export function useGroupSessions<TData = Awaited<ReturnType<typeof groupSessions>>, TError = unknown>(
- groupSessionsBodyDto: GroupSessionsBodyDto,
+ sessionSearchValuesDto: SessionSearchValuesDto,
     params?: GroupSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof groupSessions>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGroupSessionsQueryOptions(groupSessionsBodyDto,params,options)
+  const queryOptions = getGroupSessionsQueryOptions(sessionSearchValuesDto,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -718,7 +717,7 @@ export function useGroupSessions<TData = Awaited<ReturnType<typeof groupSessions
  */
 export const groupSessionsByType = (
     type: SessionType,
-    groupSessionsBodyDto: GroupSessionsBodyDto,
+    sessionSearchValuesDto: SessionSearchValuesDto,
     params?: GroupSessionsByTypeParams,
  options?: SecondParameter<typeof request>,signal?: AbortSignal
 ) => {
@@ -727,7 +726,7 @@ export const groupSessionsByType = (
       return request<(InferenceSessionDto | TrainingSessionDto | EvaluationSessionDto)[]>(
       {url: `/${type}/sessions/group`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
-      data: groupSessionsBodyDto,
+      data: sessionSearchValuesDto,
         params, signal
     },
       options);
@@ -737,26 +736,26 @@ export const groupSessionsByType = (
 
 
 export const getGroupSessionsByTypeQueryKey = (type: SessionType,
-    groupSessionsBodyDto?: GroupSessionsBodyDto,
+    sessionSearchValuesDto?: SessionSearchValuesDto,
     params?: GroupSessionsByTypeParams,) => {
     return [
-    'POST', `/${type}/sessions/group`, ...(params ? [params] : []), groupSessionsBodyDto
+    'POST', `/${type}/sessions/group`, ...(params ? [params] : []), sessionSearchValuesDto
     ] as const;
     }
 
 
 export const getGroupSessionsByTypeQueryOptions = <TData = Awaited<ReturnType<typeof groupSessionsByType>>, TError = unknown>(type: SessionType,
-    groupSessionsBodyDto: GroupSessionsBodyDto,
+    sessionSearchValuesDto: SessionSearchValuesDto,
     params?: GroupSessionsByTypeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof groupSessionsByType>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGroupSessionsByTypeQueryKey(type,groupSessionsBodyDto,params);
+  const queryKey =  queryOptions?.queryKey ?? getGroupSessionsByTypeQueryKey(type,sessionSearchValuesDto,params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof groupSessionsByType>>> = ({ signal }) => groupSessionsByType(type,groupSessionsBodyDto,params, requestOptions, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof groupSessionsByType>>> = ({ signal }) => groupSessionsByType(type,sessionSearchValuesDto,params, requestOptions, signal);
 
 
 
@@ -772,7 +771,7 @@ export type GroupSessionsByTypeQueryError = unknown
 /** @summary Get a group of sessions of a single type */
 export function useGroupSessionsByType<TData = Awaited<ReturnType<typeof groupSessionsByType>>, TError = unknown>(
  type: SessionType,
-    groupSessionsBodyDto: GroupSessionsBodyDto,
+    sessionSearchValuesDto: SessionSearchValuesDto,
     params: undefined |  GroupSessionsByTypeParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof groupSessionsByType>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof groupSessionsByType>>,
@@ -785,7 +784,7 @@ export function useGroupSessionsByType<TData = Awaited<ReturnType<typeof groupSe
 /** @summary Get a group of sessions of a single type */
 export function useGroupSessionsByType<TData = Awaited<ReturnType<typeof groupSessionsByType>>, TError = unknown>(
  type: SessionType,
-    groupSessionsBodyDto: GroupSessionsBodyDto,
+    sessionSearchValuesDto: SessionSearchValuesDto,
     params?: GroupSessionsByTypeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof groupSessionsByType>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof groupSessionsByType>>,
@@ -798,19 +797,19 @@ export function useGroupSessionsByType<TData = Awaited<ReturnType<typeof groupSe
 /** @summary Get a group of sessions of a single type */
 export function useGroupSessionsByType<TData = Awaited<ReturnType<typeof groupSessionsByType>>, TError = unknown>(
  type: SessionType,
-    groupSessionsBodyDto: GroupSessionsBodyDto,
+    sessionSearchValuesDto: SessionSearchValuesDto,
     params?: GroupSessionsByTypeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof groupSessionsByType>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Get a group of sessions of a single type */
 export function useGroupSessionsByType<TData = Awaited<ReturnType<typeof groupSessionsByType>>, TError = unknown>(
  type: SessionType,
-    groupSessionsBodyDto: GroupSessionsBodyDto,
+    sessionSearchValuesDto: SessionSearchValuesDto,
     params?: GroupSessionsByTypeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof groupSessionsByType>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getGroupSessionsByTypeQueryOptions(type,groupSessionsBodyDto,params,options)
+  const queryOptions = getGroupSessionsByTypeQueryOptions(type,sessionSearchValuesDto,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -1021,7 +1020,7 @@ export function useCountSessionsByType<TData = Awaited<ReturnType<typeof countSe
 
 
 /**
- * Each entry is a property of variationa_info / variationb_info that search_values can filter by
+ * Each entry is a property of variationa_info / variationb_info that the search body can filter by
  * @summary Get the extra filters available in the sessions table
  */
 export const getFilterSchema = (
@@ -1069,7 +1068,7 @@ export type GetFilterSchemaQueryError = unknown
 
 
 /**
- * Each entry is a property of variationa_info / variationb_info that search_values can filter by
+ * Each entry is a property of variationa_info / variationb_info that the search body can filter by
  * @summary Get the extra filters available in the sessions table
  */
 export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSchema>>, TError = unknown>(
@@ -1083,7 +1082,7 @@ export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSc
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Each entry is a property of variationa_info / variationb_info that search_values can filter by
+ * Each entry is a property of variationa_info / variationb_info that the search body can filter by
  * @summary Get the extra filters available in the sessions table
  */
 export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSchema>>, TError = unknown>(
@@ -1097,7 +1096,7 @@ export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSc
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Each entry is a property of variationa_info / variationb_info that search_values can filter by
+ * Each entry is a property of variationa_info / variationb_info that the search body can filter by
  * @summary Get the extra filters available in the sessions table
  */
 export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSchema>>, TError = unknown>(
@@ -1105,7 +1104,7 @@ export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSc
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Each entry is a property of variationa_info / variationb_info that search_values can filter by
+ * Each entry is a property of variationa_info / variationb_info that the search body can filter by
  * @summary Get the extra filters available in the sessions table
  */
 export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSchema>>, TError = unknown>(

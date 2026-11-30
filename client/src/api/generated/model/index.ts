@@ -14,7 +14,6 @@ export * from './deleteSessionParams';
 export * from './evaluationSessionDto';
 export * from './evaluationSessionDtoVariationaInfo';
 export * from './evaluationSessionDtoVariationbInfo';
-export * from './groupSessionsBodyDto';
 export * from './groupSessionsByTypeParams';
 export * from './groupSessionsParams';
 export * from './inferenceSessionDto';
