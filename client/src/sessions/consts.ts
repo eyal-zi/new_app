@@ -108,6 +108,6 @@ export const SESSION_IMAGE_NAMES = {
 export const NO_IMAGE_LABEL = '—';
 
 export const INFO_FILTER_VARIATIONS: readonly InfoVariationConfig[] = [
-  { label: 'Variation A', field: 'variationa_info' },
-  { label: 'Variation B', field: 'variationb_info' },
+  { label: 'Variationa', field: 'variationa_info' },
+  { label: 'Variationb', field: 'variationb_info' },
 ];
