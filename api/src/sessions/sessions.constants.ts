@@ -75,7 +75,7 @@ export type SessionFilterDefinition = {
 /**
  * The extra, adjustable filters of the sessions table. They describe both the
  * properties a session's `variationa_info` / `variationb_info` may hold and
- * the properties `search_values` may filter by. Add an entry to add a filter.
+ * the properties the search body may filter by. Add an entry to add a filter.
  * Only `string` filters are supported for now: values are validated as strings
  * and matched as a case-insensitive substring.
  */

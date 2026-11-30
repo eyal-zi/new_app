@@ -98,13 +98,10 @@ export const useSessionsTable = () => {
   const groupOptions = { ...queryOptions, select: mapSessions };
   const query = useQuery(
     type
-      ? getGroupSessionsByTypeQueryOptions(
-          type,
-          { search_values: searchValues },
-          params,
-          { query: groupOptions },
-        )
-      : getGroupSessionsQueryOptions({ search_values: searchValues }, params, {
+      ? getGroupSessionsByTypeQueryOptions(type, searchValues, params, {
+          query: groupOptions,
+        })
+      : getGroupSessionsQueryOptions(searchValues, params, {
           query: groupOptions,
         }),
   );

@@ -279,10 +279,11 @@
         ],
         "requestBody": {
           "required": true,
+          "description": "Sessions must match every provided value",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/GroupSessionsBodyDto"
+                "$ref": "#/components/schemas/SessionSearchValuesDto"
               }
             }
           }
@@ -360,10 +361,11 @@
         ],
         "requestBody": {
           "required": true,
+          "description": "Sessions must match every provided value",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/GroupSessionsBodyDto"
+                "$ref": "#/components/schemas/SessionSearchValuesDto"
               }
             }
           }
@@ -494,7 +496,7 @@
     },
     "/sessions/filter-schema": {
       "get": {
-        "description": "Each entry is a property of variationa_info / variationb_info that search_values can filter by",
+        "description": "Each entry is a property of variationa_info / variationb_info that the search body can filter by",
         "operationId": "getFilterSchema",
         "parameters": [],
         "responses": {
@@ -1203,19 +1205,6 @@
           }
         }
       },
-      "GroupSessionsBodyDto": {
-        "type": "object",
-        "properties": {
-          "search_values": {
-            "description": "Sessions must match every provided value",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SessionSearchValuesDto"
-              }
-            ]
-          }
-        }
-      },
       "SessionType": {
         "type": "string",
         "enum": [
@@ -1236,7 +1225,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "description": "Key of the property inside variationa_info / variationb_info, and in the same-named search_values objects"
+            "description": "Key of the property inside variationa_info / variationb_info, and in the same-named search body objects"
           },
           "type": {
             "description": "Type of the value. Strings match case-insensitively by substring",
