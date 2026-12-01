@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 
 import { queryClient } from '@/lib/query';
 import { selectAccessToken, selectSignedOut, useSession } from '@/lib/store';
+import { AppTitle } from '@/shared/components/app-title/app-title';
 import { ColorModeToggle } from '@/shared/ui/color-mode-toggle';
 import { ConfirmationDialog } from '@/shared/ui/confirmation-dialog';
 
@@ -15,7 +16,6 @@ import {
   LayoutRoot,
   MenuButton,
   PageContent,
-  PageTitle,
 } from './layout.styles';
 import { Sidebar } from './sidebar';
 
@@ -72,7 +72,7 @@ export const Layout = () => {
           >
             <MenuIcon />
           </MenuButton>
-          <PageTitle variant="h6">Project</PageTitle>
+          <AppTitle />
           <ColorModeToggle />
           <Button color="inherit" onClick={openConfirmation}>
             Sign out

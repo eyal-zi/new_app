@@ -1,7 +1,5 @@
-import { Box, Container, IconButton, Typography } from '@mui/material';
+import { Box, Container, IconButton } from '@mui/material';
 import { styled, type Theme } from '@mui/material/styles';
-
-export const PageTitle = styled(Typography)({ flexGrow: 1 });
 
 // A full-height flex column so pages can stretch to the bottom of the view.
 const pageContentStyles = ({ theme }: { theme: Theme }) => ({
