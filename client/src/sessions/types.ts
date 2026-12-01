@@ -18,6 +18,7 @@ export interface Session {
   variationbFileUrl: string;
   createdAt: Date;
   updatedAt: Date;
+  /** Only training sessions have it. In percents, from 0 to 100. */
   progress?: number | null;
   status: SessionStatus;
 }

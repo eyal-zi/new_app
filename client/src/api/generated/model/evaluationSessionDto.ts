@@ -17,13 +17,6 @@ export interface EvaluationSessionDto {
   creation_time: string;
   /** Naive ISO-8601 timestamp in UTC (no timezone designator) */
   last_update: string;
-  /**
-     * In percents, from 0 to 100
-     * @minimum 0
-     * @maximum 100
-     * @nullable
-     */
-  progress?: number | null;
   status: SessionStatus;
   notes: string;
   /** @nullable */

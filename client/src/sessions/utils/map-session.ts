@@ -1,5 +1,9 @@
 import type { Session } from '../types';
-import { getSessionType, type SessionDetailsDto } from './get-session-type';
+import {
+  getSessionType,
+  isTrainingSession,
+  type SessionDetailsDto,
+} from './get-session-type';
 
 // Matches a trailing timezone designator: "Z" or an offset like "+02:00".
 const TIMEZONE_DESIGNATOR = /(Z|[+-]\d{2}(:?\d{2})?)$/i;
@@ -18,7 +22,7 @@ const mapSession = (dto: SessionDetailsDto): Session => ({
   variationbFileUrl: dto.variationb_file_url,
   createdAt: mapDate(dto.creation_time),
   updatedAt: mapDate(dto.last_update),
-  progress: dto.progress,
+  progress: isTrainingSession(dto) ? dto.progress : undefined,
   status: dto.status,
 });
 
