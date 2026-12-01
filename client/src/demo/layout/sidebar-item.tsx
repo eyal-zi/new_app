@@ -1,11 +1,11 @@
-import type { SvgIconComponent } from '@mui/icons-material';
-import { ListItemIcon, ListItemText } from '@mui/material';
+import { ListItemIcon, ListItemText, type SvgIconProps } from '@mui/material';
 import { type LinkProps, useMatchRoute } from '@tanstack/react-router';
+import type { ComponentType } from 'react';
 
 import { SidebarItemButton } from './sidebar-item.styles';
 
 export interface SidebarItemProps {
-  icon: SvgIconComponent;
+  icon: ComponentType<SvgIconProps>;
   label: string;
   to: LinkProps['to'];
   onNavigate?: () => void;
