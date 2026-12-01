@@ -108,7 +108,8 @@ export const SessionResultsPage = () => {
   if (!isTerminalStatus(data.status)) {
     return (
       <RunningSession
-        progress={data.progress}
+        // Only training reports progress; the others get an endless bar.
+        progress={isTrainingSession(data) ? data.progress : undefined}
         isCanceling={cancellation.isPending}
         // Not deleted: the session stays in the db, marked as canceled.
         onCancel={() =>

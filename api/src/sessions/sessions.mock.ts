@@ -26,7 +26,7 @@ export const buildMockResults = (
   id: string,
   statistics?: string[] | null,
 ): Partial<typeof sessions.$inferInsert> => {
-  const base = { status: COMPLETED_STATUS, progress: MAX_PROGRESS };
+  const base = { status: COMPLETED_STATUS };
 
   switch (type) {
     case 'evaluation':
@@ -89,6 +89,6 @@ export const buildMockResults = (
     }
 
     case 'training':
-      return base;
+      return { ...base, progress: MAX_PROGRESS };
   }
 };

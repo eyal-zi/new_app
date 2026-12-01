@@ -794,13 +794,6 @@
             "description": "Naive ISO-8601 timestamp in UTC (no timezone designator)",
             "example": "2026-11-09T12:00:00.000"
           },
-          "progress": {
-            "type": "number",
-            "nullable": true,
-            "minimum": 0,
-            "maximum": 100,
-            "description": "In percents, from 0 to 100"
-          },
           "status": {
             "allOf": [
               {
@@ -886,13 +879,6 @@
             "description": "Naive ISO-8601 timestamp in UTC (no timezone designator)",
             "example": "2026-11-09T12:00:00.000"
           },
-          "progress": {
-            "type": "number",
-            "nullable": true,
-            "minimum": 0,
-            "maximum": 100,
-            "description": "In percents, from 0 to 100"
-          },
           "status": {
             "allOf": [
               {
@@ -929,6 +915,13 @@
           },
           "s8_link": {
             "type": "string"
+          },
+          "progress": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "maximum": 100,
+            "description": "In percents, from 0 to 100"
           }
         },
         "required": [
@@ -971,13 +964,6 @@
             "type": "string",
             "description": "Naive ISO-8601 timestamp in UTC (no timezone designator)",
             "example": "2026-11-09T12:00:00.000"
-          },
-          "progress": {
-            "type": "number",
-            "nullable": true,
-            "minimum": 0,
-            "maximum": 100,
-            "description": "In percents, from 0 to 100"
           },
           "status": {
             "allOf": [

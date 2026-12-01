@@ -41,8 +41,6 @@ export const sessions = pgTable(
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),
-    // A fraction from 0 to 1.
-    progress: doublePrecision('progress'),
     status: varchar('status', { length: 32 }).notNull().default('running'),
     notes: text('notes').notNull().default(''),
     logs: text('logs'),
@@ -54,6 +52,8 @@ export const sessions = pgTable(
     // Training-only
     trainingType: text('training_type'),
     s8Link: text('s8_link'),
+    // A fraction from 0 to 1.
+    progress: doublePrecision('progress'),
     // Evaluation-only
     evaluatedImageUrl: text('evaluated_image_url'),
   },

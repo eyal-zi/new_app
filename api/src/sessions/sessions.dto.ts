@@ -87,15 +87,6 @@ export class SessionDto {
   })
   last_update!: string;
 
-  @ApiPropertyOptional({
-    type: Number,
-    nullable: true,
-    minimum: MIN_PROGRESS_PERCENT,
-    maximum: MAX_PROGRESS_PERCENT,
-    description: 'In percents, from 0 to 100',
-  })
-  progress?: number | null;
-
   @ApiProperty({ enum: API_SESSION_STATUSES, enumName: 'SessionStatus' })
   status!: (typeof API_SESSION_STATUSES)[number];
 
@@ -173,6 +164,15 @@ export class TrainingSessionDto extends SessionDto {
   training_type!: string | null;
 
   @ApiProperty() s8_link!: string;
+
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    minimum: MIN_PROGRESS_PERCENT,
+    maximum: MAX_PROGRESS_PERCENT,
+    description: 'In percents, from 0 to 100',
+  })
+  progress?: number | null;
 }
 
 export class EvaluationSessionDto extends SessionDto {
