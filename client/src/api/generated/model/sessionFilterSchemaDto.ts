@@ -7,7 +7,7 @@
 import type { SessionFilterType } from './sessionFilterType';
 
 export interface SessionFilterSchemaDto {
-  /** Key of the property inside variationa_info / variationb_info, and in the same-named search body objects */
+  /** Key of the property inside variationa_detailsu_info / variationb_detailsu_info, and in the same-named search body objects */
   name: string;
   /** Type of the value. Strings match case-insensitively by substring */
   type: SessionFilterType;

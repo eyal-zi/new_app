@@ -148,8 +148,8 @@ const createMockSession = (index: number) => {
     status,
     notes: '',
     logs: status === 'failed' ? 'Session failed unexpectedly' : null,
-    variationaInfo: variationInfo(),
-    variationbInfo: variationInfo(),
+    variationaDetailsuInfo: variationInfo(),
+    variationbDetailsuInfo: variationInfo(),
     ...createTypeSpecificFields(type, id, status),
   };
 };

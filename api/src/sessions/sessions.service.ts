@@ -71,8 +71,8 @@ const toSessionDto = (item: SessionRow): SessionDto => ({
   status: toApiStatus(item.status),
   notes: item.notes,
   logs: item.logs,
-  variationa_info: item.variationaInfo,
-  variationb_info: item.variationbInfo,
+  variationa_detailsu_info: item.variationaDetailsuInfo,
+  variationb_detailsu_info: item.variationbDetailsuInfo,
 });
 
 const toSessionDetailsDto = (item: SessionRow): SessionDetailsDto => {

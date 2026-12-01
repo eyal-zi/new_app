@@ -5,8 +5,8 @@
  * OpenAPI spec version: 1.0
  */
 import type { SessionStatus } from './sessionStatus';
-import type { TrainingSessionDtoVariationaInfo } from './trainingSessionDtoVariationaInfo';
-import type { TrainingSessionDtoVariationbInfo } from './trainingSessionDtoVariationbInfo';
+import type { TrainingSessionDtoVariationaDetailsuInfo } from './trainingSessionDtoVariationaDetailsuInfo';
+import type { TrainingSessionDtoVariationbDetailsuInfo } from './trainingSessionDtoVariationbDetailsuInfo';
 
 export interface TrainingSessionDto {
   session_id: string;
@@ -25,12 +25,12 @@ export interface TrainingSessionDto {
      * Values by property name, as listed by the filter schema (banana, strawberry), or null
      * @nullable
      */
-  variationa_info: TrainingSessionDtoVariationaInfo;
+  variationa_detailsu_info: TrainingSessionDtoVariationaDetailsuInfo;
   /**
      * Values by property name, as listed by the filter schema (banana, strawberry), or null
      * @nullable
      */
-  variationb_info: TrainingSessionDtoVariationbInfo;
+  variationb_detailsu_info: TrainingSessionDtoVariationbDetailsuInfo;
   /** @nullable */
   training_type: string | null;
   s8_link: string;

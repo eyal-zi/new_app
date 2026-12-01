@@ -1020,7 +1020,7 @@ export function useCountSessionsByType<TData = Awaited<ReturnType<typeof countSe
 
 
 /**
- * Each entry is a property of variationa_info / variationb_info that the search body can filter by
+ * Each entry is a property of variationa_detailsu_info / variationb_detailsu_info that the search body can filter by
  * @summary Get the extra filters available in the sessions table
  */
 export const getFilterSchema = (
@@ -1068,7 +1068,7 @@ export type GetFilterSchemaQueryError = unknown
 
 
 /**
- * Each entry is a property of variationa_info / variationb_info that the search body can filter by
+ * Each entry is a property of variationa_detailsu_info / variationb_detailsu_info that the search body can filter by
  * @summary Get the extra filters available in the sessions table
  */
 export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSchema>>, TError = unknown>(
@@ -1082,7 +1082,7 @@ export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSc
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Each entry is a property of variationa_info / variationb_info that the search body can filter by
+ * Each entry is a property of variationa_detailsu_info / variationb_detailsu_info that the search body can filter by
  * @summary Get the extra filters available in the sessions table
  */
 export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSchema>>, TError = unknown>(
@@ -1096,7 +1096,7 @@ export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSc
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Each entry is a property of variationa_info / variationb_info that the search body can filter by
+ * Each entry is a property of variationa_detailsu_info / variationb_detailsu_info that the search body can filter by
  * @summary Get the extra filters available in the sessions table
  */
 export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSchema>>, TError = unknown>(
@@ -1104,7 +1104,7 @@ export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSc
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Each entry is a property of variationa_info / variationb_info that the search body can filter by
+ * Each entry is a property of variationa_detailsu_info / variationb_detailsu_info that the search body can filter by
  * @summary Get the extra filters available in the sessions table
  */
 export function useGetFilterSchema<TData = Awaited<ReturnType<typeof getFilterSchema>>, TError = unknown>(

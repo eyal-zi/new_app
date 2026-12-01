@@ -25,12 +25,10 @@ import {
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
-  ApiPayloadTooLargeResponse,
   ApiTags,
   ApiUnsupportedMediaTypeResponse,
 } from '@nestjs/swagger';
 
-import { MAX_UPLOAD_BYTES } from '../files/files.constants.js';
 import type { UploadedImage } from '../files/files.service.js';
 import { READ_ONLY_EXTENSION, UPLOAD_FIELDS } from './sessions.constants.js';
 import {
@@ -58,10 +56,7 @@ import { SessionsService } from './sessions.service.js';
 type UploadedFilesByField = Record<string, UploadedImage[] | undefined>;
 
 const uploadInterceptor = (...fields: string[]) =>
-  FileFieldsInterceptor(
-    fields.map((name) => ({ name, maxCount: 1 })),
-    { limits: { fileSize: MAX_UPLOAD_BYTES } },
-  );
+  FileFieldsInterceptor(fields.map((name) => ({ name, maxCount: 1 })));
 
 @ApiTags('sessions')
 @ApiBearerAuth()
@@ -80,9 +75,6 @@ export class SessionsController {
   @ApiCreatedResponse({ type: CreatedSessionDto })
   @ApiBadRequestResponse()
   @ApiUnsupportedMediaTypeResponse()
-  @ApiPayloadTooLargeResponse({
-    description: 'An image is over the size limit',
-  })
   createInferenceSession(
     @Body() body: CreateInferenceSessionBodyDto,
     @UploadedFiles() files: UploadedFilesByField,
@@ -104,9 +96,6 @@ export class SessionsController {
   @ApiCreatedResponse({ type: CreatedTrainingSessionDto })
   @ApiBadRequestResponse()
   @ApiUnsupportedMediaTypeResponse()
-  @ApiPayloadTooLargeResponse({
-    description: 'An image is over the size limit',
-  })
   createTrainingSession(
     @Body() body: CreateTrainingSessionBodyDto,
     @UploadedFiles() files: UploadedFilesByField,
@@ -126,9 +115,6 @@ export class SessionsController {
   @ApiCreatedResponse({ type: CreatedSessionDto })
   @ApiBadRequestResponse()
   @ApiUnsupportedMediaTypeResponse()
-  @ApiPayloadTooLargeResponse({
-    description: 'An image is over the size limit',
-  })
   createEvaluationSession(
     @Body() body: CreateEvaluationSessionBodyDto,
     @UploadedFiles() files: UploadedFilesByField,
@@ -202,7 +188,7 @@ export class SessionsController {
   @ApiOperation({
     summary: 'Get the extra filters available in the sessions table',
     description:
-      'Each entry is a property of variationa_info / variationb_info that the search body can filter by',
+      'Each entry is a property of variationa_detailsu_info / variationb_detailsu_info that the search body can filter by',
   })
   @ApiOkResponse({ type: [SessionFilterSchemaDto] })
   getFilterSchema() {

@@ -1,7 +1,7 @@
 import type { InfoFilter } from '../types';
 
 export const DEFAULT_INFO_FILTER: InfoFilter = {
-  field: 'variationa_info',
+  field: 'variationa_detailsu_info',
   text: '',
 };
 export const SEARCH_DEBOUNCE_MS = 300;

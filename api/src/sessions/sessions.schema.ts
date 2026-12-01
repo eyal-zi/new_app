@@ -44,8 +44,12 @@ export const sessions = pgTable(
     status: varchar('status', { length: 32 }).notNull().default('running'),
     notes: text('notes').notNull().default(''),
     logs: text('logs'),
-    variationaInfo: jsonb('variationa_info').$type<SessionInfo>(),
-    variationbInfo: jsonb('variationb_info').$type<SessionInfo>(),
+    variationaDetailsuInfo: jsonb(
+      'variationa_detailsu_info',
+    ).$type<SessionInfo>(),
+    variationbDetailsuInfo: jsonb(
+      'variationb_detailsu_info',
+    ).$type<SessionInfo>(),
     // Inference-only
     recommendations: jsonb('recommendations').$type<SessionRecommendations[]>(),
     statistics: jsonb('statistics').$type<string[]>(),
