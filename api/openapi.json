@@ -141,9 +141,6 @@
           "400": {
             "description": ""
           },
-          "413": {
-            "description": "An image is over the size limit"
-          },
           "415": {
             "description": ""
           }
@@ -187,9 +184,6 @@
           "400": {
             "description": ""
           },
-          "413": {
-            "description": "An image is over the size limit"
-          },
           "415": {
             "description": ""
           }
@@ -232,9 +226,6 @@
           },
           "400": {
             "description": ""
-          },
-          "413": {
-            "description": "An image is over the size limit"
           },
           "415": {
             "description": ""
