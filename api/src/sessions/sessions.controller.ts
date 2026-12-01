@@ -188,7 +188,7 @@ export class SessionsController {
   @ApiOperation({
     summary: 'Get the extra filters available in the sessions table',
     description:
-      'Each entry is a property of variationa_info / variationb_info that the search body can filter by',
+      'Each entry is a property of variationa_detailsu_info / variationb_detailsu_info that the search body can filter by',
   })
   @ApiOkResponse({ type: [SessionFilterSchemaDto] })
   getFilterSchema() {

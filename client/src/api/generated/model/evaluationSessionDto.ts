@@ -4,8 +4,8 @@
  * API
  * OpenAPI spec version: 1.0
  */
-import type { EvaluationSessionDtoVariationaInfo } from './evaluationSessionDtoVariationaInfo';
-import type { EvaluationSessionDtoVariationbInfo } from './evaluationSessionDtoVariationbInfo';
+import type { EvaluationSessionDtoVariationaDetailsuInfo } from './evaluationSessionDtoVariationaDetailsuInfo';
+import type { EvaluationSessionDtoVariationbDetailsuInfo } from './evaluationSessionDtoVariationbDetailsuInfo';
 import type { SessionStatus } from './sessionStatus';
 
 export interface EvaluationSessionDto {
@@ -32,12 +32,12 @@ export interface EvaluationSessionDto {
      * Values by property name, as listed by the filter schema (banana, strawberry), or null
      * @nullable
      */
-  variationa_info: EvaluationSessionDtoVariationaInfo;
+  variationa_detailsu_info: EvaluationSessionDtoVariationaDetailsuInfo;
   /**
      * Values by property name, as listed by the filter schema (banana, strawberry), or null
      * @nullable
      */
-  variationb_info: EvaluationSessionDtoVariationbInfo;
+  variationb_detailsu_info: EvaluationSessionDtoVariationbDetailsuInfo;
   /** @nullable */
   evaluated_image_url: string | null;
 }

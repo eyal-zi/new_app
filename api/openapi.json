@@ -487,7 +487,7 @@
     },
     "/sessions/filter-schema": {
       "get": {
-        "description": "Each entry is a property of variationa_info / variationb_info that the search body can filter by",
+        "description": "Each entry is a property of variationa_detailsu_info / variationb_detailsu_info that the search body can filter by",
         "operationId": "getFilterSchema",
         "parameters": [],
         "responses": {
@@ -806,7 +806,7 @@
             "type": "string",
             "nullable": true
           },
-          "variationa_info": {
+          "variationa_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -814,7 +814,7 @@
             "nullable": true,
             "description": "Values by property name, as listed by the filter schema (banana, strawberry), or null"
           },
-          "variationb_info": {
+          "variationb_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -846,8 +846,8 @@
           "status",
           "notes",
           "logs",
-          "variationa_info",
-          "variationb_info",
+          "variationa_detailsu_info",
+          "variationb_detailsu_info",
           "recommendations",
           "statistics"
         ]
@@ -898,7 +898,7 @@
             "type": "string",
             "nullable": true
           },
-          "variationa_info": {
+          "variationa_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -906,7 +906,7 @@
             "nullable": true,
             "description": "Values by property name, as listed by the filter schema (banana, strawberry), or null"
           },
-          "variationb_info": {
+          "variationb_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -932,8 +932,8 @@
           "status",
           "notes",
           "logs",
-          "variationa_info",
-          "variationb_info",
+          "variationa_detailsu_info",
+          "variationb_detailsu_info",
           "training_type",
           "s8_link"
         ]
@@ -984,7 +984,7 @@
             "type": "string",
             "nullable": true
           },
-          "variationa_info": {
+          "variationa_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -992,7 +992,7 @@
             "nullable": true,
             "description": "Values by property name, as listed by the filter schema (banana, strawberry), or null"
           },
-          "variationb_info": {
+          "variationb_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -1015,8 +1015,8 @@
           "status",
           "notes",
           "logs",
-          "variationa_info",
-          "variationb_info",
+          "variationa_detailsu_info",
+          "variationb_detailsu_info",
           "evaluated_image_url"
         ]
       },
@@ -1180,19 +1180,19 @@
             "description": "Case-insensitive text to look for in the session status",
             "maxLength": 200
           },
-          "variationa_info": {
+          "variationa_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             },
-            "description": "Filters on variationa_info, by property name (banana, strawberry); see the filter schema endpoint for the types"
+            "description": "Filters on variationa_detailsu_info, by property name (banana, strawberry); see the filter schema endpoint for the types"
           },
-          "variationb_info": {
+          "variationb_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             },
-            "description": "Filters on variationb_info, by property name (banana, strawberry); see the filter schema endpoint for the types"
+            "description": "Filters on variationb_detailsu_info, by property name (banana, strawberry); see the filter schema endpoint for the types"
           }
         }
       },
@@ -1216,7 +1216,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "description": "Key of the property inside variationa_info / variationb_info, and in the same-named search body objects"
+            "description": "Key of the property inside variationa_detailsu_info / variationb_detailsu_info, and in the same-named search body objects"
           },
           "type": {
             "description": "Type of the value. Strings match case-insensitively by substring",
