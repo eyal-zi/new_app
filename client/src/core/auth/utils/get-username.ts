@@ -5,7 +5,7 @@ import { decodeToken } from './decode-token';
 export const getUsername = (token: string | null): string | undefined => {
   const names: unknown = decodeToken(token)?.unique_name;
 
-  // A string would be indexable too, and yield a single character.
+  // Check that this is in fact an array, since the type of `unique_name` is `unknown`. If it isn't, return undefined.
   if (!Array.isArray(names)) {
     return undefined;
   }
