@@ -30,8 +30,8 @@ export class SessionsRepository {
       session_id,
       session_owner,
       status,
-      variationa_info,
-      variationb_info,
+      variationa_detailsu_info,
+      variationb_detailsu_info,
     } = searchValues ?? {};
 
     const contains = (column: SQL, value?: string) => {
@@ -51,8 +51,14 @@ export class SessionsRepository {
       contains(sql`${sessions.id}::text`, session_id),
       contains(sql`${sessions.owner}`, session_owner),
       contains(sql`${sessions.status}`, status),
-      ...infoMatches(sql`${sessions.variationaInfo}`, variationa_info),
-      ...infoMatches(sql`${sessions.variationbInfo}`, variationb_info),
+      ...infoMatches(
+        sql`${sessions.variationaDetailsuInfo}`,
+        variationa_detailsu_info,
+      ),
+      ...infoMatches(
+        sql`${sessions.variationbDetailsuInfo}`,
+        variationb_detailsu_info,
+      ),
     );
   }
 

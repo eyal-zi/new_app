@@ -65,7 +65,7 @@ export const SESSION_FILTER_TYPES = ['string'] as const;
 export type SessionFilterType = (typeof SESSION_FILTER_TYPES)[number];
 
 export type SessionFilterDefinition = {
-  /** Key inside `variationa_info` / `variationb_info`. */
+  /** Key inside `variationa_detailsu_info` / `variationb_detailsu_info`. */
   name: string;
   type: SessionFilterType;
   /** Label shown for the filter in the sessions table. */
@@ -74,7 +74,7 @@ export type SessionFilterDefinition = {
 
 /**
  * The extra, adjustable filters of the sessions table. They describe both the
- * properties a session's `variationa_info` / `variationb_info` may hold and
+ * properties a session's `variationa_detailsu_info` / `variationb_detailsu_info` may hold and
  * the properties the search body may filter by. Add an entry to add a filter.
  * Only `string` filters are supported for now: values are validated as strings
  * and matched as a case-insensitive substring.

@@ -50,7 +50,7 @@ export type SessionActionHandler = (
 // The search fields that hold variation info filters, set from the info filter bar.
 export type InfoSearchField = keyof Pick<
   SessionSearchValuesDto,
-  'variationa_info' | 'variationb_info'
+  'variationa_detailsu_info' | 'variationb_detailsu_info'
 >;
 
 // Status has its own dropdown and the info fields have their own bar, so none
