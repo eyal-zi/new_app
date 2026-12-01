@@ -2,6 +2,9 @@
 // packages, no app aliases or UI modules.
 import type { Accept } from 'react-dropzone';
 
+/** Shown in the header and, through vite.config.ts, as the tab title. */
+export const APP_NAME = 'Projectname';
+
 export const REQUEST_TIMEOUT_MS = 15_000;
 /** Uploads can be large and slow, so they get a longer timeout. */
 export const UPLOAD_REQUEST_TIMEOUT_MS = 5 * 60_000;

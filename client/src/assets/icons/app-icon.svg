@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Used as both the header icon and the favicon. A standalone file can't
+       read theme tokens, so the fill repeats the light primary color. -->
+  <rect width="32" height="32" rx="8" fill="#5b5bd6" />
+  <path d="M5 25l7.5-10 5 6.5 3-3.5L27 25z" fill="#fff" />
+  <path d="M22 5l1.5 3.5L27 10l-3.5 1.5L22 15l-1.5-3.5L17 10l3.5-1.5z" fill="#fff" />
+</svg>

@@ -1,9 +1,10 @@
-import type { SvgIconComponent } from '@mui/icons-material';
-import AssessmentIcon from '@mui/icons-material/Assessment';
-import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
-import PsychologyIcon from '@mui/icons-material/Psychology';
+import type { SvgIconProps } from '@mui/material';
+import type { ComponentType } from 'react';
 
 import { SessionType } from '@/api/generated/model';
+import { EvaluationIcon } from '@/assets/icons/evaluation-icon';
+import { InferenceIcon } from '@/assets/icons/inference-icon';
+import { TrainingIcon } from '@/assets/icons/training-icon';
 
 // Everything the app shows per session type lives here, so features read it
 // from one place instead of from each other. Each map is keyed by the
@@ -31,8 +32,11 @@ export const SESSION_TYPE_PATHS = {
   evaluation: `/${SessionType.evaluation}`,
 } as const satisfies Record<SessionType, `/${string}`>;
 
-export const SESSION_TYPE_ICONS: Record<SessionType, SvgIconComponent> = {
-  training: ModelTrainingIcon,
-  inference: PsychologyIcon,
-  evaluation: AssessmentIcon,
+export const SESSION_TYPE_ICONS: Record<
+  SessionType,
+  ComponentType<SvgIconProps>
+> = {
+  training: TrainingIcon,
+  inference: InferenceIcon,
+  evaluation: EvaluationIcon,
 };
