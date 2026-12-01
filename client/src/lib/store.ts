@@ -11,6 +11,6 @@ export const selectAccessToken = (state: SessionSlice) => state.accessToken;
 export const useSession = create<SessionSlice>()(
   persist(createSessionSlice, {
     name: SESSION_STORAGE_KEY,
-    partialize: ({ accessToken, tokenStage }) => ({ accessToken, tokenStage }),
+    partialize: ({ accessToken }) => ({ accessToken }),
   }),
 );

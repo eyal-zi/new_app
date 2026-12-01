@@ -6,8 +6,10 @@ import {
   redirect,
 } from '@tanstack/react-router';
 
+import { LOGIN_PATH, UNAUTHORIZED_PATH } from '@/core/auth/consts';
 import { requireSession } from '@/core/auth/require-session';
 import { SessionGate } from '@/core/auth/session-gate';
+import { LoginPage } from '@/core/pages/login-page';
 import { NotFoundPage } from '@/core/pages/not-found-page';
 import { SigningIn } from '@/core/pages/signing-in';
 import { UnauthorizedRoute } from '@/core/pages/unauthorized-route';
@@ -47,8 +49,14 @@ const root = createRootRoute({
 
 const unauthorizedRoute = createRoute({
   getParentRoute: () => root,
-  path: '/unauthorized',
+  path: UNAUTHORIZED_PATH,
   component: UnauthorizedRoute,
+});
+
+const loginRoute = createRoute({
+  getParentRoute: () => root,
+  path: LOGIN_PATH,
+  component: LoginPage,
 });
 
 // Replace these demo routes with your project pages. Root authentication applies to all of them.
@@ -109,6 +117,7 @@ const results = createRoute({
 export const createAppRouter = () =>
   createRouter({
     routeTree: root.addChildren([
+      loginRoute,
       unauthorizedRoute,
       layoutRoute.addChildren([
         index,

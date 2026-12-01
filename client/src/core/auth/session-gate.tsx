@@ -1,27 +1,42 @@
+import { useRouter } from '@tanstack/react-router';
 import { useEffect } from 'react';
 
-import { selectSignedOut, useSession } from '@/lib/store';
+import { selectAccessToken, selectSignedOut, useSession } from '@/lib/store';
 
 import { SigningIn } from '../pages/signing-in';
-import { ensureSession } from './auth';
-
-const selectAuthenticated = ({
-  tokenStage,
-}: ReturnType<typeof useSession.getState>) => tokenStage === 'application';
+import { MAX_TIMER_DELAY_MS } from './consts';
+import { getAuthStatus } from './utils/get-auth-status';
+import { getTokenLifetimeMs } from './utils/get-token-lifetime';
 
 export const SessionGate = ({ children }: { children: React.ReactNode }) => {
-  const isAuthenticated = useSession(selectAuthenticated);
+  const token = useSession(selectAccessToken);
   const signedOut = useSession(selectSignedOut);
+  const router = useRouter();
+  const isAuthorized = getAuthStatus(token) === 'authorized';
 
   useEffect(() => {
-    if (isAuthenticated || signedOut) {
+    // Deliberate sign-out navigates itself.
+    if (signedOut) {
       return;
     }
 
-    void ensureSession().catch(() => undefined);
-  }, [isAuthenticated, signedOut]);
+    // Reruns the route guard, which signs in again or rejects the user.
+    const recheckSession = () => void router.invalidate();
 
-  if (!isAuthenticated) {
+    if (!isAuthorized) {
+      recheckSession();
+      return;
+    }
+
+    const timer = window.setTimeout(
+      recheckSession,
+      Math.min(getTokenLifetimeMs(token), MAX_TIMER_DELAY_MS),
+    );
+
+    return () => window.clearTimeout(timer);
+  }, [token, signedOut, isAuthorized, router]);
+
+  if (!isAuthorized) {
     return <SigningIn />;
   }
 

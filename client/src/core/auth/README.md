@@ -1,20 +1,19 @@
 # Authentication
 
-To use another provider, change `VITE_ADFS_LOGIN_URL` in `client/.env` and restart Vite.
+Authentication and authorization happen entirely in the client. The API does not check tokens.
 
-The provider page must send the same message as the mock:
+The client signs in with ADFS using the `UserManager` from `oidc-client-ts`, configured through the `VITE_ADFS_*` variables in `client/.env`. Register `<frontend origin>/login` as a redirect URI. For local development, the values in `client/.env.example` use the [mock ADFS service](../../../../mock-adfs/README.md).
 
-```js
-window.opener.postMessage({ user: { token: providerJwt } }, parentOrigin);
-```
-
-The popup opens the configured URL unchanged, without adding query parameters. Configure the provider's target origin to match the frontend origin. The provider JWT must use the same server-side signing secret as the API.
+A user is logged in only when `utils/get-auth-status.ts` returns `authorized`: they have an access token that has not expired, and its `CheckGroup` claim is exactly `REQUIRED_GROUP`. Use that function for every such check. The token's signature is not verified.
 
 Follow the code in this order:
 
-1. `require-session.ts`: the router checks whether sign-in is needed.
-2. `auth.ts`: waits for sign-in, shares concurrent requests, and retries twice.
-3. `use-login-popup.ts`: opens the external URL, handles its message, and cleans up.
-4. `services/auth-service.ts`: temporarily stores the provider JWT, calls the main API, and saves the application JWT. On failure it clears its temporary token.
+1. `require-session.ts`: the router guard. Without a usable token it redirects to ADFS; with a token from outside the group it shows Unauthorized.
+2. `user-manager.ts`: the ADFS settings. Every token the library loads is saved in the session store.
+3. `auth.ts`: starts the redirect and handles the way back.
+4. `../pages/login-page.tsx`: the redirect URI. It completes sign-in and returns the user to the page they came from.
+5. `session-gate.tsx`: rechecks the session when the token changes or expires.
 
-`components/sign-in-status.tsx` only displays progress and the blocked-popup fallback. All credentials UI is hosted by the external provider.
+The session owner is the part before the `@` of the email in `unique_name[1]` (`utils/get-username.ts`).
+
+Signing out forgets the token in this app. It does not end the ADFS session, so signing in again may not ask for credentials.

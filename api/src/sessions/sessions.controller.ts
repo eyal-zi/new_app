@@ -14,7 +14,6 @@ import {
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import {
   ApiBadRequestResponse,
-  ApiBearerAuth,
   ApiBody,
   ApiConflictResponse,
   ApiConsumes,
@@ -59,7 +58,6 @@ const uploadInterceptor = (...fields: string[]) =>
   FileFieldsInterceptor(fields.map((name) => ({ name, maxCount: 1 })));
 
 @ApiTags('sessions')
-@ApiBearerAuth()
 @ApiExtraModels(InferenceSessionDto, TrainingSessionDto, EvaluationSessionDto)
 @Controller()
 export class SessionsController {

@@ -8,12 +8,28 @@ if (!baseUrl.startsWith('/')) {
   }
 }
 
-const adfsLoginUrl = new URL(
-  import.meta.env.VITE_ADFS_LOGIN_URL || 'http://localhost:4000/login',
-);
+const requireValue = (name: string, value: string | undefined) => {
+  if (!value) {
+    throw new Error(`${name} is required`);
+  }
 
-if (!['http:', 'https:'].includes(adfsLoginUrl.protocol)) {
-  throw new Error('VITE_ADFS_LOGIN_URL must be an HTTP(S) URL');
-}
+  return value;
+};
 
-export const env = { apiUrl: baseUrl, adfsLoginUrl: adfsLoginUrl.href };
+// Each variable is named in full: Vite only inlines static references.
+const adfs = {
+  authority: requireValue(
+    'VITE_ADFS_AUTHORITY',
+    import.meta.env.VITE_ADFS_AUTHORITY,
+  ),
+  clientId: requireValue(
+    'VITE_ADFS_CLIENT_ID',
+    import.meta.env.VITE_ADFS_CLIENT_ID,
+  ),
+  clientSecret: requireValue(
+    'VITE_ADFS_CLIENT_SECRET',
+    import.meta.env.VITE_ADFS_CLIENT_SECRET,
+  ),
+};
+
+export const env = { apiUrl: baseUrl, adfs };

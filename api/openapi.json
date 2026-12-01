@@ -1,58 +1,6 @@
 {
   "openapi": "3.0.0",
   "paths": {
-    "/auth/create-token": {
-      "post": {
-        "operationId": "createToken",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LoginResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "auth"
-        ]
-      }
-    },
-    "/auth/me": {
-      "get": {
-        "operationId": "me",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "auth"
-        ]
-      }
-    },
     "/inference/statistics": {
       "get": {
         "operationId": "listInferenceStatistics",
@@ -72,11 +20,6 @@
             }
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "List the statistics an inference can compute",
         "tags": [
           "inference"
@@ -102,11 +45,6 @@
             }
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "List the types a training can be run with",
         "tags": [
           "training"
@@ -145,11 +83,6 @@
             "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "Create an inference session",
         "tags": [
           "sessions"
@@ -188,11 +121,6 @@
             "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "Create a training session",
         "tags": [
           "sessions"
@@ -231,11 +159,6 @@
             "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "Create an evaluation session",
         "tags": [
           "sessions"
@@ -304,11 +227,6 @@
             }
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "Get a group of sessions of any type",
         "tags": [
           "sessions"
@@ -386,11 +304,6 @@
             }
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "Get a group of sessions of a single type",
         "tags": [
           "sessions"
@@ -425,11 +338,6 @@
             }
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "Count sessions of any type",
         "tags": [
           "sessions"
@@ -473,11 +381,6 @@
             }
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "Count sessions of a single type",
         "tags": [
           "sessions"
@@ -505,11 +408,6 @@
             }
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "Get the extra filters available in the sessions table",
         "tags": [
           "sessions"
@@ -563,11 +461,6 @@
             "description": ""
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "Get a session",
         "tags": [
           "sessions"
@@ -614,11 +507,6 @@
             "description": "The session can no longer be canceled (it already ended)"
           }
         },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
         "summary": "Delete a session",
         "tags": [
           "sessions"
@@ -635,44 +523,7 @@
   "tags": [],
   "servers": [],
   "components": {
-    "securitySchemes": {
-      "bearer": {
-        "scheme": "bearer",
-        "bearerFormat": "JWT",
-        "type": "http"
-      }
-    },
     "schemas": {
-      "UserDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "username": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "username"
-        ]
-      },
-      "LoginResponseDto": {
-        "type": "object",
-        "properties": {
-          "accessToken": {
-            "type": "string"
-          },
-          "user": {
-            "$ref": "#/components/schemas/UserDto"
-          }
-        },
-        "required": [
-          "accessToken",
-          "user"
-        ]
-      },
       "SessionStatus": {
         "type": "string",
         "enum": [

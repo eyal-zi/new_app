@@ -1,19 +1,36 @@
 # Mock external ADFS service
 
-This standalone Node service hosts the mock identity-provider popup on port 4000. It has no dependency on the main API and does not need npm packages or a database.
+This standalone Node service is a local stand-in for ADFS on port 4000. It supports the authorization code flow with PKCE that the client runs through `oidc-client-ts`. It has no dependency on the main API and does not need npm packages, a database, or a shared secret.
 
-From the repository root, run `npm run dev:adfs`. It loads the same `api/.env` as the main API. Development Compose starts it automatically and shares that env file.
+From the repository root, run `npm run dev:adfs`. It loads `api/.env`. Development Compose starts it automatically.
 
 Configuration:
 
 - `MOCK_ADFS_PORT`: listening port, default `4000`.
-- `JWT_ACCESS_SECRET`: must match the main API; it stays server-side.
-- `CLIENT_ORIGIN`: allowed opener origin, default `http://localhost:5173`.
+- `CLIENT_ORIGIN`: the frontend origin, default `http://localhost:5173`. The only accepted redirect URI is `<CLIENT_ORIGIN>/login`, and only this origin may call the service from the browser.
 
-`GET /login` serves the username/password form. `POST /login` accepts any nonblank credentials and returns `{ success: true, accessToken }`. The page sends the token to its opener as `{ user: { token: accessToken } }.
+The `VITE_ADFS_*` values in `client/.env.example` point the client at this service.
 
-Provider tokens are HS256 JWTs with a username and five-minute expiration. The main API's normal JWT guard accepts them because it uses the same signing secret. The frontend sends the JWT in the bearer header to `POST /auth/create-token`, then replaces it with the returned one-day application token. There is no provider verification endpoint or server-side token store. Issuer and audience are not included or required.
+| Endpoint                                     | Purpose                                                  |
+| -------------------------------------------- | -------------------------------------------------------- |
+| `GET /adfs/.well-known/openid-configuration` | Discovery document that the client reads first           |
+| `GET /adfs/oauth2/authorize`                 | Sign-in form                                             |
+| `POST /adfs/oauth2/authorize`                | Called by the form; returns the redirect URL with a code |
+| `POST /adfs/oauth2/token`                    | Exchanges the code and its PKCE verifier for tokens      |
+| `GET /health`                                | Health check                                             |
+
+The form accepts any nonblank username and password, and the client may send any nonblank client ID and secret. **Cancel** returns to the client with `access_denied`. A code works once and expires after a minute.
+
+Tokens last one hour and carry these claims, besides the standard ones:
+
+- `exp`: expiry, in seconds since the epoch.
+- `CheckGroup`: the form's **Group** field, `t_projectname` by default. Change it to try a user without access.
+- `unique_name`: `["MOCK\\<name>", "<email>"]`. A username containing `@` is used as the email; otherwise the email is `<username>@mock.local`.
+
+Tokens are signed with a random key that changes on every start. Nothing verifies the signature.
+
+The sign-in page can't be framed, so the client's silent renewal fails and it redirects to the form again when the token expires. The service keeps no sign-in session of its own and has no logout or refresh tokens.
 
 This service is a local development mock. Do not deploy it as a real credentials provider.
 
-Run `npm run test:adfs` from the repository root to check shared-secret JWT signatures, expiration, and login-page origin checks.
+Run `npm run test:adfs` from the repository root to check the sign-in flow, the token claims, and request validation.

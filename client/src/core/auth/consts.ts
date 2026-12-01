@@ -1,0 +1,23 @@
+export const ADFS_SCOPE = 'openid profile';
+/** The authorization code flow, the only one the sign-in library supports. */
+export const ADFS_RESPONSE_TYPE = 'code';
+
+export const LOGIN_PATH = '/login';
+export const UNAUTHORIZED_PATH = '/unauthorized';
+
+/** Reachable without being signed in. */
+export const PUBLIC_PATHS: readonly string[] = [LOGIN_PATH, UNAUTHORIZED_PATH];
+
+/** Where to go after sign-in when there is no page to return to. */
+export const DEFAULT_RETURN_PATH = '/';
+
+/** The group a signed-in user must be in to use the app. */
+export const REQUIRED_GROUP = 't_projectname';
+
+/** The entry of the `unique_name` claim that holds the user's email. */
+export const UNIQUE_NAME_EMAIL_INDEX = 1;
+
+export const MS_PER_SECOND = 1000;
+
+/** `setTimeout` fires immediately for delays above this. */
+export const MAX_TIMER_DELAY_MS = 2 ** 31 - 1;

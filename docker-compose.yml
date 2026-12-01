@@ -26,7 +26,15 @@ services:
     depends_on:
       migrate: { condition: service_completed_successfully }
   client:
-    build: { context: ., dockerfile: client/Dockerfile, target: production }
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+      target: production
+      # Compiled into the bundle. Set these in the shell or a root .env file.
+      args:
+        VITE_ADFS_AUTHORITY: ${VITE_ADFS_AUTHORITY:-}
+        VITE_ADFS_CLIENT_ID: ${VITE_ADFS_CLIENT_ID:-}
+        VITE_ADFS_CLIENT_SECRET: ${VITE_ADFS_CLIENT_SECRET:-}
     restart: unless-stopped
     ports: ['8080:8080']
     depends_on:

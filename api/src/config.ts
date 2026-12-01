@@ -4,14 +4,7 @@ import { ENV_KEYS } from './envKeys.constants.js';
 const DEFAULT_PORT = 3000;
 const MIN_PORT = 1;
 const MAX_PORT = 65535;
-const MIN_JWT_SECRET_LENGTH = 32;
-const MIN_DEV_MASTER_TOKEN_LENGTH = 32;
-const JWT_SECRET_KEYS = [ENV_KEYS.JWT_ACCESS_SECRET];
-const REQUIRED_ENV_KEYS = [
-  ENV_KEYS.DATABASE_URL,
-  ...JWT_SECRET_KEYS,
-  ENV_KEYS.CLIENT_ORIGIN,
-];
+const REQUIRED_ENV_KEYS = [ENV_KEYS.DATABASE_URL, ENV_KEYS.CLIENT_ORIGIN];
 const DATABASE_PROTOCOLS = ['postgres:', 'postgresql:'];
 const HTTP_PROTOCOLS = ['http:', 'https:'];
 const NODE_ENVIRONMENTS = ['development', 'test', 'production'];
@@ -20,14 +13,6 @@ export const validateEnv = (env: Record<string, unknown>) => {
   for (const key of REQUIRED_ENV_KEYS) {
     if (typeof env[key] !== 'string' || !env[key]) {
       throw new Error(key + ' is required');
-    }
-  }
-
-  for (const key of JWT_SECRET_KEYS) {
-    if (String(env[key]).length < MIN_JWT_SECRET_LENGTH) {
-      throw new Error(
-        `${key} must have at least ${MIN_JWT_SECRET_LENGTH} characters`,
-      );
     }
   }
 
@@ -62,25 +47,6 @@ export const validateEnv = (env: Record<string, unknown>) => {
 
   if (nodeEnv === 'production' && origin.protocol !== 'https:') {
     throw new Error('Production CLIENT_ORIGIN must use HTTPS');
-  }
-
-  const devMasterToken = env[ENV_KEYS.DEV_MASTER_TOKEN];
-
-  if (devMasterToken !== undefined && devMasterToken !== '') {
-    if (env[ENV_KEYS.NODE_ENV] !== 'development') {
-      throw new Error(
-        `${ENV_KEYS.DEV_MASTER_TOKEN} requires NODE_ENV=development to be set explicitly`,
-      );
-    }
-
-    if (
-      typeof devMasterToken !== 'string' ||
-      devMasterToken.length < MIN_DEV_MASTER_TOKEN_LENGTH
-    ) {
-      throw new Error(
-        `${ENV_KEYS.DEV_MASTER_TOKEN} must have at least ${MIN_DEV_MASTER_TOKEN_LENGTH} characters`,
-      );
-    }
   }
 
   const logFormat =

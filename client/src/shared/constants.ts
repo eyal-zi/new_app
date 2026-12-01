@@ -23,11 +23,6 @@ export const SESSION_STORAGE_KEY = 'session';
 export const DEFAULT_TABLE_PAGE_SIZE = 5;
 export const TABLE_PAGE_SIZE_OPTIONS = [DEFAULT_TABLE_PAGE_SIZE, 10, 20];
 
-export const AUTH_MAX_ATTEMPTS = 3;
-export const AUTH_POPUP_TIMEOUT_MS = 5 * 60_000;
-export const AUTH_POPUP_POLL_MS = 300;
-export const AUTH_POPUP_REOPEN_MS = 1000;
-
 /** Used when a download has no file name from the caller or the URL. */
 export const DEFAULT_DOWNLOAD_FILE_NAME = 'download';
 

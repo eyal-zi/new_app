@@ -1,15 +1,9 @@
 import { Controller, Get } from '@nestjs/common';
-import {
-  ApiBearerAuth,
-  ApiOkResponse,
-  ApiOperation,
-  ApiTags,
-} from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
 
 import { TrainingService } from './training.service.js';
 
 @ApiTags('training')
-@ApiBearerAuth()
 @Controller('training')
 export class TrainingController {
   constructor(private readonly training: TrainingService) {}
