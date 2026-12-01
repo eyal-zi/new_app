@@ -1,5 +1,4 @@
-import ListAltIcon from '@mui/icons-material/ListAlt';
-
+import { SessionsIcon } from '@/assets/icons/sessions-icon';
 import { SESSIONS_PATH } from '@/sessions/consts';
 import {
   SESSION_TYPE_ICONS,
@@ -19,5 +18,5 @@ export const SIDEBAR_ENTRIES: SidebarItemProps[] = [
     to: SESSION_TYPE_PATHS[type],
     icon: SESSION_TYPE_ICONS[type],
   })),
-  { label: 'Sessions', to: SESSIONS_PATH, icon: ListAltIcon },
+  { label: 'Sessions', to: SESSIONS_PATH, icon: SessionsIcon },
 ];
