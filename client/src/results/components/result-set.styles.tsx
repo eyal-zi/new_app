@@ -1,4 +1,4 @@
-import { Button, Skeleton } from '@mui/material';
+import { Button, LinearProgress, Skeleton } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 import { RESULT_COLUMNS, SKELETON_TILE_HEIGHT } from '../consts';
@@ -8,6 +8,8 @@ export const ResultSetRoot = styled('section')(({ theme }) => ({
   flexDirection: 'column',
   gap: theme.spacing(1),
 }));
+
+export const RunningBar = styled(LinearProgress)({ width: '100%' });
 
 export const SkeletonGrid = styled('div')(({ theme }) => ({
   display: 'grid',

@@ -74,6 +74,7 @@ export const COMPARE_LABEL = 'Compare';
 
 export const PROGRESS_LABEL = 'Results progress';
 export const getLoadingLabel = (title: string) => `Loading ${title}`;
+export const getRunningLabel = (title: string) => `${title} is running`;
 export const getScoreLabel = (score: string) => `Score ${score}`;
 
 export const NO_SESSIONS_MESSAGE = 'No sessions selected.';
