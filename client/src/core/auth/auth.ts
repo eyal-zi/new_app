@@ -1,90 +1,57 @@
-import { create } from 'zustand';
-
-import { queryClient } from '@/lib/query';
 import { useSession } from '@/lib/store';
-import { AUTH_MAX_ATTEMPTS } from '@/shared/constants';
 
-export type PopupRequest = {
-  id: string;
-  succeed: (token: string) => void;
-  fail: (error: Error) => void;
-};
+import { DEFAULT_RETURN_PATH } from './consts';
+import type { SignInState } from './types';
+import { userManager } from './user-manager';
+import { getAuthStatus } from './utils/get-auth-status';
 
-export const useAuthPopup = create<{ request: PopupRequest | null }>(() => ({
-  request: null,
-}));
+let redirecting: Promise<void> | null = null;
 
-export class AuthCancelledError extends Error {
-  constructor() {
-    super('Sign-in was cancelled');
-  }
-}
+/** Sends the browser to ADFS. Concurrent calls share one redirect. */
+export const startSignIn = (returnTo: string): Promise<void> => {
+  if (!redirecting) {
+    const state: SignInState = { returnTo };
 
-const requestPopupToken = (): Promise<string> =>
-  new Promise((resolve, reject) => {
-    const id = crypto.randomUUID();
-
-    const cleanup = () => {
-      if (useAuthPopup.getState().request?.id === id) {
-        useAuthPopup.setState({ request: null });
-      }
-    };
-
-    useAuthPopup.setState({
-      request: {
-        id,
-        succeed: (token) => {
-          cleanup();
-          resolve(token);
-        },
-        fail: (error) => {
-          cleanup();
-          reject(error);
-        },
-      },
-    });
-  });
-
-const authenticate = async () => {
-  const session = useSession.getState();
-
-  if (session.accessToken && session.tokenStage !== 'provider') {
-    return;
-  }
-
-  // A reload during exchange must restart sign-in, not accept the provider token.
-  if (session.tokenStage === 'provider') {
-    session.setToken(null);
-  }
-
-  await queryClient.cancelQueries();
-  queryClient.clear();
-
-  for (let attempt = 0; attempt < AUTH_MAX_ATTEMPTS; attempt += 1) {
-    try {
-      await requestPopupToken();
-      return;
-    } catch (error) {
-      // A closed window is a deliberate cancel; retrying would reopen it without a user gesture.
-      if (error instanceof AuthCancelledError) {
-        throw error;
-      }
-    }
-  }
-
-  throw new Error('Unable to authenticate');
-};
-
-let signingIn: Promise<void> | null = null;
-
-export const ensureSession = (signal?: AbortSignal): Promise<void> => {
-  signal?.throwIfAborted();
-
-  if (!signingIn) {
-    signingIn = authenticate().finally(() => {
-      signingIn = null;
+    redirecting = userManager.signinRedirect({ state }).finally(() => {
+      redirecting = null;
     });
   }
 
-  return signingIn;
+  return redirecting;
+};
+
+const loginCallback = async (): Promise<string | null> => {
+  const user = await userManager.signinCallback();
+
+  // A silent renewal runs in a hidden frame and has nowhere to navigate to.
+  if (!user) {
+    return null;
+  }
+
+  // Accepting such a token would send the user straight back to ADFS, forever.
+  if (getAuthStatus(user.access_token) === 'unauthenticated') {
+    throw new Error('Sign-in returned an invalid or expired token');
+  }
+
+  useSession.getState().setToken(user.access_token);
+  useSession.getState().clearSignedOut();
+
+  const state = user.state as SignInState | undefined;
+  return state?.returnTo ?? DEFAULT_RETURN_PATH;
+};
+
+let completing: Promise<string | null> | null = null;
+
+/**
+ * Handles the redirect back from ADFS and returns the page to continue to.
+ * Concurrent calls share one attempt, as the response can only be used once.
+ */
+export const completeSignIn = (): Promise<string | null> => {
+  if (!completing) {
+    completing = loginCallback().finally(() => {
+      completing = null;
+    });
+  }
+
+  return completing;
 };

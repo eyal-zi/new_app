@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="client-origin" content="__CLIENT_ORIGIN__" />
     <title>Mock ADFS sign in</title>
     <link rel="stylesheet" href="/login.css" />
     <script src="/login.js" defer></script>
@@ -14,7 +13,7 @@
       <h1>Sign in</h1>
       <p>
         This is the local mock ADFS service. Use any nonblank username and
-        password.
+        password. Change the group to try a user without access.
       </p>
       <form>
         <label for="username">Username</label>
@@ -33,6 +32,8 @@
           autocomplete="current-password"
           required
         />
+        <label for="group">Group (CheckGroup)</label>
+        <input id="group" name="group" value="t_projectname" />
         <p id="status" role="status" aria-live="polite"></p>
         <button type="submit">Sign in</button>
         <button type="button" id="cancel">Cancel</button>

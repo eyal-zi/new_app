@@ -2,30 +2,43 @@ import { redirect } from '@tanstack/react-router';
 
 import { useSession } from '@/lib/store';
 
-import { ensureSession } from './auth';
+import { startSignIn } from './auth';
+import { PUBLIC_PATHS, UNAUTHORIZED_PATH } from './consts';
+import { getAuthStatus } from './utils/get-auth-status';
 
 export const requireSession = async ({
   location,
   abortController,
 }: {
-  location: { pathname: string };
+  location: { pathname: string; href: string };
   abortController: AbortController;
 }) => {
-  if (location.pathname.replace(/\/+$/, '') === '/unauthorized') {
+  if (PUBLIC_PATHS.includes(location.pathname.replace(/\/+$/, ''))) {
     return;
   }
 
-  if (useSession.getState().signedOut) {
-    throw redirect({ to: '/unauthorized', replace: true });
+  const { accessToken, signedOut } = useSession.getState();
+
+  if (signedOut) {
+    throw redirect({ to: UNAUTHORIZED_PATH, replace: true });
   }
 
-  try {
-    await ensureSession(abortController.signal);
-  } catch {
-    if (abortController.signal.aborted) {
-      return;
+  const status = getAuthStatus(accessToken);
+
+  if (status === 'authorized') {
+    return;
+  }
+
+  if (status === 'unauthenticated') {
+    try {
+      // Normally never settles: the browser leaves for ADFS.
+      await startSignIn(location.href);
+    } catch {
+      if (abortController.signal.aborted) {
+        return;
+      }
     }
-
-    throw redirect({ to: '/unauthorized', replace: true });
   }
+
+  throw redirect({ to: UNAUTHORIZED_PATH, replace: true });
 };

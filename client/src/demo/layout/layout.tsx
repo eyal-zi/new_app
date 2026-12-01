@@ -1,11 +1,13 @@
 import MenuIcon from '@mui/icons-material/Menu';
 import { AppBar, Button, Toolbar } from '@mui/material';
-import { Outlet, useNavigate, useRouter } from '@tanstack/react-router';
+import { Outlet, useNavigate } from '@tanstack/react-router';
 import { enqueueSnackbar } from 'notistack';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
+import { UNAUTHORIZED_PATH } from '@/core/auth/consts';
+import { userManager } from '@/core/auth/user-manager';
 import { queryClient } from '@/lib/query';
-import { selectAccessToken, selectSignedOut, useSession } from '@/lib/store';
+import { useSession } from '@/lib/store';
 import { ColorModeToggle } from '@/shared/ui/color-mode-toggle';
 import { ConfirmationDialog } from '@/shared/ui/confirmation-dialog';
 
@@ -23,19 +25,7 @@ export const Layout = () => {
   const [confirm, setConfirm] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
-  const token = useSession(selectAccessToken);
-  const signedOut = useSession(selectSignedOut);
   const navigate = useNavigate();
-  const router = useRouter();
-
-  const redirectWithoutSession = () => {
-    // Deliberate sign-out navigates itself; only an expired session needs this.
-    if (!token && !signedOut) {
-      void router.invalidate();
-    }
-  };
-
-  useEffect(redirectWithoutSession, [token, signedOut, router]);
 
   const openConfirmation = () => setConfirm(true);
   const closeConfirmation = () => setConfirm(false);
@@ -46,11 +36,13 @@ export const Layout = () => {
   const completeSignOut = async () => {
     // Stop in-flight requests, then sign out (drops the token and flags the
     // sign-out so the destination shows "Signed out", not an error). If the
-    // cancel throws we stay signed in and report the failure.
+    // cancel throws we stay signed in and report the failure. Removing the
+    // user also stops the library from silently renewing its token.
     await queryClient.cancelQueries();
+    await userManager.removeUser();
     useSession.getState().signOut();
     queryClient.clear();
-    await navigate({ to: '/unauthorized', replace: true });
+    await navigate({ to: UNAUTHORIZED_PATH, replace: true });
   };
 
   const reportSignOutError = () =>

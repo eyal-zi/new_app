@@ -1,4 +1,5 @@
-import { useMe } from '@/api/generated/api';
+import { getUsername } from '@/core/auth/utils/get-username';
+import { selectAccessToken, useSession } from '@/lib/store';
 
 /** The signed-in user's name, sent as the owner of sessions they create. */
-export const useSessionOwner = () => useMe().data?.username;
+export const useSessionOwner = () => getUsername(useSession(selectAccessToken));

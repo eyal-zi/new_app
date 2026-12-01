@@ -52,11 +52,7 @@ export const setup = (app: NestExpressApplication) => {
   app.enableShutdownHooks();
   return SwaggerModule.createDocument(
     app,
-    new DocumentBuilder()
-      .setTitle('API')
-      .setVersion('1.0')
-      .addBearerAuth()
-      .build(),
+    new DocumentBuilder().setTitle('API').setVersion('1.0').build(),
     { operationIdFactory: (_controller, method) => method },
   );
 };
