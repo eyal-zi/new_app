@@ -50,7 +50,7 @@ const INFO_VALUE_SCHEMA = { type: 'string' };
 export class SessionFilterSchemaDto {
   @ApiProperty({
     description:
-      'Key of the property inside variationa_info / variationb_info, and in the same-named search body objects',
+      'Key of the property inside variationa_detailsu_info / variationb_detailsu_info, and in the same-named search body objects',
   })
   name!: string;
 
@@ -87,15 +87,6 @@ export class SessionDto {
   })
   last_update!: string;
 
-  @ApiPropertyOptional({
-    type: Number,
-    nullable: true,
-    minimum: MIN_PROGRESS_PERCENT,
-    maximum: MAX_PROGRESS_PERCENT,
-    description: 'In percents, from 0 to 100',
-  })
-  progress?: number | null;
-
   @ApiProperty({ enum: API_SESSION_STATUSES, enumName: 'SessionStatus' })
   status!: (typeof API_SESSION_STATUSES)[number];
 
@@ -109,7 +100,7 @@ export class SessionDto {
     nullable: true,
     description: `Values by property name, as listed by the filter schema (${infoPropertyNames}), or null`,
   })
-  variationa_info!: SessionInfo | null;
+  variationa_detailsu_info!: SessionInfo | null;
 
   @ApiProperty({
     type: 'object',
@@ -117,7 +108,7 @@ export class SessionDto {
     nullable: true,
     description: `Values by property name, as listed by the filter schema (${infoPropertyNames}), or null`,
   })
-  variationb_info!: SessionInfo | null;
+  variationb_detailsu_info!: SessionInfo | null;
 }
 
 export class RecommendationResultDto {
@@ -173,6 +164,15 @@ export class TrainingSessionDto extends SessionDto {
   training_type!: string | null;
 
   @ApiProperty() s8_link!: string;
+
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    minimum: MIN_PROGRESS_PERCENT,
+    maximum: MAX_PROGRESS_PERCENT,
+    description: 'In percents, from 0 to 100',
+  })
+  progress?: number | null;
 }
 
 export class EvaluationSessionDto extends SessionDto {
@@ -222,20 +222,20 @@ export class SessionSearchValuesDto {
   @ApiPropertyOptional({
     type: 'object',
     additionalProperties: INFO_VALUE_SCHEMA,
-    description: `Filters on variationa_info, by property name (${infoPropertyNames}); see the filter schema endpoint for the types`,
+    description: `Filters on variationa_detailsu_info, by property name (${infoPropertyNames}); see the filter schema endpoint for the types`,
   })
   @IsOptional()
   @IsSessionInfoFilter()
-  variationa_info?: SessionInfo;
+  variationa_detailsu_info?: SessionInfo;
 
   @ApiPropertyOptional({
     type: 'object',
     additionalProperties: INFO_VALUE_SCHEMA,
-    description: `Filters on variationb_info, by property name (${infoPropertyNames}); see the filter schema endpoint for the types`,
+    description: `Filters on variationb_detailsu_info, by property name (${infoPropertyNames}); see the filter schema endpoint for the types`,
   })
   @IsOptional()
   @IsSessionInfoFilter()
-  variationb_info?: SessionInfo;
+  variationb_detailsu_info?: SessionInfo;
 }
 
 export class SessionTypeParamDto {

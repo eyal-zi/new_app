@@ -79,9 +79,6 @@
           "400": {
             "description": ""
           },
-          "413": {
-            "description": "An image is over the size limit"
-          },
           "415": {
             "description": ""
           }
@@ -120,9 +117,6 @@
           "400": {
             "description": ""
           },
-          "413": {
-            "description": "An image is over the size limit"
-          },
           "415": {
             "description": ""
           }
@@ -160,9 +154,6 @@
           },
           "400": {
             "description": ""
-          },
-          "413": {
-            "description": "An image is over the size limit"
           },
           "415": {
             "description": ""
@@ -399,7 +390,7 @@
     },
     "/sessions/filter-schema": {
       "get": {
-        "description": "Each entry is a property of variationa_info / variationb_info that the search body can filter by",
+        "description": "Each entry is a property of variationa_detailsu_info / variationb_detailsu_info that the search body can filter by",
         "operationId": "getFilterSchema",
         "parameters": [],
         "responses": {
@@ -645,13 +636,6 @@
             "description": "Naive ISO-8601 timestamp in UTC (no timezone designator)",
             "example": "2026-11-09T12:00:00.000"
           },
-          "progress": {
-            "type": "number",
-            "nullable": true,
-            "minimum": 0,
-            "maximum": 100,
-            "description": "In percents, from 0 to 100"
-          },
           "status": {
             "allOf": [
               {
@@ -666,7 +650,7 @@
             "type": "string",
             "nullable": true
           },
-          "variationa_info": {
+          "variationa_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -674,7 +658,7 @@
             "nullable": true,
             "description": "Values by property name, as listed by the filter schema (banana, strawberry), or null"
           },
-          "variationb_info": {
+          "variationb_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -706,8 +690,8 @@
           "status",
           "notes",
           "logs",
-          "variationa_info",
-          "variationb_info",
+          "variationa_detailsu_info",
+          "variationb_detailsu_info",
           "recommendations",
           "statistics"
         ]
@@ -737,13 +721,6 @@
             "description": "Naive ISO-8601 timestamp in UTC (no timezone designator)",
             "example": "2026-11-09T12:00:00.000"
           },
-          "progress": {
-            "type": "number",
-            "nullable": true,
-            "minimum": 0,
-            "maximum": 100,
-            "description": "In percents, from 0 to 100"
-          },
           "status": {
             "allOf": [
               {
@@ -758,7 +735,7 @@
             "type": "string",
             "nullable": true
           },
-          "variationa_info": {
+          "variationa_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -766,7 +743,7 @@
             "nullable": true,
             "description": "Values by property name, as listed by the filter schema (banana, strawberry), or null"
           },
-          "variationb_info": {
+          "variationb_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -780,6 +757,13 @@
           },
           "s8_link": {
             "type": "string"
+          },
+          "progress": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0,
+            "maximum": 100,
+            "description": "In percents, from 0 to 100"
           }
         },
         "required": [
@@ -792,8 +776,8 @@
           "status",
           "notes",
           "logs",
-          "variationa_info",
-          "variationb_info",
+          "variationa_detailsu_info",
+          "variationb_detailsu_info",
           "training_type",
           "s8_link"
         ]
@@ -823,13 +807,6 @@
             "description": "Naive ISO-8601 timestamp in UTC (no timezone designator)",
             "example": "2026-11-09T12:00:00.000"
           },
-          "progress": {
-            "type": "number",
-            "nullable": true,
-            "minimum": 0,
-            "maximum": 100,
-            "description": "In percents, from 0 to 100"
-          },
           "status": {
             "allOf": [
               {
@@ -844,7 +821,7 @@
             "type": "string",
             "nullable": true
           },
-          "variationa_info": {
+          "variationa_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -852,7 +829,7 @@
             "nullable": true,
             "description": "Values by property name, as listed by the filter schema (banana, strawberry), or null"
           },
-          "variationb_info": {
+          "variationb_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -875,8 +852,8 @@
           "status",
           "notes",
           "logs",
-          "variationa_info",
-          "variationb_info",
+          "variationa_detailsu_info",
+          "variationb_detailsu_info",
           "evaluated_image_url"
         ]
       },
@@ -1040,19 +1017,19 @@
             "description": "Case-insensitive text to look for in the session status",
             "maxLength": 200
           },
-          "variationa_info": {
+          "variationa_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             },
-            "description": "Filters on variationa_info, by property name (banana, strawberry); see the filter schema endpoint for the types"
+            "description": "Filters on variationa_detailsu_info, by property name (banana, strawberry); see the filter schema endpoint for the types"
           },
-          "variationb_info": {
+          "variationb_detailsu_info": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             },
-            "description": "Filters on variationb_info, by property name (banana, strawberry); see the filter schema endpoint for the types"
+            "description": "Filters on variationb_detailsu_info, by property name (banana, strawberry); see the filter schema endpoint for the types"
           }
         }
       },
@@ -1076,7 +1053,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "description": "Key of the property inside variationa_info / variationb_info, and in the same-named search body objects"
+            "description": "Key of the property inside variationa_detailsu_info / variationb_detailsu_info, and in the same-named search body objects"
           },
           "type": {
             "description": "Type of the value. Strings match case-insensitively by substring",

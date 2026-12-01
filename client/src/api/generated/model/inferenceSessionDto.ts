@@ -4,8 +4,8 @@
  * API
  * OpenAPI spec version: 1.0
  */
-import type { InferenceSessionDtoVariationaInfo } from './inferenceSessionDtoVariationaInfo';
-import type { InferenceSessionDtoVariationbInfo } from './inferenceSessionDtoVariationbInfo';
+import type { InferenceSessionDtoVariationaDetailsuInfo } from './inferenceSessionDtoVariationaDetailsuInfo';
+import type { InferenceSessionDtoVariationbDetailsuInfo } from './inferenceSessionDtoVariationbDetailsuInfo';
 import type { RecommendationsDto } from './recommendationsDto';
 import type { SessionStatus } from './sessionStatus';
 
@@ -18,13 +18,6 @@ export interface InferenceSessionDto {
   creation_time: string;
   /** Naive ISO-8601 timestamp in UTC (no timezone designator) */
   last_update: string;
-  /**
-     * In percents, from 0 to 100
-     * @minimum 0
-     * @maximum 100
-     * @nullable
-     */
-  progress?: number | null;
   status: SessionStatus;
   notes: string;
   /** @nullable */
@@ -33,12 +26,12 @@ export interface InferenceSessionDto {
      * Values by property name, as listed by the filter schema (banana, strawberry), or null
      * @nullable
      */
-  variationa_info: InferenceSessionDtoVariationaInfo;
+  variationa_detailsu_info: InferenceSessionDtoVariationaDetailsuInfo;
   /**
      * Values by property name, as listed by the filter schema (banana, strawberry), or null
      * @nullable
      */
-  variationb_info: InferenceSessionDtoVariationbInfo;
+  variationb_detailsu_info: InferenceSessionDtoVariationbDetailsuInfo;
   /** One recommendation per requested statistic. */
   recommendations: RecommendationsDto[];
   statistics: string[];

@@ -68,12 +68,11 @@ const toSessionDto = (item: SessionRow): SessionDto => ({
   variationb_file_url: item.variationbFileUrl,
   creation_time: toNaiveUtc(item.createdAt),
   last_update: toNaiveUtc(item.updatedAt),
-  progress: item.progress === null ? null : toApiProgress(item.progress),
   status: toApiStatus(item.status),
   notes: item.notes,
   logs: item.logs,
-  variationa_info: item.variationaInfo,
-  variationb_info: item.variationbInfo,
+  variationa_detailsu_info: item.variationaDetailsuInfo,
+  variationb_detailsu_info: item.variationbDetailsuInfo,
 });
 
 const toSessionDetailsDto = (item: SessionRow): SessionDetailsDto => {
@@ -94,6 +93,7 @@ const toSessionDetailsDto = (item: SessionRow): SessionDetailsDto => {
         ...base,
         training_type: item.trainingType,
         s8_link: item.s8Link ?? '',
+        progress: item.progress === null ? null : toApiProgress(item.progress),
       };
     default:
       return {
@@ -175,7 +175,6 @@ export class SessionsService {
         owner: body.session_owner,
         variationaFileUrl: variationaFileUrl as string,
         variationbFileUrl: variationbFileUrl as string,
-        progress: INITIAL_PROGRESS,
         statistics: body.statistics,
       },
     );
@@ -243,7 +242,6 @@ export class SessionsService {
       variationaFileUrl: variationaFileUrl as string,
       // Evaluation sessions have a single image; the column is not nullable.
       variationbFileUrl: '',
-      progress: INITIAL_PROGRESS,
     });
 
     this.scheduleMockCompletion(created);

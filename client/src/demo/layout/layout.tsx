@@ -8,6 +8,7 @@ import { UNAUTHORIZED_PATH } from '@/core/auth/consts';
 import { userManager } from '@/core/auth/user-manager';
 import { queryClient } from '@/lib/query';
 import { useSession } from '@/lib/store';
+import { AppTitle } from '@/shared/components/app-title/app-title';
 import { ColorModeToggle } from '@/shared/ui/color-mode-toggle';
 import { ConfirmationDialog } from '@/shared/ui/confirmation-dialog';
 
@@ -17,7 +18,6 @@ import {
   LayoutRoot,
   MenuButton,
   PageContent,
-  PageTitle,
 } from './layout.styles';
 import { Sidebar } from './sidebar';
 
@@ -64,7 +64,7 @@ export const Layout = () => {
           >
             <MenuIcon />
           </MenuButton>
-          <PageTitle variant="h6">Project</PageTitle>
+          <AppTitle />
           <ColorModeToggle />
           <Button color="inherit" onClick={openConfirmation}>
             Sign out

@@ -5,8 +5,8 @@
  * OpenAPI spec version: 1.0
  */
 import type { SessionStatus } from './sessionStatus';
-import type { TrainingSessionDtoVariationaInfo } from './trainingSessionDtoVariationaInfo';
-import type { TrainingSessionDtoVariationbInfo } from './trainingSessionDtoVariationbInfo';
+import type { TrainingSessionDtoVariationaDetailsuInfo } from './trainingSessionDtoVariationaDetailsuInfo';
+import type { TrainingSessionDtoVariationbDetailsuInfo } from './trainingSessionDtoVariationbDetailsuInfo';
 
 export interface TrainingSessionDto {
   session_id: string;
@@ -17,13 +17,6 @@ export interface TrainingSessionDto {
   creation_time: string;
   /** Naive ISO-8601 timestamp in UTC (no timezone designator) */
   last_update: string;
-  /**
-     * In percents, from 0 to 100
-     * @minimum 0
-     * @maximum 100
-     * @nullable
-     */
-  progress?: number | null;
   status: SessionStatus;
   notes: string;
   /** @nullable */
@@ -32,13 +25,20 @@ export interface TrainingSessionDto {
      * Values by property name, as listed by the filter schema (banana, strawberry), or null
      * @nullable
      */
-  variationa_info: TrainingSessionDtoVariationaInfo;
+  variationa_detailsu_info: TrainingSessionDtoVariationaDetailsuInfo;
   /**
      * Values by property name, as listed by the filter schema (banana, strawberry), or null
      * @nullable
      */
-  variationb_info: TrainingSessionDtoVariationbInfo;
+  variationb_detailsu_info: TrainingSessionDtoVariationbDetailsuInfo;
   /** @nullable */
   training_type: string | null;
   s8_link: string;
+  /**
+     * In percents, from 0 to 100
+     * @minimum 0
+     * @maximum 100
+     * @nullable
+     */
+  progress?: number | null;
 }

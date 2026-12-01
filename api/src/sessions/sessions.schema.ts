@@ -41,19 +41,23 @@ export const sessions = pgTable(
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),
-    // A fraction from 0 to 1.
-    progress: doublePrecision('progress'),
     status: varchar('status', { length: 32 }).notNull().default('running'),
     notes: text('notes').notNull().default(''),
     logs: text('logs'),
-    variationaInfo: jsonb('variationa_info').$type<SessionInfo>(),
-    variationbInfo: jsonb('variationb_info').$type<SessionInfo>(),
+    variationaDetailsuInfo: jsonb(
+      'variationa_detailsu_info',
+    ).$type<SessionInfo>(),
+    variationbDetailsuInfo: jsonb(
+      'variationb_detailsu_info',
+    ).$type<SessionInfo>(),
     // Inference-only
     recommendations: jsonb('recommendations').$type<SessionRecommendations[]>(),
     statistics: jsonb('statistics').$type<string[]>(),
     // Training-only
     trainingType: text('training_type'),
     s8Link: text('s8_link'),
+    // A fraction from 0 to 1.
+    progress: doublePrecision('progress'),
     // Evaluation-only
     evaluatedImageUrl: text('evaluated_image_url'),
   },

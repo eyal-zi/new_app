@@ -9,4 +9,4 @@
  * Values by property name, as listed by the filter schema (banana, strawberry), or null
  * @nullable
  */
-export type EvaluationSessionDtoVariationaInfo = {[key: string]: string} | null;
+export type EvaluationSessionDtoVariationaDetailsuInfo = {[key: string]: string} | null;

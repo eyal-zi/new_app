@@ -3,7 +3,10 @@ import { Typography } from '@mui/material';
 import { PROGRESS_DECIMALS, PROGRESS_LABEL, RUNNING_MESSAGE } from '../consts';
 import { ProgressBar, ResultsProgressRoot } from './results-progress.styles';
 
-/** `progress` is in percents (0 to 100), or empty when it is not known yet. */
+/**
+ * `progress` is in percents (0 to 100). Without it (not a training session, or
+ * not known yet) the bar is endless.
+ */
 type ResultsProgressProps = { progress?: number | null };
 
 export const ResultsProgress = ({ progress }: ResultsProgressProps) => {

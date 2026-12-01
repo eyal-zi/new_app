@@ -5,6 +5,7 @@ import { ImageGallery } from '@/shared/components/image-gallery/image-gallery';
 import {
   CANCEL_SESSION_LABEL,
   getLoadingLabel,
+  getRunningLabel,
   RESULT_COLUMNS,
   RESULT_IMAGE_LABELS,
   SKELETON_TILE_COUNT,
@@ -13,6 +14,7 @@ import type { ResultImage, ResultSet as ResultSetData } from '../types';
 import {
   CancelButton,
   ResultSetRoot,
+  RunningBar,
   SkeletonGrid,
   SkeletonTile,
 } from './result-set.styles';
@@ -39,11 +41,18 @@ type ResultSetProps = {
 export const ResultSet = ({ set, onCancel, cancelingIds }: ResultSetProps) => {
   const heading = <Typography variant="h6">{set.title}</Typography>;
 
-  // `active` sets look like `loading` ones, plus a way to cancel them.
+  // `active` sets look like `loading` ones, plus an endless bar (evaluations
+  // report no progress) and a way to cancel them.
   if (set.status === 'active' || set.status === 'loading') {
     return (
       <ResultSetRoot aria-busy="true" aria-label={set.title}>
         {heading}
+        {set.status === 'active' && (
+          <RunningBar
+            variant="indeterminate"
+            aria-label={getRunningLabel(set.title)}
+          />
+        )}
         <SkeletonGrid role="status" aria-label={getLoadingLabel(set.title)}>
           {Array.from({ length: SKELETON_TILE_COUNT }, renderSkeleton)}
         </SkeletonGrid>
