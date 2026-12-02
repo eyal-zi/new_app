@@ -7,6 +7,7 @@ export const ResultSetRoot = styled('section')(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
   gap: theme.spacing(1),
+  padding: theme.spacing(0, 16),
 }));
 
 export const RunningBar = styled(LinearProgress)({ width: '100%' });

@@ -18,8 +18,6 @@ export const SKELETON_TILE_HEIGHT = 25;
 export const PROGRESS_MAX_WIDTH = 480;
 export const PROGRESS_DECIMALS = 3;
 
-export const RESULTS_CONTENT_MAX_WIDTH = 1000;
-
 /** Result fields shown as grid rows; titled by capitalizing the field name. */
 export const VARIATION_KEYS = ['variationa', 'variationb'] as const;
 
