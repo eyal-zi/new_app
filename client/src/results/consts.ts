@@ -23,6 +23,9 @@ export const RESULTS_CONTENT_MAX_WIDTH = 1000;
 /** Result fields shown as grid rows; titled by capitalizing the field name. */
 export const VARIATION_KEYS = ['variationa', 'variationb'] as const;
 
+/** Title of the leading grid column showing each variation's source image. */
+export const ORIGINAL_COLUMN_TITLE = 'Original';
+
 /** Shown in a grid cell whose result has no value. */
 export const EMPTY_CELL_LABEL = '—';
 

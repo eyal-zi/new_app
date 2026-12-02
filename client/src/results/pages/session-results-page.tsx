@@ -152,6 +152,10 @@ export const SessionResultsPage = () => {
   }
 
   return (
-    <InferenceResultsPage selections={data.recommendations.map(toSelection)} />
+    <InferenceResultsPage
+      selections={data.recommendations.map((recommendation) =>
+        toSelection(data, recommendation),
+      )}
+    />
   );
 };

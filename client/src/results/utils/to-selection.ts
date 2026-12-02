@@ -1,14 +1,27 @@
-import type { RecommendationsDto } from '@/api/generated/model';
+import type { InferenceSessionDto } from '@/api/generated/model';
 
-import { VARIATION_KEYS } from '../consts';
+import { ORIGINAL_COLUMN_TITLE, VARIATION_KEYS } from '../consts';
 import type { ResultSelection } from '../types';
 import { capitalize } from './capitalize';
 import { formatResultKey } from './format-result-key';
 import { toGridCell } from './to-grid-cell';
 
-/** One selection per recommendation: titled by its statistic, one column per result key. */
+/** Each variation's source image, shown in the "Original" column. */
+const getOriginalUrl = (
+  session: InferenceSessionDto,
+  variation: (typeof VARIATION_KEYS)[number],
+) =>
+  variation === 'variationa'
+    ? session.variationa_file_url
+    : session.variationb_file_url;
+
+/**
+ * One selection per recommendation: titled by its statistic, an "Original"
+ * column with the session's variation images, then one column per result key.
+ */
 export const toSelection = (
-  recommendation: RecommendationsDto,
+  session: InferenceSessionDto,
+  recommendation: InferenceSessionDto['recommendations'][number],
 ): ResultSelection => {
   const entries = Object.entries(recommendation.results);
 
@@ -16,13 +29,19 @@ export const toSelection = (
     id: recommendation.statistic,
     title: recommendation.statistic,
     status: 'ready',
-    columnTitles: entries.map(([key]) => formatResultKey(key)),
+    columnTitles: [
+      ORIGINAL_COLUMN_TITLE,
+      ...entries.map(([key]) => formatResultKey(key)),
+    ],
     rows: VARIATION_KEYS.map((variation) => ({
       id: variation,
       title: capitalize(variation),
-      cells: entries.map(([, result]) =>
-        toGridCell(result.type, result[variation] ?? null),
-      ),
+      cells: [
+        toGridCell('file', getOriginalUrl(session, variation)),
+        ...entries.map(([, result]) =>
+          toGridCell(result.type, result[variation] ?? null),
+        ),
+      ],
     })),
   };
 };
