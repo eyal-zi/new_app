@@ -14,7 +14,10 @@ export const DEFAULT_RETURN_PATH = '/';
 /** The group a signed-in user must be in to use the app. */
 export const REQUIRED_GROUP = 't_projectname';
 
-/** The session owner when `VITE_PASS_LOGIN` skips ADFS, as there is no token. */
+/**
+ * The session owner when `VITE_PASS_LOGIN` skips ADFS, as there is no token.
+ * Everything created in that mode is owned by this user.
+ */
 export const PASS_LOGIN_USERNAME = 'projectname';
 
 /** The entry of the `unique_name` claim that holds the user's email. */

@@ -17,6 +17,7 @@ const requireValue = (name: string, value: string | undefined) => {
     throw new Error(`${name} is required`);
   }
 
+  // Only empty when `VITE_PASS_LOGIN` skips ADFS, which never reads these.
   return value ?? '';
 };
 
