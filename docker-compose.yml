@@ -32,6 +32,7 @@ services:
       target: production
       # Compiled into the bundle. Set these in the shell or a root .env file.
       args:
+        VITE_PASS_LOGIN: ${VITE_PASS_LOGIN:-}
         VITE_ADFS_AUTHORITY: ${VITE_ADFS_AUTHORITY:-}
         VITE_ADFS_CLIENT_ID: ${VITE_ADFS_CLIENT_ID:-}
         VITE_ADFS_CLIENT_SECRET: ${VITE_ADFS_CLIENT_SECRET:-}

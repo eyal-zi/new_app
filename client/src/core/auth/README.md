@@ -16,4 +16,6 @@ Follow the code in this order:
 
 The session owner is the part before the `@` of the email in `unique_name[1]` (`utils/get-username.ts`).
 
+Set `VITE_PASS_LOGIN=true` to skip ADFS during local development: `getAuthStatus` always returns `authorized`, the session owner is `PASS_LOGIN_USERNAME`, and the `VITE_ADFS_*` variables are not required. Never enable it in a deployed build, since the client is the only place access is checked.
+
 Signing out forgets the token in this app. It does not end the ADFS session, so signing in again may not ask for credentials.

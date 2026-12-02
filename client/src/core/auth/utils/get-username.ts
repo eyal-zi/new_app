@@ -1,8 +1,14 @@
-import { UNIQUE_NAME_EMAIL_INDEX } from '../consts';
+import { env } from '@/lib/env';
+
+import { PASS_LOGIN_USERNAME, UNIQUE_NAME_EMAIL_INDEX } from '../consts';
 import { decodeToken } from './decode-token';
 
 /** The part before the `@` of the email in the token. */
 export const getUsername = (token: string | null): string | undefined => {
+  if (env.passLogin) {
+    return PASS_LOGIN_USERNAME;
+  }
+
   const names: unknown = decodeToken(token)?.unique_name;
 
   // Check that this is in fact an array, since the type of `unique_name` is `unknown`. If it isn't, return undefined.

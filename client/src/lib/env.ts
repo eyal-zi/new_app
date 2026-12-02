@@ -8,12 +8,16 @@ if (!baseUrl.startsWith('/')) {
   }
 }
 
+// Skips ADFS sign-in entirely. For local development only: everyone is
+// treated as signed in, and the token is never checked.
+const passLogin = import.meta.env.VITE_PASS_LOGIN === 'true';
+
 const requireValue = (name: string, value: string | undefined) => {
-  if (!value) {
+  if (!value && !passLogin) {
     throw new Error(`${name} is required`);
   }
 
-  return value;
+  return value ?? '';
 };
 
 // Each variable is named in full: Vite only inlines static references.
@@ -32,4 +36,4 @@ const adfs = {
   ),
 };
 
-export const env = { apiUrl: baseUrl, adfs };
+export const env = { apiUrl: baseUrl, passLogin, adfs };

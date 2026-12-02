@@ -1,3 +1,4 @@
+import { env } from '@/lib/env';
 import { useSession } from '@/lib/store';
 
 import { DEFAULT_RETURN_PATH } from './consts';
@@ -9,6 +10,13 @@ let redirecting: Promise<void> | null = null;
 
 /** Sends the browser to ADFS. Concurrent calls share one redirect. */
 export const startSignIn = (returnTo: string): Promise<void> => {
+  // Nothing to sign in to: just leave the signed-out state.
+  if (env.passLogin) {
+    useSession.getState().clearSignedOut();
+    window.location.assign(returnTo);
+    return Promise.resolve();
+  }
+
   if (!redirecting) {
     const state: SignInState = { returnTo };
 
