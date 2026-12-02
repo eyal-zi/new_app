@@ -3,6 +3,8 @@ import {
   MAX_PROGRESS,
   MOCK_DEFAULT_STATISTIC,
   MOCK_EVALUATED_IMAGE_SIZE_PX,
+  MOCK_EXTRA_RESULT_KEY,
+  MOCK_EXTRA_RESULT_KEY_STEP,
   MOCK_FILE_RESULT_STEP,
   MOCK_IMAGE_BASE_URL,
   MOCK_RESULT_FILE_SIZE_PX,
@@ -70,21 +72,28 @@ export const buildMockResults = (
 
       return {
         ...base,
-        recommendations: requested.map((statistic, index) => ({
-          session_id: id,
-          statistic,
-          results: Object.fromEntries(
-            MOCK_RESULT_KEYS.map((key) => [
-              key,
-              result(
-                statistic,
+        recommendations: requested.map((statistic, index) => {
+          const keys =
+            index % MOCK_EXTRA_RESULT_KEY_STEP === 1
+              ? [...MOCK_RESULT_KEYS, MOCK_EXTRA_RESULT_KEY]
+              : MOCK_RESULT_KEYS;
+
+          return {
+            session_id: id,
+            statistic,
+            results: Object.fromEntries(
+              keys.map((key) => [
                 key,
-                index % MOCK_FILE_RESULT_STEP === MOCK_FILE_RESULT_STEP - 1,
-              ),
-            ]),
-          ),
-          status: COMPLETED_STATUS,
-        })),
+                result(
+                  statistic,
+                  key,
+                  index % MOCK_FILE_RESULT_STEP === MOCK_FILE_RESULT_STEP - 1,
+                ),
+              ]),
+            ),
+            status: COMPLETED_STATUS,
+          };
+        }),
       };
     }
 

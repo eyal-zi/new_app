@@ -23,10 +23,19 @@ export const RESULTS_CONTENT_MAX_WIDTH = 1000;
 /** Result fields shown as grid rows; titled by capitalizing the field name. */
 export const VARIATION_KEYS = ['variationa', 'variationb'] as const;
 
+/** Title of the leading grid column showing each variation's source image. */
+export const ORIGINAL_COLUMN_TITLE = 'Original';
+
 /** Shown in a grid cell whose result has no value. */
 export const EMPTY_CELL_LABEL = '—';
 
 export const SELECTION_GRID_ROW_TITLE_WIDTH = 14;
+/** Fixed width of every image column, in theme spacing units. */
+export const SELECTION_GRID_COLUMN_WIDTH = 25;
+/** Columns shown before the rest go behind "Show more". */
+export const SELECTION_GRID_MAX_COLUMNS = 4;
+export const SHOW_MORE_COLUMNS_LABEL = 'Show more';
+export const SHOW_LESS_COLUMNS_LABEL = 'Show less';
 /** Index into `theme.shadows`. */
 export const SELECTION_BAR_ELEVATION = 6;
 

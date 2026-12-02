@@ -1,6 +1,14 @@
-import { Fragment } from 'react';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import { Button } from '@mui/material';
+import { Fragment, useId } from 'react';
 
-import { EMPTY_CELL_LABEL } from '../consts';
+import {
+  EMPTY_CELL_LABEL,
+  SELECTION_GRID_MAX_COLUMNS,
+  SHOW_LESS_COLUMNS_LABEL,
+  SHOW_MORE_COLUMNS_LABEL,
+} from '../consts';
 import type { GridCell, SelectedImage, SelectionGridRow } from '../types';
 import { ScoreCell } from './score-cell';
 import { SelectableImage } from './selectable-image';
@@ -8,7 +16,9 @@ import {
   ColumnTitle,
   EmptyCell,
   GridRoot,
+  GridScroller,
   RowTitle,
+  ToggleRow,
 } from './selection-grid.styles';
 
 type SelectionGridProps = {
@@ -17,6 +27,9 @@ type SelectionGridProps = {
   rows: readonly SelectionGridRow[];
   selectedIds: ReadonlySet<string>;
   onToggleImage: (image: SelectedImage) => void;
+  /** Whether the columns beyond the maximum are shown. */
+  expanded: boolean;
+  onToggleExpanded: () => void;
 };
 
 export const SelectionGrid = ({
@@ -25,9 +38,20 @@ export const SelectionGrid = ({
   rows,
   selectedIds,
   onToggleImage,
+  expanded,
+  onToggleExpanded,
 }: SelectionGridProps) => {
+  const gridId = useId();
+
+  const collapsible = columnTitles.length > SELECTION_GRID_MAX_COLUMNS;
+  const visibleColumnCount =
+    collapsible && !expanded ? SELECTION_GRID_MAX_COLUMNS : columnTitles.length;
+
+  const visibleColumns = <T,>(items: readonly T[]) =>
+    items.slice(0, visibleColumnCount);
+
   const renderColumnTitle = (title: string) => (
-    <ColumnTitle key={title} variant="subtitle2">
+    <ColumnTitle key={title} variant="subtitle1">
       {title}
     </ColumnTitle>
   );
@@ -61,16 +85,35 @@ export const SelectionGrid = ({
 
   const renderRow = (row: SelectionGridRow) => (
     <Fragment key={row.id}>
-      <RowTitle variant="body2">{row.title}</RowTitle>
-      {row.cells.map((cell, index) => renderCell(row, cell, index))}
+      <RowTitle variant="body1">{row.title}</RowTitle>
+      {visibleColumns(row.cells).map((cell, index) =>
+        renderCell(row, cell, index),
+      )}
     </Fragment>
   );
 
   return (
-    <GridRoot columns={columnTitles.length}>
-      <span />
-      {columnTitles.map(renderColumnTitle)}
-      {rows.map(renderRow)}
-    </GridRoot>
+    <>
+      <GridScroller>
+        <GridRoot id={gridId} columns={visibleColumnCount}>
+          <span />
+          {visibleColumns(columnTitles).map(renderColumnTitle)}
+          {rows.map(renderRow)}
+        </GridRoot>
+      </GridScroller>
+      {collapsible && (
+        <ToggleRow>
+          <Button
+            variant="outlined"
+            onClick={onToggleExpanded}
+            aria-expanded={expanded}
+            aria-controls={gridId}
+            endIcon={expanded ? <ChevronLeftIcon /> : <ChevronRightIcon />}
+          >
+            {expanded ? SHOW_LESS_COLUMNS_LABEL : SHOW_MORE_COLUMNS_LABEL}
+          </Button>
+        </ToggleRow>
+      )}
+    </>
   );
 };
