@@ -1,4 +1,4 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import { enqueueSnackbar } from 'notistack';
 import { useState } from 'react';
 
@@ -78,12 +78,6 @@ export const SessionsPage = () => {
 
   return (
     <Stack spacing={3}>
-      <Box>
-        <Typography variant="h4">Sessions</Typography>
-        <Typography color="text.secondary">
-          Browse, search and manage all sessions.
-        </Typography>
-      </Box>
       <SessionsContent>
         <InfoFilterBar
           filter={table.infoFilter}
