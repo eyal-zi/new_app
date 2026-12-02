@@ -14,7 +14,9 @@ export const startSignIn = (returnTo: string): Promise<void> => {
   // signed-out state.
   if (env.passLogin) {
     window.location.assign(returnTo);
-    return Promise.resolve();
+
+    // Never settles: the page reloads, as with the ADFS redirect.
+    return new Promise<void>(() => {});
   }
 
   if (!redirecting) {

@@ -30,7 +30,7 @@ cp client/.env.example client/.env
 
 Copy these files only on first setup; keep your existing settings when updating a project. Real `.env` files are ignored by Git.
 
-The `VITE_ADFS_*` values in `client/.env.example` point at the local mock ADFS service, so no changes are needed for development. The client does not start without them, unless `VITE_PASS_LOGIN=true` skips ADFS for local development (never in a deployed build). If you already have a `client/.env`, copy these values into it, or use your own ADFS (see [Connect ADFS](#connect-adfs)).
+The `VITE_ADFS_*` values in `client/.env.example` point at the local mock ADFS service, so no changes are needed for development. The client does not start without them, unless `VITE_PASS_LOGIN=true` skips ADFS for local development (only with `VITE_APP_ENV=development`, which is never set in production builds). If you already have a `client/.env`, copy these values into it, or use your own ADFS (see [Connect ADFS](#connect-adfs)).
 
 Start the development stack:
 
@@ -124,15 +124,16 @@ For the relevant files, see [the authentication guide](client/src/core/auth/READ
 
 The example files are configured for development **inside Docker**:
 
-| Setting           | File          | Purpose                                                  |
-| ----------------- | ------------- | -------------------------------------------------------- |
-| `DATABASE_URL`    | `api/.env`    | PostgreSQL connection; Docker hostname is `db`           |
-| `CLIENT_ORIGIN`   | `api/.env`    | Allowed frontend origin                                  |
-| `PORT`            | `api/.env`    | API port; default 3000                                   |
-| `API_PUBLIC_URL`  | `api/.env`    | Browser-reachable API address used in upload links       |
-| `VITE_API_URL`    | `client/.env` | API address as the browser reaches it                    |
-| `VITE_ADFS_*`     | `client/.env` | ADFS sign-in settings; see [Connect ADFS](#connect-adfs) |
-| `VITE_PASS_LOGIN` | `client/.env` | `true` skips ADFS sign-in; local development only        |
+| Setting           | File          | Purpose                                                     |
+| ----------------- | ------------- | ----------------------------------------------------------- |
+| `DATABASE_URL`    | `api/.env`    | PostgreSQL connection; Docker hostname is `db`              |
+| `CLIENT_ORIGIN`   | `api/.env`    | Allowed frontend origin                                     |
+| `PORT`            | `api/.env`    | API port; default 3000                                      |
+| `API_PUBLIC_URL`  | `api/.env`    | Browser-reachable API address used in upload links          |
+| `VITE_API_URL`    | `client/.env` | API address as the browser reaches it                       |
+| `VITE_APP_ENV`    | `client/.env` | `development` in the example; unset in deployed builds      |
+| `VITE_ADFS_*`     | `client/.env` | ADFS sign-in settings; see [Connect ADFS](#connect-adfs)    |
+| `VITE_PASS_LOGIN` | `client/.env` | `true` skips ADFS sign-in; needs `VITE_APP_ENV=development` |
 
 PostgreSQL development credentials are defined in `docker-compose-dev.yml`: user `user`, password `password`, database `app`. Keep them consistent with `DATABASE_URL`. Initialization settings only apply when the database volume is first created.
 

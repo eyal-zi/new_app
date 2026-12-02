@@ -8,17 +8,24 @@ if (!baseUrl.startsWith('/')) {
   }
 }
 
-// Skips ADFS sign-in entirely. For local development only: everyone is
-// treated as signed in, and the token is never checked.
-const passLogin = import.meta.env.VITE_PASS_LOGIN === 'true';
+// Skips ADFS sign-in entirely: everyone is treated as signed in, and the token
+// is never checked. Only honored when `VITE_APP_ENV` is `development`, which
+// is set in `client/.env` and never passed to the production image build.
+const passLogin =
+  import.meta.env.VITE_APP_ENV === 'development' &&
+  import.meta.env.VITE_PASS_LOGIN === 'true';
 
 const requireValue = (name: string, value: string | undefined) => {
-  if (!value && !passLogin) {
+  // ADFS is never contacted, so the empty value is never sent anywhere.
+  if (passLogin) {
+    return value ?? '';
+  }
+
+  if (!value) {
     throw new Error(`${name} is required`);
   }
 
-  // Only empty when `VITE_PASS_LOGIN` skips ADFS, which never reads these.
-  return value ?? '';
+  return value;
 };
 
 // Each variable is named in full: Vite only inlines static references.
