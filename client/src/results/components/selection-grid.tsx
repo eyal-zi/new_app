@@ -57,17 +57,16 @@ export const SelectionGrid = ({
   );
 
   const renderCell = (row: SelectionGridRow, cell: GridCell, index: number) => {
-    const key = `${selectionId}:${row.id}:${index}`;
+    const id = `${selectionId}:${row.id}:${index}`;
 
     if (cell.type === 'empty') {
-      return <EmptyCell key={key}>{EMPTY_CELL_LABEL}</EmptyCell>;
+      return <EmptyCell key={id}>{EMPTY_CELL_LABEL}</EmptyCell>;
     }
 
     if (cell.type === 'score') {
-      return <ScoreCell key={key} score={cell.score} />;
+      return <ScoreCell key={id} score={cell.score} />;
     }
 
-    const id = cell.imageId ?? key;
     const image: SelectedImage = {
       id,
       src: cell.url,
@@ -76,7 +75,7 @@ export const SelectionGrid = ({
 
     return (
       <SelectableImage
-        key={key}
+        key={id}
         image={image}
         selected={selectedIds.has(id)}
         onToggle={onToggleImage}

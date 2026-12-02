@@ -18,12 +18,10 @@ export type ResultImage = {
 
 /**
  * A grid cell: an image when the statistic type is `file`, a 0-1 score when it
- * is `score`, and `empty` when the result has no usable value. A file cell's
- * `imageId` overrides its per-grid selection id, so the same image shown in
- * several grids is selected (and compared) only once.
+ * is `score`, and `empty` when the result has no usable value.
  */
 export type GridCell =
-  | { type: 'file'; url: string; imageId?: string }
+  | { type: 'file'; url: string }
   | { type: 'score'; score: number }
   | { type: 'empty' };
 

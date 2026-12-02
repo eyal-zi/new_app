@@ -3,11 +3,7 @@ import type {
   RecommendationsDto,
 } from '@/api/generated/model';
 
-import {
-  ORIGINAL_COLUMN_TITLE,
-  ORIGINAL_IMAGE_ID_PREFIX,
-  VARIATION_KEYS,
-} from '../consts';
+import { ORIGINAL_COLUMN_TITLE, VARIATION_KEYS } from '../consts';
 import type { ResultSelection } from '../types';
 import { capitalize } from './capitalize';
 import { formatResultKey } from './format-result-key';
@@ -48,12 +44,7 @@ const toSelection = (
       id: variation,
       title: capitalize(variation),
       cells: [
-        toGridCell(
-          'file',
-          getOriginalUrl(session, variation),
-          // The same image under every statistic, so one id for all of them.
-          `${ORIGINAL_IMAGE_ID_PREFIX}:${variation}`,
-        ),
+        toGridCell('file', getOriginalUrl(session, variation)),
         ...entries.map(([, result]) =>
           toGridCell(result.type, result[variation] ?? null),
         ),
