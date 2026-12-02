@@ -17,6 +17,7 @@ import {
   EmptyCell,
   GridRoot,
   GridScroller,
+  MoreColumnsIndicator,
   RowTitle,
   ToggleRow,
 } from './selection-grid.styles';
@@ -46,6 +47,8 @@ export const SelectionGrid = ({
   const collapsible = columnTitles.length > SELECTION_GRID_MAX_COLUMNS;
   const visibleColumnCount =
     collapsible && !expanded ? SELECTION_GRID_MAX_COLUMNS : columnTitles.length;
+
+  const hiddenColumnCount = columnTitles.length - visibleColumnCount;
 
   const visibleColumns = <T,>(items: readonly T[]) =>
     items.slice(0, visibleColumnCount);
@@ -95,9 +98,20 @@ export const SelectionGrid = ({
   return (
     <>
       <GridScroller>
-        <GridRoot id={gridId} columns={visibleColumnCount}>
+        <GridRoot
+          id={gridId}
+          columns={visibleColumnCount}
+          hasMore={hiddenColumnCount > 0}
+        >
           <span />
           {visibleColumns(columnTitles).map(renderColumnTitle)}
+          {hiddenColumnCount > 0 && (
+            <MoreColumnsIndicator
+              rowCount={rows.length + 1}
+              columns={visibleColumnCount}
+              aria-hidden
+            />
+          )}
           {rows.map(renderRow)}
         </GridRoot>
       </GridScroller>
@@ -110,7 +124,9 @@ export const SelectionGrid = ({
             aria-controls={gridId}
             endIcon={expanded ? <ChevronLeftIcon /> : <ChevronRightIcon />}
           >
-            {expanded ? SHOW_LESS_COLUMNS_LABEL : SHOW_MORE_COLUMNS_LABEL}
+            {expanded
+              ? SHOW_LESS_COLUMNS_LABEL
+              : `${SHOW_MORE_COLUMNS_LABEL} (${hiddenColumnCount})`}
           </Button>
         </ToggleRow>
       )}

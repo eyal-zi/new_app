@@ -5,7 +5,6 @@ import { INFERENCE_RESULTS_SUBTITLE, INFERENCE_RESULTS_TITLE } from '../consts';
 import { useImageSelection } from '../hooks/use-image-selection';
 import type { ResultSelection } from '../types';
 import { CompareDialog } from './compare-dialog';
-import { ResultsContent } from './results-content';
 import { SelectionBar } from './selection-bar';
 import { SelectionItem } from './selection-item';
 
@@ -38,9 +37,7 @@ export const InferenceResultsPage = ({
           {INFERENCE_RESULTS_SUBTITLE}
         </Typography>
       </Box>
-      <ResultsContent spacing={1}>
-        {selections.map(renderSelection)}
-      </ResultsContent>
+      <Stack spacing={1}>{selections.map(renderSelection)}</Stack>
       <SelectionBar
         count={selection.images.length}
         onClear={selection.clear}

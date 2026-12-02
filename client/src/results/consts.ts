@@ -18,7 +18,12 @@ export const SKELETON_TILE_HEIGHT = 25;
 export const PROGRESS_MAX_WIDTH = 480;
 export const PROGRESS_DECIMALS = 3;
 
-export const RESULTS_CONTENT_MAX_WIDTH = 1000;
+/** Side inset of the results list on narrow screens, in theme spacing units. */
+export const RESULTS_LIST_INSET_NARROW = 4;
+/** Side inset of the results list from the `md` breakpoint up, in theme spacing units. */
+export const RESULTS_LIST_INSET = 16;
+/** Widest a result set's gallery grows, in theme spacing units. */
+export const RESULT_GALLERY_MAX_WIDTH = 125;
 
 /** Result fields shown as grid rows; titled by capitalizing the field name. */
 export const VARIATION_KEYS = ['variationa', 'variationb'] as const;
@@ -34,6 +39,10 @@ export const SELECTION_GRID_ROW_TITLE_WIDTH = 14;
 export const SELECTION_GRID_COLUMN_WIDTH = 25;
 /** Columns shown before the rest go behind "Show more". */
 export const SELECTION_GRID_MAX_COLUMNS = 4;
+/** Width of the column holding the "more columns" indicator, in theme spacing units. */
+export const SELECTION_GRID_MORE_STRIP_WIDTH = 18;
+/** Size of the "more columns" indicator icon, in theme spacing units. */
+export const SELECTION_GRID_MORE_ICON_SIZE = 16;
 export const SHOW_MORE_COLUMNS_LABEL = 'Show more';
 export const SHOW_LESS_COLUMNS_LABEL = 'Show less';
 /** Index into `theme.shadows`. */
