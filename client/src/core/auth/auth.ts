@@ -1,3 +1,4 @@
+import { env } from '@/lib/env';
 import { useSession } from '@/lib/store';
 
 import { DEFAULT_RETURN_PATH } from './consts';
@@ -9,6 +10,15 @@ let redirecting: Promise<void> | null = null;
 
 /** Sends the browser to ADFS. Concurrent calls share one redirect. */
 export const startSignIn = (returnTo: string): Promise<void> => {
+  // Nothing to sign in to: reload the page, which also resets the in-memory
+  // signed-out state.
+  if (env.passLogin) {
+    window.location.assign(returnTo);
+
+    // Never settles: the page reloads, as with the ADFS redirect.
+    return new Promise<void>(() => {});
+  }
+
   if (!redirecting) {
     const state: SignInState = { returnTo };
 
@@ -47,6 +57,11 @@ let completing: Promise<string | null> | null = null;
  * Concurrent calls share one attempt, as the response can only be used once.
  */
 export const completeSignIn = (): Promise<string | null> => {
+  // There is no ADFS response to handle: the library has no settings to use.
+  if (env.passLogin) {
+    return Promise.resolve(DEFAULT_RETURN_PATH);
+  }
+
   if (!completing) {
     completing = loginCallback().finally(() => {
       completing = null;

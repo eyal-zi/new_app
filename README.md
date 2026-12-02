@@ -30,7 +30,7 @@ cp client/.env.example client/.env
 
 Copy these files only on first setup; keep your existing settings when updating a project. Real `.env` files are ignored by Git.
 
-The `VITE_ADFS_*` values in `client/.env.example` point at the local mock ADFS service, so no changes are needed for development. The client does not start without them. If you already have a `client/.env`, copy these values into it, or use your own ADFS (see [Connect ADFS](#connect-adfs)).
+The `VITE_ADFS_*` values in `client/.env.example` point at the local mock ADFS service, so no changes are needed for development. The client does not start without them, unless `VITE_PASS_LOGIN=true` skips ADFS for local development (only with `VITE_APP_ENV=development`, which is never set in production builds). If you already have a `client/.env`, copy these values into it, or use your own ADFS (see [Connect ADFS](#connect-adfs)).
 
 Start the development stack:
 
@@ -86,7 +86,7 @@ Everything under `client/src/demo/` is example UI. It includes the navigation la
 5. Rename the project metadata in the package files, update application text and theme, and set `LOG_SERVICE_NAME` in `api/.env`.
 6. Run `npm run typecheck` and `npm run build`.
 
-Keep the root route's `beforeLoad: requireSession`. It protects all child routes by default, including new pages. `/login` and `/unauthorized` are the explicit exceptions: ADFS redirects back to the first, and the second lets a failed sign-in display its recovery button. A pathless layout route only provides layout; authentication comes from the root.
+Keep the root route's `beforeLoad: requireSession`. It protects all child routes by default, including new pages. `/login/auth` and `/unauthorized` are the explicit exceptions: ADFS redirects back to the first, and the second lets a failed sign-in display its recovery button. A pathless layout route only provides layout; authentication comes from the root.
 
 The demo layout also contains example logout handling. If your new layout needs it, carry it over when replacing the layout.
 
@@ -102,7 +102,7 @@ VITE_ADFS_CLIENT_ID=your-client-id
 VITE_ADFS_CLIENT_SECRET=your-client-secret
 ```
 
-In ADFS, register `<frontend origin>/login` (for development, `http://localhost:5173/login`) as a redirect URI, and allow the frontend origin to call ADFS from the browser (CORS). The client always requests the `openid profile` scope with the authorization code flow (`code` response type); both are set in `client/src/core/auth/consts.ts`. The PKCE step of that flow needs HTTPS or `localhost`.
+In ADFS, register `<frontend origin>/login/auth` (for development, `http://localhost:5173/login/auth`) as a redirect URI, and allow the frontend origin to call ADFS from the browser (CORS). The client always requests the `openid profile` scope with the authorization code flow (`code` response type); both are set in `client/src/core/auth/consts.ts`. The PKCE step of that flow needs HTTPS or `localhost`.
 
 All `VITE_` values, **including the client secret**, are compiled into the browser bundle, so anyone who can load the app can read them.
 
@@ -124,14 +124,16 @@ For the relevant files, see [the authentication guide](client/src/core/auth/READ
 
 The example files are configured for development **inside Docker**:
 
-| Setting          | File          | Purpose                                                  |
-| ---------------- | ------------- | -------------------------------------------------------- |
-| `DATABASE_URL`   | `api/.env`    | PostgreSQL connection; Docker hostname is `db`           |
-| `CLIENT_ORIGIN`  | `api/.env`    | Allowed frontend origin                                  |
-| `PORT`           | `api/.env`    | API port; default 3000                                   |
-| `API_PUBLIC_URL` | `api/.env`    | Browser-reachable API address used in upload links       |
-| `VITE_API_URL`   | `client/.env` | API address as the browser reaches it                    |
-| `VITE_ADFS_*`    | `client/.env` | ADFS sign-in settings; see [Connect ADFS](#connect-adfs) |
+| Setting           | File          | Purpose                                                     |
+| ----------------- | ------------- | ----------------------------------------------------------- |
+| `DATABASE_URL`    | `api/.env`    | PostgreSQL connection; Docker hostname is `db`              |
+| `CLIENT_ORIGIN`   | `api/.env`    | Allowed frontend origin                                     |
+| `PORT`            | `api/.env`    | API port; default 3000                                      |
+| `API_PUBLIC_URL`  | `api/.env`    | Browser-reachable API address used in upload links          |
+| `VITE_API_URL`    | `client/.env` | API address as the browser reaches it                       |
+| `VITE_APP_ENV`    | `client/.env` | `development` in the example; unset in deployed builds      |
+| `VITE_ADFS_*`     | `client/.env` | ADFS sign-in settings; see [Connect ADFS](#connect-adfs)    |
+| `VITE_PASS_LOGIN` | `client/.env` | `true` skips ADFS sign-in; needs `VITE_APP_ENV=development` |
 
 PostgreSQL development credentials are defined in `docker-compose-dev.yml`: user `user`, password `password`, database `app`. Keep them consistent with `DATABASE_URL`. Initialization settings only apply when the database volume is first created.
 
