@@ -5,6 +5,7 @@ import {
   EVALUATION_RESULTS_TITLE,
 } from '../consts';
 import type { ResultSet as ResultSetData } from '../types';
+import { SetList } from './evaluation-results-page.styles';
 import { ResultSet } from './result-set';
 
 type EvaluationResultsPageProps = {
@@ -28,7 +29,7 @@ export const EvaluationResultsPage = ({
         {EVALUATION_RESULTS_SUBTITLE}
       </Typography>
     </Box>
-    <Stack spacing={4}>
+    <SetList spacing={4}>
       {sets.map((set) => (
         <ResultSet
           key={set.id}
@@ -37,6 +38,6 @@ export const EvaluationResultsPage = ({
           cancelingIds={cancelingIds}
         />
       ))}
-    </Stack>
+    </SetList>
   </Stack>
 );

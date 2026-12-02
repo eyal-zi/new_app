@@ -1,13 +1,23 @@
 import { Button, LinearProgress, Skeleton } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import { RESULT_COLUMNS, SKELETON_TILE_HEIGHT } from '../consts';
+import {
+  RESULT_COLUMNS,
+  RESULT_GALLERY_MAX_WIDTH,
+  SKELETON_TILE_HEIGHT,
+} from '../consts';
 
 export const ResultSetRoot = styled('section')(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
   gap: theme.spacing(1),
-  padding: theme.spacing(0, 16),
+}));
+
+/** Caps the gallery so tiles (1:1) stay a sensible size on wide screens. */
+export const GalleryFrame = styled('div')(({ theme }) => ({
+  width: '100%',
+  maxWidth: theme.spacing(RESULT_GALLERY_MAX_WIDTH),
+  alignSelf: 'center',
 }));
 
 export const RunningBar = styled(LinearProgress)({ width: '100%' });
