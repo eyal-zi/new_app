@@ -30,6 +30,14 @@ export const ORIGINAL_COLUMN_TITLE = 'Original';
 export const EMPTY_CELL_LABEL = '—';
 
 export const SELECTION_GRID_ROW_TITLE_WIDTH = 14;
+/** Fixed width of every image column, in theme spacing units. */
+export const SELECTION_GRID_COLUMN_WIDTH = 25;
+/** Above this many columns, the grid collapses to its first few. */
+export const SELECTION_GRID_MAX_COLUMNS = 4;
+/** Columns shown while collapsed; the rest scroll into view once expanded. */
+export const SELECTION_GRID_COLLAPSED_COLUMNS = 2;
+export const SHOW_MORE_COLUMNS_LABEL = 'Show more';
+export const SHOW_LESS_COLUMNS_LABEL = 'Show less';
 /** Index into `theme.shadows`. */
 export const SELECTION_BAR_ELEVATION = 6;
 
