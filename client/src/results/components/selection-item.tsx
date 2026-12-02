@@ -1,5 +1,6 @@
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { AccordionDetails, AccordionSummary, Typography } from '@mui/material';
+import { useState } from 'react';
 
 import type { ResultSelection, SelectedImage } from '../types';
 import { SelectionGrid } from './selection-grid';
@@ -16,6 +17,11 @@ export const SelectionItem = ({
   selectedIds,
   onToggleImage,
 }: SelectionItemProps) => {
+  // Kept here, not in the grid, which unmounts whenever the accordion closes.
+  const [columnsExpanded, setColumnsExpanded] = useState(false);
+
+  const toggleColumnsExpanded = () => setColumnsExpanded((current) => !current);
+
   return (
     // Uncontrolled and closed by default.
     <SelectionAccordion
@@ -32,6 +38,8 @@ export const SelectionItem = ({
           onToggleImage={onToggleImage}
           columnTitles={selection.columnTitles}
           rows={selection.rows}
+          expanded={columnsExpanded}
+          onToggleExpanded={toggleColumnsExpanded}
         />
       </AccordionDetails>
     </SelectionAccordion>

@@ -37,7 +37,7 @@ import { describeFailedStatus } from '../utils/describe-failed-status';
 import { isTerminalStatus } from '../utils/is-terminal-status';
 import { refetchWhileInProgress } from '../utils/refetch-while-in-progress';
 import { toResultSet } from '../utils/to-result-set';
-import { toSelection } from '../utils/to-selection';
+import { toSelections } from '../utils/to-selection';
 
 const isSessionType = (value: string): value is SessionType =>
   (SESSION_TYPES as readonly string[]).includes(value);
@@ -151,7 +151,5 @@ export const SessionResultsPage = () => {
     return <ErrorState message={NO_INFERENCE_RESULTS_MESSAGE} />;
   }
 
-  return (
-    <InferenceResultsPage selections={data.recommendations.map(toSelection)} />
-  );
+  return <InferenceResultsPage selections={toSelections(data)} />;
 };

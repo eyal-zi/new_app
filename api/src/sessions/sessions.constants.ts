@@ -46,6 +46,10 @@ export const UPLOAD_FIELDS = {
 // generated results after this delay.
 export const MOCK_PROCESSING_DELAY_MS = 5000;
 export const MOCK_RESULT_KEYS = ['_front_view', '_side_view', '_top_view'];
+// Only some statistics get MOCK_EXTRA_RESULT_KEY (those whose index modulo
+// MOCK_EXTRA_RESULT_KEY_STEP is 1), so the client sees both column counts.
+export const MOCK_EXTRA_RESULT_KEY = '_bottom_view';
+export const MOCK_EXTRA_RESULT_KEY_STEP = 3;
 export const MOCK_DEFAULT_STATISTIC = 'tomato';
 export const MOCK_SCORE_DECIMALS = 3;
 // Every MOCK_FILE_RESULT_STEP-th statistic (the last of each group) yields
