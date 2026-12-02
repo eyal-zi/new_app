@@ -2,7 +2,7 @@ export const ADFS_SCOPE = 'openid profile';
 /** The authorization code flow, the only one the sign-in library supports. */
 export const ADFS_RESPONSE_TYPE = 'code';
 
-export const LOGIN_PATH = '/login';
+export const LOGIN_PATH = '/login/auth';
 export const UNAUTHORIZED_PATH = '/unauthorized';
 
 /** Reachable without being signed in. */

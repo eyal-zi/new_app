@@ -86,7 +86,7 @@ Everything under `client/src/demo/` is example UI. It includes the navigation la
 5. Rename the project metadata in the package files, update application text and theme, and set `LOG_SERVICE_NAME` in `api/.env`.
 6. Run `npm run typecheck` and `npm run build`.
 
-Keep the root route's `beforeLoad: requireSession`. It protects all child routes by default, including new pages. `/login` and `/unauthorized` are the explicit exceptions: ADFS redirects back to the first, and the second lets a failed sign-in display its recovery button. A pathless layout route only provides layout; authentication comes from the root.
+Keep the root route's `beforeLoad: requireSession`. It protects all child routes by default, including new pages. `/login/auth` and `/unauthorized` are the explicit exceptions: ADFS redirects back to the first, and the second lets a failed sign-in display its recovery button. A pathless layout route only provides layout; authentication comes from the root.
 
 The demo layout also contains example logout handling. If your new layout needs it, carry it over when replacing the layout.
 
@@ -102,7 +102,7 @@ VITE_ADFS_CLIENT_ID=your-client-id
 VITE_ADFS_CLIENT_SECRET=your-client-secret
 ```
 
-In ADFS, register `<frontend origin>/login` (for development, `http://localhost:5173/login`) as a redirect URI, and allow the frontend origin to call ADFS from the browser (CORS). The client always requests the `openid profile` scope with the authorization code flow (`code` response type); both are set in `client/src/core/auth/consts.ts`. The PKCE step of that flow needs HTTPS or `localhost`.
+In ADFS, register `<frontend origin>/login/auth` (for development, `http://localhost:5173/login/auth`) as a redirect URI, and allow the frontend origin to call ADFS from the browser (CORS). The client always requests the `openid profile` scope with the authorization code flow (`code` response type); both are set in `client/src/core/auth/consts.ts`. The PKCE step of that flow needs HTTPS or `localhost`.
 
 All `VITE_` values, **including the client secret**, are compiled into the browser bundle, so anyone who can load the app can read them.
 

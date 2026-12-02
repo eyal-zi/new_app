@@ -2,7 +2,7 @@
 
 Authentication and authorization happen entirely in the client. The API does not check tokens.
 
-The client signs in with ADFS using the `UserManager` from `oidc-client-ts`, configured through the `VITE_ADFS_*` variables in `client/.env`. Register `<frontend origin>/login` as a redirect URI. For local development, the values in `client/.env.example` use the [mock ADFS service](../../../../mock-adfs/README.md).
+The client signs in with ADFS using the `UserManager` from `oidc-client-ts`, configured through the `VITE_ADFS_*` variables in `client/.env`. Register `<frontend origin>/login/auth` as a redirect URI. For local development, the values in `client/.env.example` use the [mock ADFS service](../../../../mock-adfs/README.md).
 
 A user is logged in only when `utils/get-auth-status.ts` returns `authorized`: they have an access token that has not expired, and its `CheckGroup` claim is exactly `REQUIRED_GROUP`. Use that function for every such check. The token's signature is not verified.
 
