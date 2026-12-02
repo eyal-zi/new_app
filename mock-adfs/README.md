@@ -7,7 +7,7 @@ From the repository root, run `npm run dev:adfs`. It loads `api/.env`. Developme
 Configuration:
 
 - `MOCK_ADFS_PORT`: listening port, default `4000`.
-- `CLIENT_ORIGIN`: the frontend origin, default `http://localhost:5173`. The only accepted redirect URI is `<CLIENT_ORIGIN>/login`, and only this origin may call the service from the browser.
+- `CLIENT_ORIGIN`: the frontend origin, default `http://localhost:5173`. The only accepted redirect URI is `<CLIENT_ORIGIN>/login/auth`, and only this origin may call the service from the browser.
 
 The `VITE_ADFS_*` values in `client/.env.example` point the client at this service.
 
