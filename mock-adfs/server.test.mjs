@@ -6,7 +6,7 @@ import test from 'node:test';
 import { createMockAdfsServer } from './server.mjs';
 
 const clientOrigin = 'http://localhost:5173';
-const redirectUri = `${clientOrigin}/login`;
+const redirectUri = `${clientOrigin}/login/auth`;
 const verifier = 'v'.repeat(43);
 const authorizationRequest = {
   client_id: 'client',

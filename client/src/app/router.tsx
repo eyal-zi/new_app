@@ -6,7 +6,7 @@ import {
   redirect,
 } from '@tanstack/react-router';
 
-import { LOGIN_PATH, UNAUTHORIZED_PATH } from '@/core/auth/consts';
+import { LOGIN_CALLBACK_PATH, UNAUTHORIZED_PATH } from '@/core/auth/consts';
 import { requireSession } from '@/core/auth/require-session';
 import { SessionGate } from '@/core/auth/session-gate';
 import { LoginPage } from '@/core/pages/login-page';
@@ -55,7 +55,7 @@ const unauthorizedRoute = createRoute({
 
 const loginRoute = createRoute({
   getParentRoute: () => root,
-  path: LOGIN_PATH,
+  path: LOGIN_CALLBACK_PATH,
   component: LoginPage,
 });
 

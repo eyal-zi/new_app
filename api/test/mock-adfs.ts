@@ -3,7 +3,7 @@ import type { Server } from 'node:http';
 
 const CLIENT_ORIGIN = 'http://localhost:5173';
 const CLIENT_ID = 'mock-client-id';
-const REDIRECT_URI = `${CLIENT_ORIGIN}/login`;
+const REDIRECT_URI = `${CLIENT_ORIGIN}/login/auth`;
 
 export const startMockAdfs = async () => {
   const modulePath = '../../mock-adfs/server.mjs';
