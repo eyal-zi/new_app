@@ -1,11 +1,10 @@
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { Button } from '@mui/material';
-import { Fragment, useState } from 'react';
+import { Fragment, useId } from 'react';
 
 import {
   EMPTY_CELL_LABEL,
-  SELECTION_GRID_COLLAPSED_COLUMNS,
   SELECTION_GRID_MAX_COLUMNS,
   SHOW_LESS_COLUMNS_LABEL,
   SHOW_MORE_COLUMNS_LABEL,
@@ -28,6 +27,9 @@ type SelectionGridProps = {
   rows: readonly SelectionGridRow[];
   selectedIds: ReadonlySet<string>;
   onToggleImage: (image: SelectedImage) => void;
+  /** Whether the columns beyond the maximum are shown. */
+  expanded: boolean;
+  onToggleExpanded: () => void;
 };
 
 export const SelectionGrid = ({
@@ -36,16 +38,17 @@ export const SelectionGrid = ({
   rows,
   selectedIds,
   onToggleImage,
+  expanded,
+  onToggleExpanded,
 }: SelectionGridProps) => {
-  const [expanded, setExpanded] = useState(false);
+  const gridId = useId();
 
   const collapsible = columnTitles.length > SELECTION_GRID_MAX_COLUMNS;
-  const visibleCount =
-    collapsible && !expanded
-      ? SELECTION_GRID_COLLAPSED_COLUMNS
-      : columnTitles.length;
+  const visibleColumnCount =
+    collapsible && !expanded ? SELECTION_GRID_MAX_COLUMNS : columnTitles.length;
 
-  const toggleExpanded = () => setExpanded((current) => !current);
+  const visibleColumns = <T,>(items: readonly T[]) =>
+    items.slice(0, visibleColumnCount);
 
   const renderColumnTitle = (title: string) => (
     <ColumnTitle key={title} variant="subtitle1">
@@ -54,16 +57,17 @@ export const SelectionGrid = ({
   );
 
   const renderCell = (row: SelectionGridRow, cell: GridCell, index: number) => {
-    const id = `${selectionId}:${row.id}:${index}`;
+    const key = `${selectionId}:${row.id}:${index}`;
 
     if (cell.type === 'empty') {
-      return <EmptyCell key={id}>{EMPTY_CELL_LABEL}</EmptyCell>;
+      return <EmptyCell key={key}>{EMPTY_CELL_LABEL}</EmptyCell>;
     }
 
     if (cell.type === 'score') {
-      return <ScoreCell key={id} score={cell.score} />;
+      return <ScoreCell key={key} score={cell.score} />;
     }
 
+    const id = cell.imageId ?? key;
     const image: SelectedImage = {
       id,
       src: cell.url,
@@ -72,7 +76,7 @@ export const SelectionGrid = ({
 
     return (
       <SelectableImage
-        key={id}
+        key={key}
         image={image}
         selected={selectedIds.has(id)}
         onToggle={onToggleImage}
@@ -83,18 +87,18 @@ export const SelectionGrid = ({
   const renderRow = (row: SelectionGridRow) => (
     <Fragment key={row.id}>
       <RowTitle variant="body1">{row.title}</RowTitle>
-      {row.cells
-        .slice(0, visibleCount)
-        .map((cell, index) => renderCell(row, cell, index))}
+      {visibleColumns(row.cells).map((cell, index) =>
+        renderCell(row, cell, index),
+      )}
     </Fragment>
   );
 
   return (
     <>
       <GridScroller>
-        <GridRoot columns={visibleCount}>
+        <GridRoot id={gridId} columns={visibleColumnCount}>
           <span />
-          {columnTitles.slice(0, visibleCount).map(renderColumnTitle)}
+          {visibleColumns(columnTitles).map(renderColumnTitle)}
           {rows.map(renderRow)}
         </GridRoot>
       </GridScroller>
@@ -102,7 +106,9 @@ export const SelectionGrid = ({
         <ToggleRow>
           <Button
             variant="outlined"
-            onClick={toggleExpanded}
+            onClick={onToggleExpanded}
+            aria-expanded={expanded}
+            aria-controls={gridId}
             endIcon={expanded ? <ChevronLeftIcon /> : <ChevronRightIcon />}
           >
             {expanded ? SHOW_LESS_COLUMNS_LABEL : SHOW_MORE_COLUMNS_LABEL}

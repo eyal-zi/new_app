@@ -21,7 +21,7 @@ export const GridRoot = styled('div', {
 
 export const ToggleRow = styled('div')(({ theme }) => ({
   display: 'flex',
-  justifyContent: 'flex-end',
+  justifyContent: 'flex-start',
   marginTop: theme.spacing(1),
 }));
 

@@ -25,6 +25,8 @@ export const VARIATION_KEYS = ['variationa', 'variationb'] as const;
 
 /** Title of the leading grid column showing each variation's source image. */
 export const ORIGINAL_COLUMN_TITLE = 'Original';
+/** Selection id prefix of the original images, shared by every statistic's grid. */
+export const ORIGINAL_IMAGE_ID_PREFIX = 'original';
 
 /** Shown in a grid cell whose result has no value. */
 export const EMPTY_CELL_LABEL = '—';
@@ -32,10 +34,8 @@ export const EMPTY_CELL_LABEL = '—';
 export const SELECTION_GRID_ROW_TITLE_WIDTH = 14;
 /** Fixed width of every image column, in theme spacing units. */
 export const SELECTION_GRID_COLUMN_WIDTH = 25;
-/** Above this many columns, the grid collapses to its first few. */
+/** Columns shown before the rest go behind "Show more" (scrolled into view once expanded). */
 export const SELECTION_GRID_MAX_COLUMNS = 4;
-/** Columns shown while collapsed; the rest scroll into view once expanded. */
-export const SELECTION_GRID_COLLAPSED_COLUMNS = 2;
 export const SHOW_MORE_COLUMNS_LABEL = 'Show more';
 export const SHOW_LESS_COLUMNS_LABEL = 'Show less';
 /** Index into `theme.shadows`. */

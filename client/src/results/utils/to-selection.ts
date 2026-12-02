@@ -1,6 +1,13 @@
-import type { InferenceSessionDto } from '@/api/generated/model';
+import type {
+  InferenceSessionDto,
+  RecommendationsDto,
+} from '@/api/generated/model';
 
-import { ORIGINAL_COLUMN_TITLE, VARIATION_KEYS } from '../consts';
+import {
+  ORIGINAL_COLUMN_TITLE,
+  ORIGINAL_IMAGE_ID_PREFIX,
+  VARIATION_KEYS,
+} from '../consts';
 import type { ResultSelection } from '../types';
 import { capitalize } from './capitalize';
 import { formatResultKey } from './format-result-key';
@@ -10,18 +17,22 @@ import { toGridCell } from './to-grid-cell';
 const getOriginalUrl = (
   session: InferenceSessionDto,
   variation: (typeof VARIATION_KEYS)[number],
-) =>
-  variation === 'variationa'
-    ? session.variationa_file_url
-    : session.variationb_file_url;
+) => {
+  switch (variation) {
+    case 'variationa':
+      return session.variationa_file_url;
+    case 'variationb':
+      return session.variationb_file_url;
+  }
+};
 
 /**
- * One selection per recommendation: titled by its statistic, an "Original"
- * column with the session's variation images, then one column per result key.
+ * A selection titled by its statistic, with an "Original" column of the
+ * session's variation images, then one column per result key.
  */
-export const toSelection = (
+const toSelection = (
   session: InferenceSessionDto,
-  recommendation: InferenceSessionDto['recommendations'][number],
+  recommendation: RecommendationsDto,
 ): ResultSelection => {
   const entries = Object.entries(recommendation.results);
 
@@ -37,7 +48,12 @@ export const toSelection = (
       id: variation,
       title: capitalize(variation),
       cells: [
-        toGridCell('file', getOriginalUrl(session, variation)),
+        toGridCell(
+          'file',
+          getOriginalUrl(session, variation),
+          // The same image under every statistic, so one id for all of them.
+          `${ORIGINAL_IMAGE_ID_PREFIX}:${variation}`,
+        ),
         ...entries.map(([, result]) =>
           toGridCell(result.type, result[variation] ?? null),
         ),
@@ -45,3 +61,9 @@ export const toSelection = (
     })),
   };
 };
+
+/** One selection per recommendation of the session. */
+export const toSelections = (session: InferenceSessionDto) =>
+  session.recommendations.map((recommendation) =>
+    toSelection(session, recommendation),
+  );
