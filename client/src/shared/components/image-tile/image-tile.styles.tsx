@@ -14,14 +14,20 @@ import { type ImageTileFit } from './types';
 const actionArea = `.${cardActionAreaClasses.root}`;
 const media = `.${cardMediaClasses.root}`;
 
-// Shared by the image and its fallback: takes whatever height the caption
-// leaves.
+// Shared by the media frame and its fallback: takes whatever height the
+// caption leaves.
 const tileMediaStyles = (theme: Theme): CSSObject => ({
   flex: 1,
   minHeight: 0,
   width: '100%',
   backgroundColor: (theme.vars ?? theme).palette.action.hover,
 });
+
+// Wraps the image, so zooming it never spills outside the tile.
+export const TileMediaFrame = styled('div')(({ theme }) => ({
+  ...tileMediaStyles(theme),
+  overflow: 'hidden',
+}));
 
 type TileCardProps = { fit: ImageTileFit };
 
@@ -38,8 +44,12 @@ export const TileCard = styled(Card, {
     duration: theme.transitions.duration.short,
   }),
   [`& ${media}`]: {
-    ...tileMediaStyles(theme),
+    display: 'block',
+    width: '100%',
+    height: '100%',
     objectFit: fit,
+    // Zoom (see `useWheelZoom`) is anchored to the top-left corner.
+    transformOrigin: '0 0',
   },
   // Keeps the media above the caption.
   [`& ${actionArea}`]: {
