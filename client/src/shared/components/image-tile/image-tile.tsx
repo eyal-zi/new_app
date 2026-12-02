@@ -3,12 +3,14 @@ import { CardActionArea, CardMedia } from '@mui/material';
 import { type ReactNode, useState } from 'react';
 
 import { DEFAULT_TILE_FIT } from './consts';
+import { useHoverZoom } from './hooks/use-hover-zoom';
 import {
   TileAction,
   TileCaption,
   TileCaptionText,
   TileCard,
   TileFallback,
+  TileMediaFrame,
 } from './image-tile.styles';
 import { type ImageTileFit } from './types';
 
@@ -19,6 +21,8 @@ export type ImageTileProps = {
   caption?: ReactNode;
   /** Defaults to `cover`, which crops the image to fill the tile. */
   fit?: ImageTileFit;
+  /** Zoom the image with the scroll wheel while hovering it. */
+  zoomOnHover?: boolean;
   /** When omitted the tile is rendered as non-interactive. */
   onClick?: () => void;
   /** Overlaid on the top-right corner, e.g. a remove button. */
@@ -32,6 +36,7 @@ export const ImageTile = ({
   alt,
   caption,
   fit = DEFAULT_TILE_FIT,
+  zoomOnHover = false,
   onClick,
   action,
   className,
@@ -39,13 +44,17 @@ export const ImageTile = ({
   // Tracked per src so a new src retries loading without an effect.
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const handleError = () => setFailedSrc(src);
+  const failed = failedSrc === src;
+  // No frame (nor image) is rendered once loading failed.
+  const mediaFrameRef = useHoverZoom<HTMLDivElement>(zoomOnHover && !failed);
 
-  const media =
-    failedSrc === src ? (
-      <TileFallback role="img" aria-label={alt}>
-        <BrokenImageIcon />
-      </TileFallback>
-    ) : (
+  const media = failed ? (
+    <TileFallback role="img" aria-label={alt}>
+      <BrokenImageIcon />
+    </TileFallback>
+  ) : (
+    // Clips the zoomed image to the tile.
+    <TileMediaFrame ref={mediaFrameRef}>
       <CardMedia
         component="img"
         image={src}
@@ -53,7 +62,8 @@ export const ImageTile = ({
         loading="lazy"
         onError={handleError}
       />
-    );
+    </TileMediaFrame>
+  );
 
   return (
     <TileCard className={className} fit={fit}>

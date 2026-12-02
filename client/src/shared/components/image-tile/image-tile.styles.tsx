@@ -23,6 +23,12 @@ const tileMediaStyles = (theme: Theme): CSSObject => ({
   backgroundColor: (theme.vars ?? theme).palette.action.hover,
 });
 
+// Wraps the image, so zooming it never spills outside the tile.
+export const TileMediaFrame = styled('div')(({ theme }) => ({
+  ...tileMediaStyles(theme),
+  overflow: 'hidden',
+}));
+
 type TileCardProps = { fit: ImageTileFit };
 
 // Fills its container: the parent decides the tile's size and shape.
@@ -38,7 +44,9 @@ export const TileCard = styled(Card, {
     duration: theme.transitions.duration.short,
   }),
   [`& ${media}`]: {
-    ...tileMediaStyles(theme),
+    display: 'block',
+    width: '100%',
+    height: '100%',
     objectFit: fit,
   },
   // Keeps the media above the caption.

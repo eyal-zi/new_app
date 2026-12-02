@@ -1,6 +1,7 @@
 import { type Ref, useState } from 'react';
 
 import { ActionableImageTile } from '@/shared/components/actionable-image-tile/actionable-image-tile';
+import { type ImageTileFit } from '@/shared/components/image-tile/types';
 
 import { DEFAULT_EMPTY_MESSAGE, DEFAULT_GALLERY_GAP } from './consts';
 import { EmptyMessage, GalleryGrid, GalleryItem } from './image-gallery.styles';
@@ -35,6 +36,10 @@ export type ImageGalleryProps<T> = {
    * than the minimum width. Defaults to as many as fit.
    */
   columns?: number;
+  /** How images fill their tiles. `contain` never crops them. Defaults to `cover`. */
+  fit?: ImageTileFit;
+  /** Zoom a tile's image with the scroll wheel while hovering it. */
+  zoomOnHover?: boolean;
   emptyMessage?: string;
   /** Accessible name for the gallery list. */
   label?: string;
@@ -51,6 +56,8 @@ export const ImageGallery = <T,>({
   lightbox = true,
   gap = DEFAULT_GALLERY_GAP,
   columns,
+  fit,
+  zoomOnHover,
   emptyMessage = DEFAULT_EMPTY_MESSAGE,
   label,
 }: ImageGalleryProps<T>) => {
@@ -105,6 +112,8 @@ export const ImageGallery = <T,>({
           src={image.thumbnailSrc ?? image.src}
           alt={image.alt}
           caption={image.caption}
+          fit={fit}
+          zoomOnHover={zoomOnHover}
           onClick={isInteractive ? () => select(item, index) : undefined}
           onDelete={onDelete && (() => onDelete(item, index))}
           deleteLabel={deleteLabel}
