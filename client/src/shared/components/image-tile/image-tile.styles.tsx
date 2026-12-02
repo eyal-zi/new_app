@@ -48,6 +48,8 @@ export const TileCard = styled(Card, {
     width: '100%',
     height: '100%',
     objectFit: fit,
+    // Zoom (see `useWheelZoom`) is anchored to the top-left corner.
+    transformOrigin: '0 0',
   },
   // Keeps the media above the caption.
   [`& ${actionArea}`]: {

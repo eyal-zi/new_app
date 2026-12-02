@@ -1,4 +1,4 @@
-import { type RefObject, useCallback, useRef } from 'react';
+import { type RefCallback, type RefObject, useCallback, useRef } from 'react';
 
 import {
   WHEEL_ZOOM_LINE_HEIGHT,
@@ -9,7 +9,7 @@ import {
 
 type WheelZoom<F extends HTMLElement, T extends HTMLElement> = {
   /** Attach to the element that receives the wheel events and clips the zoom. */
-  frameRef: (frame: F | null) => (() => void) | undefined;
+  frameRef: RefCallback<F>;
   /** Attach to the element that gets zoomed; it must be inside the frame. */
   targetRef: RefObject<T | null>;
 };
@@ -39,6 +39,7 @@ export const useWheelZoom = <
       }
 
       let scale = WHEEL_ZOOM_MIN_SCALE;
+      // Fractions of the frame's size, so they stay valid when it is resized.
       let offsetX = 0;
       let offsetY = 0;
 
@@ -49,11 +50,12 @@ export const useWheelZoom = <
           return;
         }
 
-        target.style.transformOrigin = '0 0';
+        // Percentages in `translate` are relative to the target's own box,
+        // which is the frame's size.
         target.style.transform =
           scale === WHEEL_ZOOM_MIN_SCALE
             ? ''
-            : `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
+            : `translate(${offsetX * 100}%, ${offsetY * 100}%) scale(${scale})`;
       };
 
       const handleWheel = (event: WheelEvent) => {
@@ -74,18 +76,20 @@ export const useWheelZoom = <
           ),
         );
 
-        // Nothing to zoom (e.g. scrolling down at the minimum scale): leave
-        // the event alone, so the page keeps scrolling over the image.
-        if (nextScale === scale) {
+        const rect = frame.getBoundingClientRect();
+
+        // Nothing to zoom (e.g. scrolling down at the minimum scale, or no
+        // layout to measure): leave the event alone, so the page keeps
+        // scrolling over the image.
+        if (nextScale === scale || !rect.width || !rect.height) {
           return;
         }
 
         // Not passive (see below), so the page doesn't scroll while zooming.
         event.preventDefault();
 
-        const rect = frame.getBoundingClientRect();
-        const pointerX = event.clientX - rect.left;
-        const pointerY = event.clientY - rect.top;
+        const pointerX = (event.clientX - rect.left) / rect.width;
+        const pointerY = (event.clientY - rect.top) / rect.height;
         const ratio = nextScale / scale;
 
         // Keeps the point under the pointer fixed. The offset is clamped so the
@@ -94,8 +98,8 @@ export const useWheelZoom = <
         // be zoomed into and the edge stops sit at the box's edges.
         offsetX = pointerX - (pointerX - offsetX) * ratio;
         offsetY = pointerY - (pointerY - offsetY) * ratio;
-        offsetX = Math.min(0, Math.max(rect.width * (1 - nextScale), offsetX));
-        offsetY = Math.min(0, Math.max(rect.height * (1 - nextScale), offsetY));
+        offsetX = Math.min(0, Math.max(1 - nextScale, offsetX));
+        offsetY = Math.min(0, Math.max(1 - nextScale, offsetY));
         scale = nextScale;
         apply();
       };
