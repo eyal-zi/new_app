@@ -48,7 +48,7 @@ export const SelectionGrid = ({
   const toggleExpanded = () => setExpanded((current) => !current);
 
   const renderColumnTitle = (title: string) => (
-    <ColumnTitle key={title} variant="subtitle2">
+    <ColumnTitle key={title} variant="subtitle1">
       {title}
     </ColumnTitle>
   );
@@ -82,7 +82,7 @@ export const SelectionGrid = ({
 
   const renderRow = (row: SelectionGridRow) => (
     <Fragment key={row.id}>
-      <RowTitle variant="body2">{row.title}</RowTitle>
+      <RowTitle variant="body1">{row.title}</RowTitle>
       {row.cells
         .slice(0, visibleCount)
         .map((cell, index) => renderCell(row, cell, index))}
