@@ -1,6 +1,7 @@
 import { useRouter } from '@tanstack/react-router';
 import { useEffect } from 'react';
 
+import { env } from '@/lib/env';
 import { selectAccessToken, selectSignedOut, useSession } from '@/lib/store';
 
 import { SigningIn } from '../pages/signing-in';
@@ -25,6 +26,12 @@ export const SessionGate = ({ children }: { children: React.ReactNode }) => {
 
     if (!isAuthorized) {
       recheckSession();
+      return;
+    }
+
+    // There is no token when ADFS is skipped, so its lifetime is zero and the
+    // timer below would recheck on every tick, looping forever.
+    if (env.passLogin) {
       return;
     }
 
