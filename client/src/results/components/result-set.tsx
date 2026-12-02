@@ -95,7 +95,7 @@ export const ResultSet = ({ set, onCancel, cancelingIds }: ResultSetProps) => {
           label={set.title}
           columns={RESULT_COLUMNS}
           fit="contain"
-          zoomOnHover
+          zoomOnWheel
         />
       </GalleryFrame>
     </ResultSetRoot>

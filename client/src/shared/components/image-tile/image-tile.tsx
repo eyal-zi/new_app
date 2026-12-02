@@ -3,7 +3,7 @@ import { CardActionArea, CardMedia } from '@mui/material';
 import { type ReactNode, useState } from 'react';
 
 import { DEFAULT_TILE_FIT } from './consts';
-import { useHoverZoom } from './hooks/use-hover-zoom';
+import { useWheelZoom } from './hooks/use-wheel-zoom';
 import {
   TileAction,
   TileCaption,
@@ -21,8 +21,8 @@ export type ImageTileProps = {
   caption?: ReactNode;
   /** Defaults to `cover`, which crops the image to fill the tile. */
   fit?: ImageTileFit;
-  /** Zoom the image with the scroll wheel while hovering it. */
-  zoomOnHover?: boolean;
+  /** Zoom the image with the scroll wheel while the pointer is over it. */
+  zoomOnWheel?: boolean;
   /** When omitted the tile is rendered as non-interactive. */
   onClick?: () => void;
   /** Overlaid on the top-right corner, e.g. a remove button. */
@@ -36,7 +36,7 @@ export const ImageTile = ({
   alt,
   caption,
   fit = DEFAULT_TILE_FIT,
-  zoomOnHover = false,
+  zoomOnWheel = false,
   onClick,
   action,
   className,
@@ -45,17 +45,21 @@ export const ImageTile = ({
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const handleError = () => setFailedSrc(src);
   const failed = failedSrc === src;
-  // No frame (nor image) is rendered once loading failed.
-  const mediaFrameRef = useHoverZoom<HTMLDivElement>(zoomOnHover && !failed);
+  const { frameRef, targetRef } = useWheelZoom<
+    HTMLDivElement,
+    HTMLImageElement
+  >(zoomOnWheel);
 
   const media = failed ? (
     <TileFallback role="img" aria-label={alt}>
       <BrokenImageIcon />
     </TileFallback>
   ) : (
-    // Clips the zoomed image to the tile.
-    <TileMediaFrame ref={mediaFrameRef}>
+    // Clips the zoomed image to the tile. Keyed on `src` so a new image starts
+    // unzoomed instead of inheriting the old one's zoom.
+    <TileMediaFrame key={src} ref={frameRef}>
       <CardMedia
+        ref={targetRef}
         component="img"
         image={src}
         alt={alt}

@@ -14,8 +14,8 @@ import { type ImageTileFit } from './types';
 const actionArea = `.${cardActionAreaClasses.root}`;
 const media = `.${cardMediaClasses.root}`;
 
-// Shared by the image and its fallback: takes whatever height the caption
-// leaves.
+// Shared by the media frame and its fallback: takes whatever height the
+// caption leaves.
 const tileMediaStyles = (theme: Theme): CSSObject => ({
   flex: 1,
   minHeight: 0,

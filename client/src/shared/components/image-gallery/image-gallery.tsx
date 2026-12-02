@@ -38,8 +38,8 @@ export type ImageGalleryProps<T> = {
   columns?: number;
   /** How images fill their tiles. `contain` never crops them. Defaults to `cover`. */
   fit?: ImageTileFit;
-  /** Zoom a tile's image with the scroll wheel while hovering it. */
-  zoomOnHover?: boolean;
+  /** Zoom a tile's image with the scroll wheel while the pointer is over it. */
+  zoomOnWheel?: boolean;
   emptyMessage?: string;
   /** Accessible name for the gallery list. */
   label?: string;
@@ -57,7 +57,7 @@ export const ImageGallery = <T,>({
   gap = DEFAULT_GALLERY_GAP,
   columns,
   fit,
-  zoomOnHover,
+  zoomOnWheel,
   emptyMessage = DEFAULT_EMPTY_MESSAGE,
   label,
 }: ImageGalleryProps<T>) => {
@@ -113,7 +113,7 @@ export const ImageGallery = <T,>({
           alt={image.alt}
           caption={image.caption}
           fit={fit}
-          zoomOnHover={zoomOnHover}
+          zoomOnWheel={zoomOnWheel}
           onClick={isInteractive ? () => select(item, index) : undefined}
           onDelete={onDelete && (() => onDelete(item, index))}
           deleteLabel={deleteLabel}
