@@ -1,12 +1,15 @@
 export const ADFS_SCOPE = 'openid profile';
 /** The authorization code flow, the only one the sign-in library supports. */
 export const ADFS_RESPONSE_TYPE = 'code';
-
-export const LOGIN_PATH = '/login/auth';
+/** Where ADFS redirects back to after sign-in. Must match the redirect URI registered in ADFS. */
+export const LOGIN_CALLBACK_PATH = '/login/auth';
 export const UNAUTHORIZED_PATH = '/unauthorized';
 
 /** Reachable without being signed in. */
-export const PUBLIC_PATHS: readonly string[] = [LOGIN_PATH, UNAUTHORIZED_PATH];
+export const PUBLIC_PATHS: readonly string[] = [
+  LOGIN_CALLBACK_PATH,
+  UNAUTHORIZED_PATH,
+];
 
 /** Where to go after sign-in when there is no page to return to. */
 export const DEFAULT_RETURN_PATH = '/';
