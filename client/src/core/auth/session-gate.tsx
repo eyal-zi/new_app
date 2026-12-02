@@ -29,7 +29,8 @@ export const SessionGate = ({ children }: { children: React.ReactNode }) => {
       return;
     }
 
-    // There is no token to expire when ADFS is skipped.
+    // There is no token when ADFS is skipped, so its lifetime is zero and the
+    // timer below would recheck on every tick, looping forever.
     if (env.passLogin) {
       return;
     }
