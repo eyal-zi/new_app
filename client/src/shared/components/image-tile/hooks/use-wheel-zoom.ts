@@ -27,6 +27,9 @@ type Drag = {
   startY: number;
   startOffsetX: number;
   startOffsetY: number;
+  /** The frame's size when the drag started, so moves don't measure it. */
+  width: number;
+  height: number;
 };
 
 /**
@@ -70,9 +73,12 @@ export const useWheelZoom = <
       let offsetX = 0;
       let offsetY = 0;
       let drag: Drag | null = null;
-      // Whether the image was manipulated since the pointer last went down;
-      // if so, the click that follows is not a click.
+      // Whether the image was manipulated (panned past the click tolerance, or
+      // zoomed) during the current press, and during the one before it. The
+      // click that ends a manipulation is not a click, and a double click
+      // with a manipulation in it is two quick pans, not a request to reset.
       let dragged = false;
+      let previousDragged = false;
 
       const endDrag = () => {
         drag = null;
@@ -82,8 +88,13 @@ export const useWheelZoom = <
       const apply = () => {
         const target = targetRef.current;
         const zoomed = scale !== WHEEL_ZOOM_MIN_SCALE;
+        // `apply` runs on every pointer move, so the attributes are only
+        // touched when the zoom state actually changes.
+        const zoomChanged = zoomed !== frame.hasAttribute(ZOOMED_ATTRIBUTE);
 
-        frame.toggleAttribute(ZOOMED_ATTRIBUTE, zoomed);
+        if (zoomChanged) {
+          frame.toggleAttribute(ZOOMED_ATTRIBUTE, zoomed);
+        }
 
         // Zoomed all the way out mid-drag: there is nothing left to pan.
         if (!zoomed && drag) {
@@ -100,10 +111,12 @@ export const useWheelZoom = <
 
         // The browser's own image drag would hijack panning a zoomed image;
         // unzoomed, it is left to the browser.
-        if (zoomed) {
-          target.setAttribute('draggable', 'false');
-        } else {
-          target.removeAttribute('draggable');
+        if (zoomChanged) {
+          if (zoomed) {
+            target.setAttribute('draggable', 'false');
+          } else {
+            target.removeAttribute('draggable');
+          }
         }
 
         // Percentages in `translate` are relative to the target's own box,
@@ -178,12 +191,25 @@ export const useWheelZoom = <
       };
 
       const handlePointerDown = (event: PointerEvent) => {
+        // Another pointer (e.g. a second finger) mid-drag neither starts a
+        // drag nor makes the current one forget it was a drag.
+        if (drag) {
+          return;
+        }
+
+        previousDragged = dragged;
         // Every press starts out as a potential click.
         dragged = false;
 
         // Only a zoomed image has anywhere to move; only the primary button
         // drags.
-        if (scale === WHEEL_ZOOM_MIN_SCALE || drag || event.button !== 0) {
+        if (scale === WHEEL_ZOOM_MIN_SCALE || event.button !== 0) {
+          return;
+        }
+
+        const rect = frame.getBoundingClientRect();
+
+        if (!rect.width || !rect.height) {
           return;
         }
 
@@ -202,6 +228,8 @@ export const useWheelZoom = <
           startY: event.clientY,
           startOffsetX: offsetX,
           startOffsetY: offsetY,
+          width: rect.width,
+          height: rect.height,
         };
       };
 
@@ -219,18 +247,12 @@ export const useWheelZoom = <
           dragged = true;
         }
 
-        const rect = frame.getBoundingClientRect();
-
-        if (!rect.width || !rect.height) {
-          return;
-        }
-
         offsetX = clampOffset(
-          drag.startOffsetX + (event.clientX - drag.startX) / rect.width,
+          drag.startOffsetX + (event.clientX - drag.startX) / drag.width,
           scale,
         );
         offsetY = clampOffset(
-          drag.startOffsetY + (event.clientY - drag.startY) / rect.height,
+          drag.startOffsetY + (event.clientY - drag.startY) / drag.height,
           scale,
         );
         apply();
@@ -256,7 +278,6 @@ export const useWheelZoom = <
           return;
         }
 
-        dragged = false;
         event.stopPropagation();
         event.preventDefault();
       };
@@ -269,7 +290,9 @@ export const useWheelZoom = <
       };
 
       const handleDoubleClick = (event: MouseEvent) => {
-        if (scale === WHEEL_ZOOM_MIN_SCALE) {
+        // Two quick pans that start close together also make a double click;
+        // only two plain clicks reset the zoom.
+        if (scale === WHEEL_ZOOM_MIN_SCALE || dragged || previousDragged) {
           return;
         }
 
