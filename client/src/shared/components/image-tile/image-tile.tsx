@@ -23,7 +23,9 @@ export type ImageTileProps = {
   fit?: ImageTileFit;
   /**
    * Zoom the image with the scroll wheel while the pointer is over it, and
-   * drag it to pan while zoomed in.
+   * drag it to pan while zoomed in; double-click resets the zoom. While
+   * zoomed, mouse clicks and drags don't trigger `onClick` (the keyboard
+   * still does).
    */
   zoomOnWheel?: boolean;
   /** When omitted the tile is rendered as non-interactive. */
@@ -67,8 +69,6 @@ export const ImageTile = ({
         image={src}
         alt={alt}
         loading="lazy"
-        // The browser's own image drag would hijack panning a zoomed image.
-        draggable={!zoomOnWheel}
         onError={handleError}
       />
     </TileMediaFrame>

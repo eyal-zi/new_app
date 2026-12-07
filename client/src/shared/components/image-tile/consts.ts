@@ -18,3 +18,8 @@ export const WHEEL_ZOOM_LINE_HEIGHT = 16;
 export const ZOOMED_ATTRIBUTE = 'data-zoomed';
 /** Set on the media frame while its zoomed image is being dragged. */
 export const DRAGGING_ATTRIBUTE = 'data-dragging';
+/**
+ * How far, in pixels, the pointer may move while pressed and still count as a
+ * click rather than a drag.
+ */
+export const DRAG_CLICK_TOLERANCE = 4;

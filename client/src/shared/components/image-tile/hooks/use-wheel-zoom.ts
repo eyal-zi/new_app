@@ -1,6 +1,7 @@
 import { type RefCallback, type RefObject, useCallback, useRef } from 'react';
 
 import {
+  DRAG_CLICK_TOLERANCE,
   DRAGGING_ATTRIBUTE,
   WHEEL_ZOOM_LINE_HEIGHT,
   WHEEL_ZOOM_MAX_SCALE,
@@ -18,6 +19,10 @@ type WheelZoom<F extends HTMLElement, T extends HTMLElement> = {
 
 type Drag = {
   pointerId: number;
+  /** Where the pointer went down, to tell a drag from a click. */
+  originX: number;
+  originY: number;
+  /** Where the current stretch of the drag started; moved by `anchorDrag`. */
   startX: number;
   startY: number;
   startOffsetX: number;
@@ -35,10 +40,13 @@ const clampOffset = (offset: number, scale: number) =>
 /**
  * Zooms the target with the scroll wheel while the pointer is over the frame,
  * keeping the point under the pointer in place. While zoomed in, dragging
- * pans the target. Moving the pointer alone doesn't move the image, and the
- * zoom stays when the pointer leaves. Done on the DOM directly, since it
- * changes on every wheel and pointer event and React doesn't need to know
- * about it.
+ * pans the target and double-clicking resets the zoom. Pointer clicks on a
+ * zoomed target, and the click that ends a drag, are swallowed, so a
+ * clickable ancestor (e.g. a tile that opens a lightbox) only reacts to
+ * clicks on the unzoomed target, or from the keyboard. Moving the pointer
+ * alone doesn't move the image, and the zoom stays when the pointer leaves.
+ * Done on the DOM directly, since it changes on every wheel and pointer event
+ * and React doesn't need to know about it.
  *
  * The listeners live as long as the frame element does, so they follow the
  * frame if it remounts, and the zoom starts over with it.
@@ -62,6 +70,14 @@ export const useWheelZoom = <
       let offsetX = 0;
       let offsetY = 0;
       let drag: Drag | null = null;
+      // Whether the image was manipulated since the pointer last went down;
+      // if so, the click that follows is not a click.
+      let dragged = false;
+
+      const endDrag = () => {
+        drag = null;
+        frame.toggleAttribute(DRAGGING_ATTRIBUTE, false);
+      };
 
       const apply = () => {
         const target = targetRef.current;
@@ -69,8 +85,25 @@ export const useWheelZoom = <
 
         frame.toggleAttribute(ZOOMED_ATTRIBUTE, zoomed);
 
+        // Zoomed all the way out mid-drag: there is nothing left to pan.
+        if (!zoomed && drag) {
+          if (frame.hasPointerCapture(drag.pointerId)) {
+            frame.releasePointerCapture(drag.pointerId);
+          }
+
+          endDrag();
+        }
+
         if (!target) {
           return;
+        }
+
+        // The browser's own image drag would hijack panning a zoomed image;
+        // unzoomed, it is left to the browser.
+        if (zoomed) {
+          target.setAttribute('draggable', 'false');
+        } else {
+          target.removeAttribute('draggable');
         }
 
         // Percentages in `translate` are relative to the target's own box,
@@ -81,9 +114,11 @@ export const useWheelZoom = <
       };
 
       // Restarts the drag from where the pointer is now, so a zoom in the
-      // middle of a drag doesn't make the image jump.
+      // middle of a drag doesn't make the image jump. Zooming while pressed
+      // counts as manipulating the image, so the release isn't a click.
       const anchorDrag = (clientX: number, clientY: number) => {
         if (drag) {
+          dragged = true;
           drag = {
             ...drag,
             startX: clientX,
@@ -143,19 +178,26 @@ export const useWheelZoom = <
       };
 
       const handlePointerDown = (event: PointerEvent) => {
+        // Every press starts out as a potential click.
+        dragged = false;
+
         // Only a zoomed image has anywhere to move; only the primary button
         // drags.
         if (scale === WHEEL_ZOOM_MIN_SCALE || drag || event.button !== 0) {
           return;
         }
 
-        // Stops text selection from starting.
+        // Cancels the compatibility mouse events (`mousedown` etc.), so
+        // pressing to drag doesn't start a clickable ancestor's ripple. Text
+        // selection is stopped by `user-select: none` on the zoomed frame.
         event.preventDefault();
         // Keeps the drag going when the pointer leaves the frame.
         frame.setPointerCapture(event.pointerId);
         frame.toggleAttribute(DRAGGING_ATTRIBUTE, true);
         drag = {
           pointerId: event.pointerId,
+          originX: event.clientX,
+          originY: event.clientY,
           startX: event.clientX,
           startY: event.clientY,
           startOffsetX: offsetX,
@@ -166,6 +208,15 @@ export const useWheelZoom = <
       const handlePointerMove = (event: PointerEvent) => {
         if (!drag || event.pointerId !== drag.pointerId) {
           return;
+        }
+
+        if (
+          Math.hypot(
+            event.clientX - drag.originX,
+            event.clientY - drag.originY,
+          ) > DRAG_CLICK_TOLERANCE
+        ) {
+          dragged = true;
         }
 
         const rect = frame.getBoundingClientRect();
@@ -185,36 +236,68 @@ export const useWheelZoom = <
         apply();
       };
 
-      const endDrag = (event: PointerEvent) => {
-        if (!drag || event.pointerId !== drag.pointerId) {
+      const handlePointerEnd = (event: PointerEvent) => {
+        if (drag?.pointerId === event.pointerId) {
+          endDrag();
+        }
+      };
+
+      // Swallows pointer clicks that end a drag or land on a zoomed image, so
+      // the clicks of a double click (which resets the zoom) don't also
+      // activate the frame's clickable ancestor. Registered for the capture
+      // phase, and React listens at the root, so stopping it here keeps it
+      // from reaching any `onClick` above the frame. Keyboard clicks
+      // (`detail` 0) never come from the pointer, so they always go through.
+      const handleClick = (event: MouseEvent) => {
+        if (
+          event.detail === 0 ||
+          (!dragged && scale === WHEEL_ZOOM_MIN_SCALE)
+        ) {
           return;
         }
 
-        drag = null;
-        frame.toggleAttribute(DRAGGING_ATTRIBUTE, false);
+        dragged = false;
+        event.stopPropagation();
+        event.preventDefault();
+      };
+
+      const reset = () => {
+        scale = WHEEL_ZOOM_MIN_SCALE;
+        offsetX = 0;
+        offsetY = 0;
+        apply();
+      };
+
+      const handleDoubleClick = (event: MouseEvent) => {
+        if (scale === WHEEL_ZOOM_MIN_SCALE) {
+          return;
+        }
+
+        event.preventDefault();
+        reset();
       };
 
       // React's `onWheel` is passive, so `preventDefault` needs a native listener.
       frame.addEventListener('wheel', handleWheel, { passive: false });
       frame.addEventListener('pointerdown', handlePointerDown);
       frame.addEventListener('pointermove', handlePointerMove);
-      frame.addEventListener('pointerup', endDrag);
-      frame.addEventListener('pointercancel', endDrag);
-      frame.addEventListener('lostpointercapture', endDrag);
+      frame.addEventListener('pointerup', handlePointerEnd);
+      frame.addEventListener('pointercancel', handlePointerEnd);
+      frame.addEventListener('lostpointercapture', handlePointerEnd);
+      frame.addEventListener('click', handleClick, { capture: true });
+      frame.addEventListener('dblclick', handleDoubleClick);
 
       return () => {
         frame.removeEventListener('wheel', handleWheel);
         frame.removeEventListener('pointerdown', handlePointerDown);
         frame.removeEventListener('pointermove', handlePointerMove);
-        frame.removeEventListener('pointerup', endDrag);
-        frame.removeEventListener('pointercancel', endDrag);
-        frame.removeEventListener('lostpointercapture', endDrag);
-        frame.toggleAttribute(DRAGGING_ATTRIBUTE, false);
-        drag = null;
-        scale = WHEEL_ZOOM_MIN_SCALE;
-        offsetX = 0;
-        offsetY = 0;
-        apply();
+        frame.removeEventListener('pointerup', handlePointerEnd);
+        frame.removeEventListener('pointercancel', handlePointerEnd);
+        frame.removeEventListener('lostpointercapture', handlePointerEnd);
+        frame.removeEventListener('click', handleClick, { capture: true });
+        frame.removeEventListener('dblclick', handleDoubleClick);
+        // Back to unzoomed; `apply` also ends any drag in progress.
+        reset();
       };
     },
     [enabled],

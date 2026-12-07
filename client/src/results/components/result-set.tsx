@@ -96,8 +96,6 @@ export const ResultSet = ({ set, onCancel, cancelingIds }: ResultSetProps) => {
           columns={RESULT_COLUMNS}
           fit="contain"
           zoomOnWheel
-          // Clicking would fight with dragging a zoomed image, so it does nothing.
-          lightbox={false}
         />
       </GalleryFrame>
     </ResultSetRoot>

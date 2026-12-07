@@ -40,7 +40,9 @@ export type ImageGalleryProps<T> = {
   fit?: ImageTileFit;
   /**
    * Zoom a tile's image with the scroll wheel while the pointer is over it,
-   * and drag it to pan while zoomed in.
+   * and drag it to pan while zoomed in; double-click resets the zoom. While a
+   * tile is zoomed, mouse clicks and drags on it don't count as clicks, so
+   * they don't open the lightbox (the keyboard still does).
    */
   zoomOnWheel?: boolean;
   emptyMessage?: string;
