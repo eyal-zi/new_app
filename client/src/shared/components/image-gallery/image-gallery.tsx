@@ -38,7 +38,10 @@ export type ImageGalleryProps<T> = {
   columns?: number;
   /** How images fill their tiles. `contain` never crops them. Defaults to `cover`. */
   fit?: ImageTileFit;
-  /** Zoom a tile's image with the scroll wheel while the pointer is over it. */
+  /**
+   * Zoom a tile's image with the scroll wheel while the pointer is over it,
+   * and drag it to pan while zoomed in.
+   */
   zoomOnWheel?: boolean;
   emptyMessage?: string;
   /** Accessible name for the gallery list. */

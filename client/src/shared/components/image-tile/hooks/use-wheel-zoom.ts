@@ -1,10 +1,12 @@
 import { type RefCallback, type RefObject, useCallback, useRef } from 'react';
 
 import {
+  DRAGGING_ATTRIBUTE,
   WHEEL_ZOOM_LINE_HEIGHT,
   WHEEL_ZOOM_MAX_SCALE,
   WHEEL_ZOOM_MIN_SCALE,
   WHEEL_ZOOM_SENSITIVITY,
+  ZOOMED_ATTRIBUTE,
 } from '../consts';
 
 type WheelZoom<F extends HTMLElement, T extends HTMLElement> = {
@@ -14,14 +16,31 @@ type WheelZoom<F extends HTMLElement, T extends HTMLElement> = {
   targetRef: RefObject<T | null>;
 };
 
+type Drag = {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  startOffsetX: number;
+  startOffsetY: number;
+};
+
+/**
+ * Keeps the target's box covering the frame. That is the box, not the
+ * picture, so with `object-fit: contain` the letterbox bars can still be
+ * zoomed into and the edge stops sit at the box's edges.
+ */
+const clampOffset = (offset: number, scale: number) =>
+  Math.min(0, Math.max(1 - scale, offset));
+
 /**
  * Zooms the target with the scroll wheel while the pointer is over the frame,
- * keeping the point under the pointer in place. Moving the pointer doesn't
- * move the image, and the zoom stays when the pointer leaves. Done on the DOM
- * directly, since it changes on every wheel event and React doesn't need to
- * know about it.
+ * keeping the point under the pointer in place. While zoomed in, dragging
+ * pans the target. Moving the pointer alone doesn't move the image, and the
+ * zoom stays when the pointer leaves. Done on the DOM directly, since it
+ * changes on every wheel and pointer event and React doesn't need to know
+ * about it.
  *
- * The listener lives as long as the frame element does, so it follows the
+ * The listeners live as long as the frame element does, so they follow the
  * frame if it remounts, and the zoom starts over with it.
  */
 export const useWheelZoom = <
@@ -42,9 +61,13 @@ export const useWheelZoom = <
       // Fractions of the frame's size, so they stay valid when it is resized.
       let offsetX = 0;
       let offsetY = 0;
+      let drag: Drag | null = null;
 
       const apply = () => {
         const target = targetRef.current;
+        const zoomed = scale !== WHEEL_ZOOM_MIN_SCALE;
+
+        frame.toggleAttribute(ZOOMED_ATTRIBUTE, zoomed);
 
         if (!target) {
           return;
@@ -52,10 +75,23 @@ export const useWheelZoom = <
 
         // Percentages in `translate` are relative to the target's own box,
         // which is the frame's size.
-        target.style.transform =
-          scale === WHEEL_ZOOM_MIN_SCALE
-            ? ''
-            : `translate(${offsetX * 100}%, ${offsetY * 100}%) scale(${scale})`;
+        target.style.transform = zoomed
+          ? `translate(${offsetX * 100}%, ${offsetY * 100}%) scale(${scale})`
+          : '';
+      };
+
+      // Restarts the drag from where the pointer is now, so a zoom in the
+      // middle of a drag doesn't make the image jump.
+      const anchorDrag = (clientX: number, clientY: number) => {
+        if (drag) {
+          drag = {
+            ...drag,
+            startX: clientX,
+            startY: clientY,
+            startOffsetX: offsetX,
+            startOffsetY: offsetY,
+          };
+        }
       };
 
       const handleWheel = (event: WheelEvent) => {
@@ -92,23 +128,89 @@ export const useWheelZoom = <
         const pointerY = (event.clientY - rect.top) / rect.height;
         const ratio = nextScale / scale;
 
-        // Keeps the point under the pointer fixed. The offset is clamped so the
-        // target's box always covers the frame; that is the box, not the
-        // picture, so with `object-fit: contain` the letterbox bars can still
-        // be zoomed into and the edge stops sit at the box's edges.
-        offsetX = pointerX - (pointerX - offsetX) * ratio;
-        offsetY = pointerY - (pointerY - offsetY) * ratio;
-        offsetX = Math.min(0, Math.max(1 - nextScale, offsetX));
-        offsetY = Math.min(0, Math.max(1 - nextScale, offsetY));
+        // Keeps the point under the pointer fixed.
+        offsetX = clampOffset(
+          pointerX - (pointerX - offsetX) * ratio,
+          nextScale,
+        );
+        offsetY = clampOffset(
+          pointerY - (pointerY - offsetY) * ratio,
+          nextScale,
+        );
         scale = nextScale;
+        anchorDrag(event.clientX, event.clientY);
         apply();
+      };
+
+      const handlePointerDown = (event: PointerEvent) => {
+        // Only a zoomed image has anywhere to move; only the primary button
+        // drags.
+        if (scale === WHEEL_ZOOM_MIN_SCALE || drag || event.button !== 0) {
+          return;
+        }
+
+        // Stops text selection from starting.
+        event.preventDefault();
+        // Keeps the drag going when the pointer leaves the frame.
+        frame.setPointerCapture(event.pointerId);
+        frame.toggleAttribute(DRAGGING_ATTRIBUTE, true);
+        drag = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startOffsetX: offsetX,
+          startOffsetY: offsetY,
+        };
+      };
+
+      const handlePointerMove = (event: PointerEvent) => {
+        if (!drag || event.pointerId !== drag.pointerId) {
+          return;
+        }
+
+        const rect = frame.getBoundingClientRect();
+
+        if (!rect.width || !rect.height) {
+          return;
+        }
+
+        offsetX = clampOffset(
+          drag.startOffsetX + (event.clientX - drag.startX) / rect.width,
+          scale,
+        );
+        offsetY = clampOffset(
+          drag.startOffsetY + (event.clientY - drag.startY) / rect.height,
+          scale,
+        );
+        apply();
+      };
+
+      const endDrag = (event: PointerEvent) => {
+        if (!drag || event.pointerId !== drag.pointerId) {
+          return;
+        }
+
+        drag = null;
+        frame.toggleAttribute(DRAGGING_ATTRIBUTE, false);
       };
 
       // React's `onWheel` is passive, so `preventDefault` needs a native listener.
       frame.addEventListener('wheel', handleWheel, { passive: false });
+      frame.addEventListener('pointerdown', handlePointerDown);
+      frame.addEventListener('pointermove', handlePointerMove);
+      frame.addEventListener('pointerup', endDrag);
+      frame.addEventListener('pointercancel', endDrag);
+      frame.addEventListener('lostpointercapture', endDrag);
 
       return () => {
         frame.removeEventListener('wheel', handleWheel);
+        frame.removeEventListener('pointerdown', handlePointerDown);
+        frame.removeEventListener('pointermove', handlePointerMove);
+        frame.removeEventListener('pointerup', endDrag);
+        frame.removeEventListener('pointercancel', endDrag);
+        frame.removeEventListener('lostpointercapture', endDrag);
+        frame.toggleAttribute(DRAGGING_ATTRIBUTE, false);
+        drag = null;
         scale = WHEEL_ZOOM_MIN_SCALE;
         offsetX = 0;
         offsetY = 0;

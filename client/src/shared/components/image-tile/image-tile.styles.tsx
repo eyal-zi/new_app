@@ -8,7 +8,12 @@ import {
 } from '@mui/material';
 import { type CSSObject, styled, type Theme } from '@mui/material/styles';
 
-import { TILE_ACTION_INSET, TILE_HOVER_SHADOW } from './consts';
+import {
+  DRAGGING_ATTRIBUTE,
+  TILE_ACTION_INSET,
+  TILE_HOVER_SHADOW,
+  ZOOMED_ATTRIBUTE,
+} from './consts';
 import { type ImageTileFit } from './types';
 
 const actionArea = `.${cardActionAreaClasses.root}`;
@@ -23,10 +28,19 @@ const tileMediaStyles = (theme: Theme): CSSObject => ({
   backgroundColor: (theme.vars ?? theme).palette.action.hover,
 });
 
-// Wraps the image, so zooming it never spills outside the tile.
+// Wraps the image, so zooming it never spills outside the tile. A zoomed image
+// can be dragged (see `useWheelZoom`); touch drags pan it instead of the page.
 export const TileMediaFrame = styled('div')(({ theme }) => ({
   ...tileMediaStyles(theme),
   overflow: 'hidden',
+  [`&[${ZOOMED_ATTRIBUTE}]`]: {
+    cursor: 'grab',
+    touchAction: 'none',
+    userSelect: 'none',
+  },
+  [`&[${DRAGGING_ATTRIBUTE}]`]: {
+    cursor: 'grabbing',
+  },
 }));
 
 type TileCardProps = { fit: ImageTileFit };

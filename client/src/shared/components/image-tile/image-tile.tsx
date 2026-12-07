@@ -21,7 +21,10 @@ export type ImageTileProps = {
   caption?: ReactNode;
   /** Defaults to `cover`, which crops the image to fill the tile. */
   fit?: ImageTileFit;
-  /** Zoom the image with the scroll wheel while the pointer is over it. */
+  /**
+   * Zoom the image with the scroll wheel while the pointer is over it, and
+   * drag it to pan while zoomed in.
+   */
   zoomOnWheel?: boolean;
   /** When omitted the tile is rendered as non-interactive. */
   onClick?: () => void;
@@ -64,6 +67,8 @@ export const ImageTile = ({
         image={src}
         alt={alt}
         loading="lazy"
+        // The browser's own image drag would hijack panning a zoomed image.
+        draggable={!zoomOnWheel}
         onError={handleError}
       />
     </TileMediaFrame>
