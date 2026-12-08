@@ -12,25 +12,28 @@
     />
     <style>
       /* Values are injected from src/shared/constants.ts by vite.config.ts. */
-      html[data-mui-color-scheme='light'] {
+      /* MUI keeps the attribute current, so this follows later mode changes. */
+      html[__COLOR_SCHEME_ATTRIBUTE__='light'] {
         background: __BACKGROUND_LIGHT__;
       }
-      html[data-mui-color-scheme='dark'] {
+      html[__COLOR_SCHEME_ATTRIBUTE__='dark'] {
         background: __BACKGROUND_DARK__;
       }
     </style>
     <script>
-      // Apply the stored/system color scheme before first paint. The key is
-      // injected from COLOR_MODE_STORAGE_KEY and passed to ThemeProvider.
+      // Apply the stored/default color scheme before first paint. The key,
+      // default and attribute are injected from COLOR_MODE_STORAGE_KEY,
+      // DEFAULT_COLOR_MODE and COLOR_SCHEME_ATTRIBUTE, which the theme also uses.
       try {
         var mode =
-          localStorage.getItem('__COLOR_MODE_STORAGE_KEY__') || 'system';
+          localStorage.getItem('__COLOR_MODE_STORAGE_KEY__') ||
+          '__DEFAULT_COLOR_MODE__';
         var dark =
           mode === 'dark' ||
           (mode === 'system' &&
             window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.setAttribute(
-          'data-mui-color-scheme',
+          '__COLOR_SCHEME_ATTRIBUTE__',
           dark ? 'dark' : 'light',
         );
       } catch (e) {}

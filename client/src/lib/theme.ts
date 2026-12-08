@@ -1,12 +1,15 @@
 import { createTheme } from '@mui/material/styles';
 
-import { COLOR_SCHEME_BACKGROUNDS } from '@/shared/constants';
+import {
+  COLOR_SCHEME_ATTRIBUTE,
+  COLOR_SCHEME_BACKGROUNDS,
+} from '@/shared/constants';
 
 const FONT_FAMILY = 'Inter, system-ui, sans-serif';
 const BORDER_RADIUS = 12;
 
 export const theme = createTheme({
-  cssVariables: { colorSchemeSelector: 'data' },
+  cssVariables: { colorSchemeSelector: COLOR_SCHEME_ATTRIBUTE },
   colorSchemes: {
     light: {
       palette: {
