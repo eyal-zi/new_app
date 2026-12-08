@@ -2,6 +2,8 @@ import { type Ref, useState } from 'react';
 
 import { ActionableImageTile } from '@/shared/components/actionable-image-tile/actionable-image-tile';
 import { type ImageTileFit } from '@/shared/components/image-tile/types';
+import { type ImageDownloadFormat } from '@/shared/constants';
+import { downloadFile } from '@/shared/utils/download-file';
 
 import { DEFAULT_EMPTY_MESSAGE, DEFAULT_GALLERY_GAP } from './consts';
 import { EmptyMessage, GalleryGrid, GalleryItem } from './image-gallery.styles';
@@ -27,6 +29,16 @@ export type ImageGalleryProps<T> = {
   deleteLabel?: string;
   /** Ref for an item's delete button, e.g. to move focus to it. */
   getDeleteButtonRef?: (item: T) => Ref<HTMLButtonElement>;
+  /**
+   * Shows a download button on each tile that saves its full-size image
+   * (`src`, not the thumbnail), like the lightbox's download button.
+   */
+  downloadable?: boolean;
+  /**
+   * Whether the tile controls (download, delete) only show on hover or focus.
+   * Defaults to `false`, so delete buttons stay visible without hover.
+   */
+  controlsOnHover?: boolean;
   /** Open a full-screen viewer when a tile is clicked. Defaults to `true`. */
   lightbox?: boolean;
   /** Space between tiles, in theme spacing units. Defaults to `1`. */
@@ -38,7 +50,12 @@ export type ImageGalleryProps<T> = {
   columns?: number;
   /** How images fill their tiles. `contain` never crops them. Defaults to `cover`. */
   fit?: ImageTileFit;
-  /** Zoom a tile's image with the scroll wheel while the pointer is over it. */
+  /**
+   * Zoom a tile's image with the scroll wheel while the pointer is over it,
+   * and drag it to pan while zoomed in; double-click resets the zoom. While a
+   * tile is zoomed, mouse clicks and drags on it don't count as clicks, so
+   * they don't open the lightbox (the keyboard still does).
+   */
   zoomOnWheel?: boolean;
   emptyMessage?: string;
   /** Accessible name for the gallery list. */
@@ -53,6 +70,8 @@ export const ImageGallery = <T,>({
   onDelete,
   deleteLabel,
   getDeleteButtonRef,
+  downloadable = false,
+  controlsOnHover = false,
   lightbox = true,
   gap = DEFAULT_GALLERY_GAP,
   columns,
@@ -105,6 +124,8 @@ export const ImageGallery = <T,>({
 
   const renderTile = (item: T, index: number) => {
     const image = getImage(item);
+    const download = (format?: ImageDownloadFormat) =>
+      downloadFile(image.src, { fallbackName: image.alt, format });
 
     return (
       <GalleryItem key={getId(item)} role="listitem">
@@ -115,9 +136,10 @@ export const ImageGallery = <T,>({
           fit={fit}
           zoomOnWheel={zoomOnWheel}
           onClick={isInteractive ? () => select(item, index) : undefined}
+          onDownload={downloadable ? download : undefined}
           onDelete={onDelete && (() => onDelete(item, index))}
           deleteLabel={deleteLabel}
-          controlsOnHover={false}
+          controlsOnHover={controlsOnHover}
           deleteButtonRef={getDeleteButtonRef?.(item)}
         />
       </GalleryItem>
