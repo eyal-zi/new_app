@@ -37,7 +37,7 @@ export const SESSION_STATUS_LABELS: Record<SessionStatus, string> = {
 
 export const SESSION_STATUS_COLORS: Record<
   SessionStatus,
-  'default' | 'info' | 'primary' | 'success' | 'error' | 'warning'
+  'info' | 'primary' | 'success' | 'error' | 'warning'
 > = {
   STARTED: 'info',
   RUNNING: 'primary',
