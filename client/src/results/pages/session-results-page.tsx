@@ -19,6 +19,7 @@ import { isHttpUrl } from '@/sessions/utils/is-http-url';
 import { SESSION_TYPES } from '@/shared/session-type-constants';
 import { ErrorState, LoadingState } from '@/shared/ui/states';
 
+import { BackToSessionsButton } from '../components/back-to-sessions-button';
 import { EvaluationResultsPage } from '../components/evaluation-results-page';
 import { InferenceResultsPage } from '../components/inference-results-page';
 import { RunningSession } from '../components/running-session';
@@ -33,6 +34,7 @@ import {
   REDIRECTING_MESSAGE,
   SESSION_CANCELED_MESSAGE,
 } from '../consts';
+import { useSessionsReturnSearch } from '../hooks/use-sessions-return-search';
 import { describeFailedStatus } from '../utils/describe-failed-status';
 import { isTerminalStatus } from '../utils/is-terminal-status';
 import { refetchWhileInProgress } from '../utils/refetch-while-in-progress';
@@ -62,7 +64,7 @@ const TrainingRedirect = ({ link }: { link: string }) => {
 };
 
 /** Fetches the session from the route and renders the results page for its type. */
-export const SessionResultsPage = () => {
+const SessionResults = () => {
   const { type = '', sessionId = '' } = useParams({ strict: false });
   const validType = isSessionType(type) ? type : SessionType.inference;
   const { data, isPending, isError, refetch } = useGetSession(
@@ -76,12 +78,13 @@ export const SessionResultsPage = () => {
     },
   );
   const navigate = useNavigate();
+  const sessionsSearch = useSessionsReturnSearch();
   const queryClient = useQueryClient();
   const cancellation = useDeleteSession({
     mutation: {
       onSuccess: () => {
         enqueueSnackbar(SESSION_CANCELED_MESSAGE, { variant: 'info' });
-        void navigate({ to: SESSIONS_PATH });
+        void navigate({ to: SESSIONS_PATH, search: sessionsSearch });
       },
       // Most likely the session ended before the cancel went through.
       onError: () =>
@@ -153,3 +156,10 @@ export const SessionResultsPage = () => {
 
   return <InferenceResultsPage selections={toSelections(data)} />;
 };
+
+export const SessionResultsPage = () => (
+  <Stack spacing={2}>
+    <BackToSessionsButton />
+    <SessionResults />
+  </Stack>
+);

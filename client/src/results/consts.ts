@@ -77,6 +77,7 @@ export const ACTIVE_POLL_INTERVAL_MS = 3000;
 export const RUNNING_MESSAGE = 'Your session is running…';
 export const CANCEL_SESSION_LABEL = 'Cancel session';
 export const SESSION_CANCELED_MESSAGE = 'Session canceled';
+export const BACK_TO_SESSIONS_LABEL = 'Back to sessions';
 
 export const INFERENCE_RESULTS_TITLE = 'Inference results';
 export const INFERENCE_RESULTS_SUBTITLE =

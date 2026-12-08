@@ -4,6 +4,7 @@ import {
   createRouter,
   type ErrorComponentProps,
   redirect,
+  stripSearchParams,
 } from '@tanstack/react-router';
 
 import { LOGIN_CALLBACK_PATH, UNAUTHORIZED_PATH } from '@/core/auth/consts';
@@ -23,8 +24,11 @@ import {
   EVALUATION_RESULTS_ROUTE_PATH,
   RESULTS_ROUTE_PATH,
   SESSIONS_PATH,
+  SESSIONS_SEARCH_DEFAULTS,
 } from '@/sessions/consts';
 import { SessionsPage } from '@/sessions/pages/sessions-page';
+import type { SessionsSearch } from '@/sessions/types';
+import { validateSessionsSearch } from '@/sessions/utils/validate-sessions-search';
 import { SESSION_TYPE_PATHS } from '@/shared/session-type-constants';
 import { ErrorState } from '@/shared/ui/states';
 import { TrainingPage } from '@/training/pages/training-page';
@@ -83,6 +87,8 @@ const index = createRoute({
 const sessions = createRoute({
   getParentRoute: () => layoutRoute,
   path: SESSIONS_PATH,
+  validateSearch: validateSessionsSearch,
+  search: { middlewares: [stripSearchParams(SESSIONS_SEARCH_DEFAULTS)] },
   component: SessionsPage,
 });
 const training = createRoute({
@@ -136,5 +142,10 @@ export const router = createAppRouter();
 declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router;
+  }
+
+  interface HistoryState {
+    /** The sessions table's view when a results page was opened from it. */
+    sessionsSearch?: SessionsSearch;
   }
 }
