@@ -18,13 +18,6 @@ export const SKELETON_TILE_HEIGHT = 25;
 export const PROGRESS_MAX_WIDTH = 480;
 export const PROGRESS_DECIMALS = 3;
 
-/** Side inset of the results list on narrow screens, in theme spacing units. */
-export const RESULTS_LIST_INSET_NARROW = 4;
-/** Side inset of the results list from the `md` breakpoint up, in theme spacing units. */
-export const RESULTS_LIST_INSET = 16;
-/** Widest a result set's gallery grows, in theme spacing units. */
-export const RESULT_GALLERY_MAX_WIDTH = 125;
-
 /** Result fields shown as grid rows; titled by capitalizing the field name. */
 export const VARIATION_KEYS = ['variationa', 'variationb'] as const;
 
