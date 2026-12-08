@@ -43,6 +43,13 @@ export const UPLOAD_AREA_HEIGHT = 340;
 export const UPLOAD_AREA_MAX_WIDTH = 720;
 
 export const COLOR_MODE_STORAGE_KEY = 'color-mode';
+/** Used until the user picks a mode with the toggle. */
+export const DEFAULT_COLOR_MODE = 'dark';
+/**
+ * The <html> attribute holding the active scheme ("light" or "dark"). MUI
+ * updates it, and index.html sets it before first paint and styles by it.
+ */
+export const COLOR_SCHEME_ATTRIBUTE = 'data-mui-color-scheme';
 export const COLOR_SCHEME_BACKGROUNDS = {
   light: '#f6f7fb',
   dark: '#0f111a',

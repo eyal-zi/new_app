@@ -6,7 +6,9 @@ import { defineConfig, type Plugin } from 'vite';
 import {
   APP_NAME,
   COLOR_MODE_STORAGE_KEY,
+  COLOR_SCHEME_ATTRIBUTE,
   COLOR_SCHEME_BACKGROUNDS,
+  DEFAULT_COLOR_MODE,
 } from './src/shared/constants.ts';
 
 // Shares app constants with index.html: its title and inline script/styles.
@@ -16,6 +18,8 @@ const injectHtmlConstants = (): Plugin => ({
     html
       .replaceAll('__APP_NAME__', APP_NAME)
       .replaceAll('__COLOR_MODE_STORAGE_KEY__', COLOR_MODE_STORAGE_KEY)
+      .replaceAll('__DEFAULT_COLOR_MODE__', DEFAULT_COLOR_MODE)
+      .replaceAll('__COLOR_SCHEME_ATTRIBUTE__', COLOR_SCHEME_ATTRIBUTE)
       .replaceAll('__BACKGROUND_LIGHT__', COLOR_SCHEME_BACKGROUNDS.light)
       .replaceAll('__BACKGROUND_DARK__', COLOR_SCHEME_BACKGROUNDS.dark),
 });
