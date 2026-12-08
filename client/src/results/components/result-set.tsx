@@ -13,7 +13,6 @@ import {
 import type { ResultImage, ResultSet as ResultSetData } from '../types';
 import {
   CancelButton,
-  GalleryFrame,
   ResultSetRoot,
   RunningBar,
   SkeletonGrid,
@@ -87,17 +86,15 @@ export const ResultSet = ({ set, onCancel, cancelingIds }: ResultSetProps) => {
   return (
     <ResultSetRoot aria-label={set.title}>
       {heading}
-      <GalleryFrame>
-        <ImageGallery
-          items={images}
-          getId={getImageId}
-          getImage={getGalleryImage}
-          label={set.title}
-          columns={RESULT_COLUMNS}
-          fit="contain"
-          zoomOnWheel
-        />
-      </GalleryFrame>
+      <ImageGallery
+        items={images}
+        getId={getImageId}
+        getImage={getGalleryImage}
+        label={set.title}
+        columns={RESULT_COLUMNS}
+        fit="contain"
+        zoomOnWheel
+      />
     </ResultSetRoot>
   );
 };
