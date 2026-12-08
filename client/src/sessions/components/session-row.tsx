@@ -1,5 +1,9 @@
 import { Link, TableCell, TableRow } from '@mui/material';
-import { Link as RouterLink, type LinkProps } from '@tanstack/react-router';
+import {
+  Link as RouterLink,
+  type LinkProps,
+  useSearch,
+} from '@tanstack/react-router';
 
 import { SessionType } from '@/api/generated/model';
 
@@ -8,6 +12,7 @@ import {
   getResultsPath,
   NO_IMAGE_LABEL,
   SESSION_IMAGE_NAMES,
+  SESSIONS_ROUTE_ID,
 } from '../consts';
 import type {
   ImageOpener,
@@ -36,6 +41,9 @@ export const SessionRow = ({
     ? ['delete']
     : ['cancel'];
   const requestAction = (action: SessionAction) => onAction(session, action);
+  // Kept in history state, not the URL, so the results page can lead back to
+  // this exact view and the results link stays clean to share.
+  const sessionsSearch = useSearch({ from: SESSIONS_ROUTE_ID });
 
   return (
     <TableRow hover>
@@ -77,6 +85,7 @@ export const SessionRow = ({
         <Link
           component={RouterLink}
           to={getResultsPath(session.type, session.id) as LinkProps['to']}
+          state={{ sessionsSearch }}
         >
           Results
         </Link>

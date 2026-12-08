@@ -1,14 +1,17 @@
 import { SessionStatus, SessionType } from '@/api/generated/model';
 import { CancelIcon } from '@/assets/icons/cancel-icon';
 import { DeleteIcon } from '@/assets/icons/delete-icon';
+import { DEFAULT_TABLE_PAGE_SIZE } from '@/shared/constants';
 
 import type {
   ColumnFilter,
+  InfoSearchField,
   InfoVariationConfig,
   SessionAction,
   SessionActionConfig,
   SessionColumnId,
   SessionSearchField,
+  SessionsSearch,
 } from './types';
 
 // Keep in sync with MAX_SEARCH_LENGTH in api/src/sessions/sessions.constants.ts.
@@ -22,6 +25,24 @@ export const EVALUATION_RESULTS_ROUTE_PATH =
   `${SESSIONS_PATH}/${SessionType.evaluation}/results` as const;
 export const getResultsPath = (type: SessionType, id: string) =>
   `${SESSIONS_PATH}/${type}/${id}/results`;
+/** The sessions route sits under the pathless `layout` route. */
+export const SESSIONS_ROUTE_ID = `/layout${SESSIONS_PATH}` as const;
+
+/** The URL's page number is 1-based; the table's is 0-based. */
+export const FIRST_URL_PAGE = 1;
+
+export const DEFAULT_INFO_FIELD: InfoSearchField = 'variationa_detailsu_info';
+
+/** Search params equal to these are left out of the URL. */
+export const SESSIONS_SEARCH_DEFAULTS = {
+  page: FIRST_URL_PAGE,
+  pageSize: DEFAULT_TABLE_PAGE_SIZE,
+  session_id: '',
+  session_owner: '',
+  infoField: DEFAULT_INFO_FIELD,
+  infoProperty: '',
+  infoText: '',
+} as const satisfies SessionsSearch;
 
 export const TAG_FONT_SIZE = '1rem';
 

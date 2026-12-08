@@ -8,6 +8,7 @@ import { getGetSessionQueryKey, useDeleteSession } from '@/api/generated/api';
 import { SessionType } from '@/api/generated/model';
 import { ErrorState } from '@/shared/ui/states';
 
+import { BackToSessionsButton } from '../components/back-to-sessions-button';
 import { EvaluationResultsPage } from '../components/evaluation-results-page';
 import {
   NO_SESSIONS_MESSAGE,
@@ -66,11 +67,17 @@ export const EvaluationSessionsResultsPage = () => {
   };
 
   if (ids.length === 0) {
-    return <ErrorState message={NO_SESSIONS_MESSAGE} />;
+    return (
+      <Stack spacing={2}>
+        <BackToSessionsButton />
+        <ErrorState message={NO_SESSIONS_MESSAGE} />
+      </Stack>
+    );
   }
 
   return (
     <Stack spacing={2}>
+      <BackToSessionsButton />
       {problems.map((problem) => (
         <ErrorState key={problem} message={problem} />
       ))}
