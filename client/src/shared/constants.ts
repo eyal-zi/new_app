@@ -35,6 +35,10 @@ export const PNG_ACCEPT: Accept = { [PNG_MIME_TYPE]: ['.png'] };
 export const IMAGE_ACCEPT: Accept = { ...JPEG_ACCEPT, ...PNG_ACCEPT };
 export const IMAGE_ACCEPT_DESCRIPTION = 'JPEG or PNG';
 
+/** Larger images need the user's approval. Applies in either orientation. */
+export const MAX_IMAGE_LONG_SIDE = 4080;
+export const MAX_IMAGE_SHORT_SIDE = 3060;
+
 /**
  * The standard footprint of an upload area, in px: a dropzone, or the preview
  * that takes its place. Shared so every upload control lines up.
