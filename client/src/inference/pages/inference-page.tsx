@@ -8,12 +8,14 @@ import { SessionType } from '@/api/generated/model';
 import { RESULTS_ROUTE_PATH } from '@/sessions/consts';
 import { CompareSummaryStep } from '@/shared/components/compare-summary-step/compare-summary-step';
 import { ImagePickersStep } from '@/shared/components/image-pickers-step/image-pickers-step';
+import { OversizedImageDialog } from '@/shared/components/oversized-image-dialog/oversized-image-dialog';
 import { PageLayout } from '@/shared/components/page-layout/page-layout';
 import type { Selection } from '@/shared/components/selection-list/types';
 import { Steps } from '@/shared/components/steps/steps';
 import type { StepItem } from '@/shared/components/steps/types';
 import { UPLOAD_REQUEST_TIMEOUT_MS } from '@/shared/constants';
 import { useDraft } from '@/shared/hooks/use-draft';
+import { useOversizedImageApproval } from '@/shared/hooks/use-oversized-image-approval';
 import { useSessionOwner } from '@/shared/hooks/use-session-owner';
 import { useSessionSubmission } from '@/shared/hooks/use-session-submission';
 import { SESSION_TYPE_LABELS } from '@/shared/session-type-constants';
@@ -38,6 +40,11 @@ export const InferencePage = () => {
     resetDraft,
     deleteDraft,
   } = useDraft(SessionType.inference, EMPTY_INFERENCE_DRAFT);
+
+  const { pendingImage, pickFile, approve, dismiss } =
+    useOversizedImageApproval<'variationaFile' | 'variationbFile'>(
+      (field, file) => updateDraft({ [field]: file }),
+    );
 
   const owner = useSessionOwner();
   const navigate = useNavigate();
@@ -101,12 +108,12 @@ export const InferencePage = () => {
             {
               ...VARIATIONA_FILE_PICKER,
               value: variationaFile,
-              onChange: (file) => updateDraft({ variationaFile: file }),
+              onChange: (file) => pickFile('variationaFile', file),
             },
             {
               ...VARIATIONB_FILE_PICKER,
               value: variationbFile,
-              onChange: (file) => updateDraft({ variationbFile: file }),
+              onChange: (file) => pickFile('variationbFile', file),
             },
           ]}
         />
@@ -155,6 +162,11 @@ export const InferencePage = () => {
         canCancel={hasDraft}
         isFinishing={isSubmitting}
         labels={INFERENCE_STEPS_LABELS}
+      />
+      <OversizedImageDialog
+        image={pendingImage}
+        onApprove={approve}
+        onDismiss={dismiss}
       />
     </PageLayout>
   );
