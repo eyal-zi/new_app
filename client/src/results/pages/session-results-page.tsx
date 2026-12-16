@@ -1,8 +1,7 @@
-import { Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from '@tanstack/react-router';
 import { enqueueSnackbar } from 'notistack';
-import { useEffect } from 'react';
 
 import {
   getGetSessionQueryKey,
@@ -15,7 +14,6 @@ import {
   isEvaluationSession,
   isTrainingSession,
 } from '@/sessions/utils/get-session-type';
-import { isHttpUrl } from '@/sessions/utils/is-http-url';
 import { SESSION_TYPES } from '@/shared/session-type-constants';
 import { ErrorState, LoadingState } from '@/shared/ui/states';
 
@@ -23,15 +21,15 @@ import { BackToSessionsButton } from '../components/back-to-sessions-button';
 import { EvaluationResultsPage } from '../components/evaluation-results-page';
 import { InferenceResultsPage } from '../components/inference-results-page';
 import { RunningSession } from '../components/running-session';
+import { TrainingResultsPage } from '../components/training-results-page';
 import {
   FAILED_STATUSES,
   getFailedSessionMessage,
   getUnknownTypeMessage,
-  INVALID_RESULTS_LINK_MESSAGE,
   LOAD_SESSION_ERROR_MESSAGE,
   NO_EVALUATED_IMAGE_MESSAGE,
   NO_INFERENCE_RESULTS_MESSAGE,
-  REDIRECTING_MESSAGE,
+  NO_TRAINING_RESULTS_MESSAGE,
   SESSION_CANCELED_MESSAGE,
 } from '../consts';
 import { useSessionsReturnSearch } from '../hooks/use-sessions-return-search';
@@ -43,25 +41,6 @@ import { toSelections } from '../utils/to-selection';
 
 const isSessionType = (value: string): value is SessionType =>
   (SESSION_TYPES as readonly string[]).includes(value);
-
-const TrainingRedirect = ({ link }: { link: string }) => {
-  const isValid = isHttpUrl(link);
-
-  useEffect(() => {
-    if (isValid) {
-      window.location.replace(link);
-    }
-  }, [isValid, link]);
-
-  return isValid ? (
-    <Stack spacing={2} alignItems="center">
-      <LoadingState />
-      <Typography color="text.secondary">{REDIRECTING_MESSAGE}</Typography>
-    </Stack>
-  ) : (
-    <ErrorState message={INVALID_RESULTS_LINK_MESSAGE} />
-  );
-};
 
 /** Fetches the session from the route and renders the results page for its type. */
 const SessionResults = () => {
@@ -126,7 +105,7 @@ const SessionResults = () => {
     );
   }
 
-  // Before the training redirect: failed and canceled sessions have no results.
+  // Before the per-type results: failed and canceled sessions have no results.
   if (FAILED_STATUSES.includes(data.status)) {
     return (
       <ErrorState
@@ -136,7 +115,12 @@ const SessionResults = () => {
   }
 
   if (isTrainingSession(data)) {
-    return <TrainingRedirect link={data.s8_link} />;
+    // Sessions completed before run images were stored have none.
+    return data.run_images.length > 0 ? (
+      <TrainingResultsPage runs={data.run_images} />
+    ) : (
+      <ErrorState message={NO_TRAINING_RESULTS_MESSAGE} />
+    );
   }
 
   if (isEvaluationSession(data)) {

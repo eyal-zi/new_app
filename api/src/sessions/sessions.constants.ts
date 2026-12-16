@@ -58,6 +58,12 @@ export const MOCK_FILE_RESULT_STEP = 2;
 export const MOCK_RESULT_FILE_SIZE_PX = 200;
 export const MOCK_IMAGE_BASE_URL = 'https://picsum.photos/seed';
 export const MOCK_EVALUATED_IMAGE_SIZE_PX = 400;
+export const MOCK_RUN_COUNT = 3;
+export const MOCK_IMAGES_PER_RUN = 6;
+// Mock image numbers go up by this much, so they pass 10 and exercise numeric
+// (rather than alphabetical) ordering.
+export const MOCK_RUN_IMAGE_NUMBER_STEP = 5;
+export const MOCK_RUN_IMAGE_SIZE_PX = 400;
 export const COMPLETED_STATUS = SESSION_STATUSES[2];
 export const CANCELED_STATUS = SESSION_STATUSES[4];
 export const CANCELED_LOGS = 'Session was canceled';
