@@ -109,10 +109,7 @@ export const getUnknownTypeMessage = (type: string) =>
   `Unknown session type "${type}".`;
 export const getFailedSessionMessage = (description: string) =>
   `This session ${description}.`;
-export const NO_TRAINING_RESULTS_MESSAGE =
-  'No results are available for this session.';
-export const NO_INFERENCE_RESULTS_MESSAGE =
-  'No results are available for this session.';
+export const NO_RESULTS_MESSAGE = 'No results are available for this session.';
 export const NO_EVALUATED_IMAGE_MESSAGE =
   'The evaluated image is not available for this session.';
 export const getLoadProblem = (id: string) => `Couldn't load session ${id}.`;

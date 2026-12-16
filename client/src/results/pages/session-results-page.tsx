@@ -28,8 +28,7 @@ import {
   getUnknownTypeMessage,
   LOAD_SESSION_ERROR_MESSAGE,
   NO_EVALUATED_IMAGE_MESSAGE,
-  NO_INFERENCE_RESULTS_MESSAGE,
-  NO_TRAINING_RESULTS_MESSAGE,
+  NO_RESULTS_MESSAGE,
   SESSION_CANCELED_MESSAGE,
 } from '../consts';
 import { useSessionsReturnSearch } from '../hooks/use-sessions-return-search';
@@ -119,7 +118,7 @@ const SessionResults = () => {
     return data.run_images.length > 0 ? (
       <TrainingResultsPage runs={data.run_images} />
     ) : (
-      <ErrorState message={NO_TRAINING_RESULTS_MESSAGE} />
+      <ErrorState message={NO_RESULTS_MESSAGE} />
     );
   }
 
@@ -135,7 +134,7 @@ const SessionResults = () => {
 
   // Sessions completed before recommendations were stored have none.
   if (data.recommendations.length === 0) {
-    return <ErrorState message={NO_INFERENCE_RESULTS_MESSAGE} />;
+    return <ErrorState message={NO_RESULTS_MESSAGE} />;
   }
 
   return <InferenceResultsPage selections={toSelections(data)} />;
