@@ -23,6 +23,8 @@ export * from './recommendationResultDto';
 export * from './recommendationResultDtoType';
 export * from './recommendationsDto';
 export * from './recommendationsDtoResults';
+export * from './runImageDto';
+export * from './runImagesDto';
 export * from './sessionFilterSchemaDto';
 export * from './sessionFilterType';
 export * from './sessionSearchValuesDto';

@@ -48,6 +48,11 @@ export type ImageGalleryProps<T> = {
    * than the minimum width. Defaults to as many as fit.
    */
   columns?: number;
+  /**
+   * Lays the tiles out in one horizontally scrollable row, each this wide, in
+   * theme spacing units. Takes precedence over `columns`.
+   */
+  rowTileWidth?: number;
   /** How images fill their tiles. `contain` never crops them. Defaults to `cover`. */
   fit?: ImageTileFit;
   /**
@@ -75,6 +80,7 @@ export const ImageGallery = <T,>({
   lightbox = true,
   gap = DEFAULT_GALLERY_GAP,
   columns,
+  rowTileWidth,
   fit,
   zoomOnWheel,
   emptyMessage = DEFAULT_EMPTY_MESSAGE,
@@ -148,7 +154,13 @@ export const ImageGallery = <T,>({
 
   return (
     <>
-      <GalleryGrid role="list" aria-label={label} gap={gap} columns={columns}>
+      <GalleryGrid
+        role="list"
+        aria-label={label}
+        gap={gap}
+        columns={columns}
+        rowTileWidth={rowTileWidth}
+      >
         {items.map(renderTile)}
       </GalleryGrid>
       {lightbox && activeItem && (

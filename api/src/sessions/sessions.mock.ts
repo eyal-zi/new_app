@@ -7,13 +7,18 @@ import {
   MOCK_EXTRA_RESULT_KEY_STEP,
   MOCK_FILE_RESULT_STEP,
   MOCK_IMAGE_BASE_URL,
+  MOCK_IMAGES_PER_RUN,
   MOCK_RESULT_FILE_SIZE_PX,
   MOCK_RESULT_KEYS,
+  MOCK_RUN_COUNT,
+  MOCK_RUN_IMAGE_NUMBER_STEP,
+  MOCK_RUN_IMAGE_SIZE_PX,
   MOCK_SCORE_DECIMALS,
   type SESSION_TYPES,
 } from './sessions.constants.js';
 import type {
   SessionRecommendationResult,
+  SessionRunImages,
   sessions,
 } from './sessions.schema.js';
 
@@ -21,6 +26,24 @@ const mockImage = (seed: string, size: number) =>
   `${MOCK_IMAGE_BASE_URL}/${seed}/${size}/${size}`;
 
 const mockScore = () => Math.random().toFixed(MOCK_SCORE_DECIMALS);
+
+const mockRunImages = (id: string): SessionRunImages[] =>
+  Array.from({ length: MOCK_RUN_COUNT }, (_, runIndex) => {
+    const runId = `${id}-run-${runIndex + 1}`;
+
+    return {
+      run_id: runId,
+      run_name: `Run ${runIndex + 1}`,
+      images: Array.from({ length: MOCK_IMAGES_PER_RUN }, (__, imageIndex) => {
+        const name = `${(imageIndex + 1) * MOCK_RUN_IMAGE_NUMBER_STEP}-${runId}`;
+
+        return {
+          image_name: name,
+          url: mockImage(name, MOCK_RUN_IMAGE_SIZE_PX),
+        };
+      }),
+    };
+  });
 
 // Generates the results a real worker would produce for a finished session.
 export const buildMockResults = (
@@ -98,6 +121,6 @@ export const buildMockResults = (
     }
 
     case 'training':
-      return { ...base, progress: MAX_PROGRESS };
+      return { ...base, progress: MAX_PROGRESS, runImages: mockRunImages(id) };
   }
 };

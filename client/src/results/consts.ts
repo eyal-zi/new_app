@@ -72,6 +72,20 @@ export const CANCEL_SESSION_LABEL = 'Cancel session';
 export const SESSION_CANCELED_MESSAGE = 'Session canceled';
 export const BACK_TO_SESSIONS_LABEL = 'Back to sessions';
 
+export const TRAINING_RESULTS_TITLE = 'Training results';
+export const TRAINING_RESULTS_SUBTITLE =
+  'Expand a run to see its latest image, or view all of its images in order.';
+/** Captures the leading number of a run image name like `12-someId`. */
+export const RUN_IMAGE_NUMBER_PATTERN = /^(\d+)-/;
+/** Sort value of an image whose name has no number: before all numbered ones. */
+export const UNNUMBERED_RUN_IMAGE = -1;
+/** Tile widths, in theme spacing units. */
+export const RUN_LATEST_IMAGE_WIDTH = 50;
+export const RUN_ALL_IMAGES_WIDTH = 40;
+export const SHOW_LATEST_IMAGE_LABEL = 'Show latest only';
+export const getViewAllImagesLabel = (count: number) => `View all (${count})`;
+export const NO_RUN_IMAGES_MESSAGE = 'This run has no images.';
+
 export const INFERENCE_RESULTS_TITLE = 'Inference results';
 export const INFERENCE_RESULTS_SUBTITLE =
   'Expand a selection to compare its images. Ctrl/Cmd + click an image, or use its checkbox, to select it.';
@@ -91,15 +105,11 @@ export const getScoreLabel = (score: string) => `Score ${score}`;
 
 export const NO_SESSIONS_MESSAGE = 'No sessions selected.';
 export const LOAD_SESSION_ERROR_MESSAGE = "Couldn't load the session.";
-export const INVALID_RESULTS_LINK_MESSAGE =
-  'This session has an invalid results link.';
-export const REDIRECTING_MESSAGE = 'Redirecting to the training results…';
 export const getUnknownTypeMessage = (type: string) =>
   `Unknown session type "${type}".`;
 export const getFailedSessionMessage = (description: string) =>
   `This session ${description}.`;
-export const NO_INFERENCE_RESULTS_MESSAGE =
-  'No results are available for this session.';
+export const NO_RESULTS_MESSAGE = 'No results are available for this session.';
 export const NO_EVALUATED_IMAGE_MESSAGE =
   'The evaluated image is not available for this session.';
 export const getLoadProblem = (id: string) => `Couldn't load session ${id}.`;

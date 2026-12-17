@@ -121,6 +121,10 @@ const createTypeSpecificFields = (
           random() < NULL_TRAINING_TYPE_CHANCE ? null : pick(TRAINING_TYPES),
         s8Link: `https://s8.example.com/training/${id}`,
         progress: random() < NULL_PROGRESS_CHANCE ? null : progressFor(status),
+        runImages:
+          status === COMPLETED_STATUS
+            ? buildMockResults(type, id).runImages
+            : null,
       };
     case 'evaluation':
       return status === COMPLETED_STATUS ? buildMockResults(type, id) : {};

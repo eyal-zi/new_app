@@ -159,6 +159,24 @@ export class InferenceSessionDto extends SessionDto {
   @ApiProperty({ type: [String] }) statistics!: string[];
 }
 
+export class RunImageDto {
+  @ApiProperty({
+    description: 'Formatted like "{number}-someId"',
+    example: '12-a1b2c3',
+  })
+  image_name!: string;
+
+  @ApiProperty() url!: string;
+}
+
+export class RunImagesDto {
+  @ApiProperty() run_id!: string;
+
+  @ApiProperty() run_name!: string;
+
+  @ApiProperty({ type: [RunImageDto] }) images!: RunImageDto[];
+}
+
 export class TrainingSessionDto extends SessionDto {
   @ApiProperty({ type: String, nullable: true })
   training_type!: string | null;
@@ -173,6 +191,12 @@ export class TrainingSessionDto extends SessionDto {
     description: 'In percents, from 0 to 100',
   })
   progress?: number | null;
+
+  @ApiProperty({
+    type: [RunImagesDto],
+    description: 'The images produced by each run of the training.',
+  })
+  run_images!: RunImagesDto[];
 }
 
 export class EvaluationSessionDto extends SessionDto {

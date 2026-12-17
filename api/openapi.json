@@ -696,6 +696,45 @@
           "statistics"
         ]
       },
+      "RunImageDto": {
+        "type": "object",
+        "properties": {
+          "image_name": {
+            "type": "string",
+            "description": "Formatted like \"{number}-someId\"",
+            "example": "12-a1b2c3"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "image_name",
+          "url"
+        ]
+      },
+      "RunImagesDto": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string"
+          },
+          "run_name": {
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RunImageDto"
+            }
+          }
+        },
+        "required": [
+          "run_id",
+          "run_name",
+          "images"
+        ]
+      },
       "TrainingSessionDto": {
         "type": "object",
         "properties": {
@@ -764,6 +803,13 @@
             "minimum": 0,
             "maximum": 100,
             "description": "In percents, from 0 to 100"
+          },
+          "run_images": {
+            "description": "The images produced by each run of the training.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RunImagesDto"
+            }
           }
         },
         "required": [
@@ -779,7 +825,8 @@
           "variationa_detailsu_info",
           "variationb_detailsu_info",
           "training_type",
-          "s8_link"
+          "s8_link",
+          "run_images"
         ]
       },
       "EvaluationSessionDto": {

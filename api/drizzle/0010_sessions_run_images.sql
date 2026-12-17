@@ -1,0 +1,1 @@
+ALTER TABLE "sessions" ADD COLUMN "run_images" jsonb;

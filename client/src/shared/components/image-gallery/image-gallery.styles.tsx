@@ -3,11 +3,30 @@ import { styled } from '@mui/material/styles';
 
 import { GALLERY_TILE_ASPECT_RATIO, GALLERY_TILE_MIN_WIDTH } from './consts';
 
-type GalleryGridProps = { gap: number; columns?: number };
+type GalleryGridProps = {
+  gap: number;
+  columns?: number;
+  rowTileWidth?: number;
+};
 
 export const GalleryGrid = styled(Box, {
-  shouldForwardProp: (prop) => prop !== 'gap' && prop !== 'columns',
-})<GalleryGridProps>(({ theme, gap, columns }) => {
+  shouldForwardProp: (prop) =>
+    prop !== 'gap' && prop !== 'columns' && prop !== 'rowTileWidth',
+})<GalleryGridProps>(({ theme, gap, columns, rowTileWidth }) => {
+  if (rowTileWidth !== undefined) {
+    return {
+      display: 'grid',
+      gridAutoFlow: 'column',
+      gridAutoColumns: `min(${theme.spacing(rowTileWidth)}, 100%)`,
+      // `safe` falls back to start when the row overflows, so the first tiles stay reachable.
+      justifyContent: 'safe center',
+      overflowX: 'auto',
+      gap: theme.spacing(gap),
+      // Keeps the scrollbar off the tiles.
+      paddingBottom: theme.spacing(gap),
+    };
+  }
+
   const minWidth = theme.spacing(GALLERY_TILE_MIN_WIDTH);
   // `columns` is a maximum: tiles never get narrower than the minimum width,
   // so narrow screens drop columns instead of squeezing the tiles.

@@ -4,6 +4,7 @@
  * API
  * OpenAPI spec version: 1.0
  */
+import type { RunImagesDto } from './runImagesDto';
 import type { SessionStatus } from './sessionStatus';
 import type { TrainingSessionDtoVariationaDetailsuInfo } from './trainingSessionDtoVariationaDetailsuInfo';
 import type { TrainingSessionDtoVariationbDetailsuInfo } from './trainingSessionDtoVariationbDetailsuInfo';
@@ -41,4 +42,6 @@ export interface TrainingSessionDto {
      * @nullable
      */
   progress?: number | null;
+  /** The images produced by each run of the training. */
+  run_images: RunImagesDto[];
 }

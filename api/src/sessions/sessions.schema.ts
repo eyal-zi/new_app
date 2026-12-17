@@ -25,6 +25,11 @@ export type SessionRecommendations = {
   results: Record<string, SessionRecommendationResult>;
   status: string;
 };
+export type SessionRunImages = {
+  run_id: string;
+  run_name: string;
+  images: { image_name: string; url: string }[];
+};
 
 export const sessions = pgTable(
   'sessions',
@@ -58,6 +63,7 @@ export const sessions = pgTable(
     s8Link: text('s8_link'),
     // A fraction from 0 to 1.
     progress: doublePrecision('progress'),
+    runImages: jsonb('run_images').$type<SessionRunImages[]>(),
     // Evaluation-only
     evaluatedImageUrl: text('evaluated_image_url'),
   },
