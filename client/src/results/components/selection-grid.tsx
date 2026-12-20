@@ -19,8 +19,8 @@ import {
   GridScroller,
   MoreColumnsIndicator,
   RowTitle,
-  ToggleRow,
 } from './selection-grid.styles';
+import { ToggleRow } from './toggle-row.styles';
 
 type SelectionGridProps = {
   selectionId: string;

@@ -1,11 +1,14 @@
 import type { RunImageDto } from '@/api/generated/model';
 
-import { RUN_IMAGE_NUMBER_PATTERN, UNNUMBERED_RUN_IMAGE } from '../consts';
+import {
+  RUN_IMAGE_NUMBER_PATTERN,
+  UNNUMBERED_RUN_IMAGE_ORDER,
+} from '../consts';
 
-const getImageNumber = ({ image_name }: RunImageDto) => {
+const getImageOrder = ({ image_name }: RunImageDto) => {
   const match = RUN_IMAGE_NUMBER_PATTERN.exec(image_name);
 
-  return match ? Number(match[1]) : UNNUMBERED_RUN_IMAGE;
+  return match ? Number(match[1]) : UNNUMBERED_RUN_IMAGE_ORDER;
 };
 
 /**
@@ -14,4 +17,4 @@ const getImageNumber = ({ image_name }: RunImageDto) => {
  * after `10-a`. Names without a number go first.
  */
 export const sortRunImages = (images: readonly RunImageDto[]) =>
-  [...images].sort((a, b) => getImageNumber(a) - getImageNumber(b));
+  [...images].sort((a, b) => getImageOrder(a) - getImageOrder(b));

@@ -1,32 +1,17 @@
 import { Box, Typography } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
-import { GALLERY_TILE_ASPECT_RATIO, GALLERY_TILE_MIN_WIDTH } from './consts';
+import {
+  GALLERY_ROW_PADDING,
+  GALLERY_TILE_ASPECT_RATIO,
+  GALLERY_TILE_MIN_WIDTH,
+} from './consts';
 
-type GalleryGridProps = {
-  gap: number;
-  columns?: number;
-  rowTileWidth?: number;
-};
+type GalleryGridProps = { gap: number; columns?: number };
 
 export const GalleryGrid = styled(Box, {
-  shouldForwardProp: (prop) =>
-    prop !== 'gap' && prop !== 'columns' && prop !== 'rowTileWidth',
-})<GalleryGridProps>(({ theme, gap, columns, rowTileWidth }) => {
-  if (rowTileWidth !== undefined) {
-    return {
-      display: 'grid',
-      gridAutoFlow: 'column',
-      gridAutoColumns: `min(${theme.spacing(rowTileWidth)}, 100%)`,
-      // `safe` falls back to start when the row overflows, so the first tiles stay reachable.
-      justifyContent: 'safe center',
-      overflowX: 'auto',
-      gap: theme.spacing(gap),
-      // Keeps the scrollbar off the tiles.
-      paddingBottom: theme.spacing(gap),
-    };
-  }
-
+  shouldForwardProp: (prop) => prop !== 'gap' && prop !== 'columns',
+})<GalleryGridProps>(({ theme, gap, columns }) => {
   const minWidth = theme.spacing(GALLERY_TILE_MIN_WIDTH);
   // `columns` is a maximum: tiles never get narrower than the minimum width,
   // so narrow screens drop columns instead of squeezing the tiles.
@@ -47,6 +32,22 @@ export const GalleryGrid = styled(Box, {
     gap: theme.spacing(gap),
   };
 });
+
+type GalleryRowProps = { gap: number; tileWidth: number };
+
+/** A single row of fixed-width tiles that scrolls horizontally when they don't fit. */
+export const GalleryRow = styled(Box, {
+  shouldForwardProp: (prop) => prop !== 'gap' && prop !== 'tileWidth',
+})<GalleryRowProps>(({ theme, gap, tileWidth }) => ({
+  display: 'grid',
+  gridAutoFlow: 'column',
+  gridAutoColumns: `min(${theme.spacing(tileWidth)}, 100%)`,
+  // `safe` falls back to start when the row overflows, so the first tiles stay reachable.
+  justifyContent: 'safe center',
+  overflowX: 'auto',
+  gap: theme.spacing(gap),
+  padding: theme.spacing(GALLERY_ROW_PADDING),
+}));
 
 export const GalleryItem = styled(Box)({
   aspectRatio: GALLERY_TILE_ASPECT_RATIO,

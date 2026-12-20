@@ -42,12 +42,6 @@ export const MoreColumnsIndicator = styled(MoreHorizIcon, {
   color: (theme.vars ?? theme).palette.text.secondary,
 }));
 
-export const ToggleRow = styled('div')(({ theme }) => ({
-  display: 'flex',
-  justifyContent: 'flex-end',
-  marginTop: theme.spacing(1),
-}));
-
 export const ColumnTitle = styled(Typography)({ textAlign: 'center' });
 
 export const RowTitle = styled(Typography)(({ theme }) => ({

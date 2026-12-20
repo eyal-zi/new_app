@@ -6,7 +6,12 @@ import { type ImageDownloadFormat } from '@/shared/constants';
 import { downloadFile } from '@/shared/utils/download-file';
 
 import { DEFAULT_EMPTY_MESSAGE, DEFAULT_GALLERY_GAP } from './consts';
-import { EmptyMessage, GalleryGrid, GalleryItem } from './image-gallery.styles';
+import {
+  EmptyMessage,
+  GalleryGrid,
+  GalleryItem,
+  GalleryRow,
+} from './image-gallery.styles';
 import { ImageLightbox } from './image-lightbox/image-lightbox';
 import { type GalleryImage } from './types';
 
@@ -152,17 +157,20 @@ export const ImageGallery = <T,>({
     );
   };
 
+  const tiles = items.map(renderTile);
+  const listProps = { role: 'list', 'aria-label': label, gap };
+
   return (
     <>
-      <GalleryGrid
-        role="list"
-        aria-label={label}
-        gap={gap}
-        columns={columns}
-        rowTileWidth={rowTileWidth}
-      >
-        {items.map(renderTile)}
-      </GalleryGrid>
+      {rowTileWidth === undefined ? (
+        <GalleryGrid {...listProps} columns={columns}>
+          {tiles}
+        </GalleryGrid>
+      ) : (
+        <GalleryRow {...listProps} tileWidth={rowTileWidth}>
+          {tiles}
+        </GalleryRow>
+      )}
       {lightbox && activeItem && (
         <ImageLightbox
           open={isLightboxOpen}
