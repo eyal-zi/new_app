@@ -1,9 +1,9 @@
-import { LinearProgress } from '@mui/material';
+import { Box, LinearProgress } from '@mui/material';
 import { styled } from '@mui/material/styles';
 
 import { PROGRESS_MAX_WIDTH } from './consts';
 
-export const ResultsProgressRoot = styled('div')(({ theme }) => ({
+export const ResultsProgressRoot = styled(Box)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
   gap: theme.spacing(1),
