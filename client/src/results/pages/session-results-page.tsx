@@ -17,11 +17,11 @@ import {
 import { SESSION_TYPES } from '@/shared/session-type-constants';
 import { ErrorState, LoadingState } from '@/shared/ui/states';
 
-import { BackToSessionsButton } from '../components/back-to-sessions-button';
-import { EvaluationResultsPage } from '../components/evaluation-results-page';
-import { InferenceResultsPage } from '../components/inference-results-page';
-import { RunningSession } from '../components/running-session';
-import { TrainingResultsPage } from '../components/training-results-page';
+import { BackToSessionsButton } from '../components/back-to-sessions-button/back-to-sessions-button';
+import { EvaluationResultsPage } from '../components/evaluation-results-page/evaluation-results-page';
+import { InferenceResultsPage } from '../components/inference-results-page/inference-results-page';
+import { RunningSession } from '../components/running-session/running-session';
+import { TrainingResultsPage } from '../components/training-results-page/training-results-page';
 import {
   FAILED_STATUSES,
   getFailedSessionMessage,

@@ -10,12 +10,6 @@ export type ResultSet =
       evaluatedImageUrl: string;
     };
 
-export type ResultImage = {
-  id: 'variationa' | 'evaluated';
-  src: string;
-  alt: string;
-};
-
 /**
  * A grid cell: an image when the statistic type is `file`, a 0-1 score when it
  * is `score`, and `empty` when the result has no usable value.
