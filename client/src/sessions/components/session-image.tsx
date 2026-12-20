@@ -1,16 +1,14 @@
 import { type SyntheticEvent, useState } from 'react';
 
 import type { ImageOpener, ViewedImage } from '../types';
-import { IMAGE_THUMB_WIDTH_PX } from './session-image.consts';
+import { toApiUrl, toSizedUrl } from '../utils/image-url';
+import { IMAGE_PREVIEW_SIZE_PX, IMAGE_SIZE_PX } from './session-image.consts';
 import {
   PreviewImage,
   PreviewTooltip,
   Thumbnail,
   ThumbnailButton,
 } from './session-image.styles';
-
-const toThumbnailUrl = (url: string): string =>
-  `${url}${url.includes('?') ? '&' : '?'}w=${IMAGE_THUMB_WIDTH_PX}`;
 
 export const SessionImage = ({
   src,
@@ -19,7 +17,8 @@ export const SessionImage = ({
 }: ViewedImage & { onOpen: ImageOpener }) => {
   const [portrait, setPortrait] = useState(false);
 
-  const thumbSrc = toThumbnailUrl(src);
+  const thumbSrc = toSizedUrl(toApiUrl(src), IMAGE_SIZE_PX);
+  const previewSrc = toSizedUrl(src, IMAGE_PREVIEW_SIZE_PX);
 
   const handleLoad = (event: SyntheticEvent<HTMLImageElement>) => {
     const { naturalWidth, naturalHeight } = event.currentTarget;
@@ -28,7 +27,7 @@ export const SessionImage = ({
 
   return (
     <PreviewTooltip
-      title={<PreviewImage src={src} alt={alt} portrait={portrait} />}
+      title={<PreviewImage src={previewSrc} alt={alt} portrait={portrait} />}
       placement="top"
       disableInteractive
     >
