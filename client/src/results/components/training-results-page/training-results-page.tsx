@@ -1,9 +1,14 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 
 import type { RunImagesDto } from '@/api/generated/model';
 
 import { RunItem } from '../run-item/run-item';
 import { TRAINING_RESULTS_SUBTITLE, TRAINING_RESULTS_TITLE } from './consts';
+import {
+  RunList,
+  Subtitle,
+  TrainingResultsRoot,
+} from './training-results-page.styles';
 
 const renderRun = (run: RunImagesDto) => <RunItem key={run.run_id} run={run} />;
 
@@ -13,13 +18,11 @@ export const TrainingResultsPage = ({
 }: {
   runs: readonly RunImagesDto[];
 }) => (
-  <Stack spacing={3}>
+  <TrainingResultsRoot>
     <Box>
       <Typography variant="h4">{TRAINING_RESULTS_TITLE}</Typography>
-      <Typography color="text.secondary">
-        {TRAINING_RESULTS_SUBTITLE}
-      </Typography>
+      <Subtitle>{TRAINING_RESULTS_SUBTITLE}</Subtitle>
     </Box>
-    <Stack spacing={1}>{runs.map(renderRun)}</Stack>
-  </Stack>
+    <RunList>{runs.map(renderRun)}</RunList>
+  </TrainingResultsRoot>
 );
