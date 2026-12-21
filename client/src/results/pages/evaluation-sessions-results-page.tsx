@@ -8,8 +8,8 @@ import { getGetSessionQueryKey, useDeleteSession } from '@/api/generated/api';
 import { SessionType } from '@/api/generated/model';
 import { ErrorState } from '@/shared/ui/states';
 
-import { BackToSessionsButton } from '../components/back-to-sessions-button';
-import { EvaluationResultsPage } from '../components/evaluation-results-page';
+import { BackToSessionsButton } from '../components/back-to-sessions-button/back-to-sessions-button';
+import { EvaluationResultsPage } from '../components/evaluation-results-page/evaluation-results-page';
 import {
   NO_SESSIONS_MESSAGE,
   SESSION_CANCELED_MESSAGE,

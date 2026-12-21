@@ -6,7 +6,12 @@ import { type ImageDownloadFormat } from '@/shared/constants';
 import { downloadFile } from '@/shared/utils/download-file';
 
 import { DEFAULT_EMPTY_MESSAGE, DEFAULT_GALLERY_GAP } from './consts';
-import { EmptyMessage, GalleryGrid, GalleryItem } from './image-gallery.styles';
+import {
+  EmptyMessage,
+  GalleryGrid,
+  GalleryItem,
+  GalleryRow,
+} from './image-gallery.styles';
 import { ImageLightbox } from './image-lightbox/image-lightbox';
 import { type GalleryImage } from './types';
 
@@ -48,6 +53,11 @@ export type ImageGalleryProps<T> = {
    * than the minimum width. Defaults to as many as fit.
    */
   columns?: number;
+  /**
+   * Lays the tiles out in one horizontally scrollable row, each this wide, in
+   * theme spacing units. Takes precedence over `columns`.
+   */
+  rowTileWidth?: number;
   /** How images fill their tiles. `contain` never crops them. Defaults to `cover`. */
   fit?: ImageTileFit;
   /**
@@ -75,6 +85,7 @@ export const ImageGallery = <T,>({
   lightbox = true,
   gap = DEFAULT_GALLERY_GAP,
   columns,
+  rowTileWidth,
   fit,
   zoomOnWheel,
   emptyMessage = DEFAULT_EMPTY_MESSAGE,
@@ -146,11 +157,20 @@ export const ImageGallery = <T,>({
     );
   };
 
+  const tiles = items.map(renderTile);
+  const listProps = { role: 'list', 'aria-label': label, gap };
+
   return (
     <>
-      <GalleryGrid role="list" aria-label={label} gap={gap} columns={columns}>
-        {items.map(renderTile)}
-      </GalleryGrid>
+      {rowTileWidth === undefined ? (
+        <GalleryGrid {...listProps} columns={columns}>
+          {tiles}
+        </GalleryGrid>
+      ) : (
+        <GalleryRow {...listProps} tileWidth={rowTileWidth}>
+          {tiles}
+        </GalleryRow>
+      )}
       {lightbox && activeItem && (
         <ImageLightbox
           open={isLightboxOpen}

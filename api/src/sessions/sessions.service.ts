@@ -94,6 +94,7 @@ const toSessionDetailsDto = (item: SessionRow): SessionDetailsDto => {
         training_type: item.trainingType,
         s8_link: item.s8Link ?? '',
         progress: item.progress === null ? null : toApiProgress(item.progress),
+        run_images: item.runImages ?? [],
       };
     default:
       return {
