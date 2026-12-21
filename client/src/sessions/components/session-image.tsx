@@ -1,7 +1,10 @@
 import { type SyntheticEvent, useState } from 'react';
 
 import type { ImageOpener, ViewedImage } from '../types';
-import { IMAGE_THUMB_WIDTH_PX } from './session-image.consts';
+import {
+  IMAGE_THUMB_WIDTH_PARAM,
+  IMAGE_THUMB_WIDTH_PX,
+} from './session-image.consts';
 import {
   PreviewImage,
   PreviewTooltip,
@@ -10,7 +13,7 @@ import {
 } from './session-image.styles';
 
 const toThumbnailUrl = (url: string): string =>
-  `${url}${url.includes('?') ? '&' : '?'}w=${IMAGE_THUMB_WIDTH_PX}`;
+  `${url}${url.includes('?') ? '&' : '?'}${IMAGE_THUMB_WIDTH_PARAM}=${IMAGE_THUMB_WIDTH_PX}`;
 
 export const SessionImage = ({
   src,
