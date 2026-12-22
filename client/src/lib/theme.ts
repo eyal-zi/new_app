@@ -8,6 +8,8 @@ import {
 
 const FONT_FAMILY = 'Inter, system-ui, sans-serif';
 const BORDER_RADIUS = 12;
+// MUI's default is 14; every typography variant scales relative to it.
+const BASE_FONT_SIZE = 16;
 
 // Each session type's signature color, shared by both color schemes.
 const SESSION_TYPE_PALETTE: Record<SessionType, string> = {
@@ -58,6 +60,7 @@ export const theme = createTheme({
   },
   typography: {
     fontFamily: FONT_FAMILY,
+    fontSize: BASE_FONT_SIZE,
     h6: { fontWeight: 600 },
     button: { textTransform: 'none', fontWeight: 600 },
   },

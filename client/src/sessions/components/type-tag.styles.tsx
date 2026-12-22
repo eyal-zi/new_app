@@ -3,7 +3,6 @@ import { styled } from '@mui/material/styles';
 
 import type { SessionType } from '@/api/generated/model';
 
-import { TAG_FONT_SIZE } from '../consts';
 import {
   TYPE_TAG_BORDER_ALPHA,
   TYPE_TAG_FILL_ALPHA,
@@ -24,7 +23,7 @@ export const TypeChip = styled(Chip, {
     color: accent,
     backgroundColor: withOpacity(accent, TYPE_TAG_FILL_ALPHA),
     border: `1px solid ${withOpacity(accent, TYPE_TAG_BORDER_ALPHA)}`,
-    fontSize: TAG_FONT_SIZE,
+    fontSize: theme.typography.body1.fontSize,
     fontWeight: TYPE_TAG_FONT_WEIGHT,
   };
 });
