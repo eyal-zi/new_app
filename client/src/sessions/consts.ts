@@ -44,8 +44,6 @@ export const SESSIONS_SEARCH_DEFAULTS = {
   infoText: '',
 } as const satisfies SessionsSearch;
 
-export const TAG_FONT_SIZE = '1rem';
-
 export const SESSION_STATUSES = Object.values(SessionStatus);
 
 export const SESSION_STATUS_LABELS: Record<SessionStatus, string> = {
