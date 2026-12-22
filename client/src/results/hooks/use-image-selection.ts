@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-import type { SelectedImage } from '../../../types';
+import type { SelectedImage } from '../types';
 
 /** Selection of images across the whole page, kept in selection order. */
 export const useImageSelection = () => {
