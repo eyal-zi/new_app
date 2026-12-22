@@ -6,14 +6,10 @@ import { type ImageDownloadFormat } from '@/shared/constants';
 import { downloadFile } from '@/shared/utils/download-file';
 
 import { DEFAULT_EMPTY_MESSAGE, DEFAULT_GALLERY_GAP } from './consts';
-import {
-  EmptyMessage,
-  GalleryGrid,
-  GalleryItem,
-  GalleryRow,
-} from './image-gallery.styles';
+import { EmptyMessage, GalleryGrid, GalleryItem } from './image-gallery.styles';
 import { ImageLightbox } from './image-lightbox/image-lightbox';
 import { type GalleryImage } from './types';
+import { VirtualGalleryRow } from './virtual-gallery-row/virtual-gallery-row';
 
 export type ImageGalleryProps<T> = {
   items: readonly T[];
@@ -55,7 +51,8 @@ export type ImageGalleryProps<T> = {
   columns?: number;
   /**
    * Lays the tiles out in one horizontally scrollable row, each this wide, in
-   * theme spacing units. Takes precedence over `columns`.
+   * theme spacing units. Takes precedence over `columns`. Only the tiles near
+   * the visible part of the row are rendered.
    */
   rowTileWidth?: number;
   /** How images fill their tiles. `contain` never crops them. Defaults to `cover`. */
@@ -139,37 +136,55 @@ export const ImageGallery = <T,>({
       downloadFile(image.src, { fallbackName: image.alt, format });
 
     return (
-      <GalleryItem key={getId(item)} role="listitem">
-        <ActionableImageTile
-          src={image.thumbnailSrc ?? image.src}
-          alt={image.alt}
-          caption={image.caption}
-          fit={fit}
-          zoomOnWheel={zoomOnWheel}
-          onClick={isInteractive ? () => select(item, index) : undefined}
-          onDownload={downloadable ? download : undefined}
-          onDelete={onDelete && (() => onDelete(item, index))}
-          deleteLabel={deleteLabel}
-          controlsOnHover={controlsOnHover}
-          deleteButtonRef={getDeleteButtonRef?.(item)}
-        />
-      </GalleryItem>
+      <ActionableImageTile
+        src={image.thumbnailSrc ?? image.src}
+        alt={image.alt}
+        caption={image.caption}
+        fit={fit}
+        zoomOnWheel={zoomOnWheel}
+        onClick={isInteractive ? () => select(item, index) : undefined}
+        onDownload={downloadable ? download : undefined}
+        onDelete={onDelete && (() => onDelete(item, index))}
+        deleteLabel={deleteLabel}
+        controlsOnHover={controlsOnHover}
+        deleteButtonRef={getDeleteButtonRef?.(item)}
+      />
     );
   };
 
-  const tiles = items.map(renderTile);
-  const listProps = { role: 'list', 'aria-label': label, gap };
+  const renderGridTile = (item: T, index: number) => (
+    <GalleryItem key={getId(item)} role="listitem">
+      {renderTile(item, index)}
+    </GalleryItem>
+  );
+
+  const renderRowTile = (index: number) => {
+    const item = items[index];
+
+    return item === undefined ? null : renderTile(item, index);
+  };
+
+  const getRowKey = (index: number) => {
+    const item = items[index];
+
+    return item === undefined ? String(index) : getId(item);
+  };
 
   return (
     <>
       {rowTileWidth === undefined ? (
-        <GalleryGrid {...listProps} columns={columns}>
-          {tiles}
+        <GalleryGrid role="list" aria-label={label} gap={gap} columns={columns}>
+          {items.map(renderGridTile)}
         </GalleryGrid>
       ) : (
-        <GalleryRow {...listProps} tileWidth={rowTileWidth}>
-          {tiles}
-        </GalleryRow>
+        <VirtualGalleryRow
+          count={items.length}
+          getKey={getRowKey}
+          renderTile={renderRowTile}
+          gap={gap}
+          tileWidth={rowTileWidth}
+          label={label}
+        />
       )}
       {lightbox && activeItem && (
         <ImageLightbox

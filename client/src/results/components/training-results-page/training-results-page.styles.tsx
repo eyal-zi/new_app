@@ -10,9 +10,3 @@ export const TrainingResultsRoot = styled(Box)(({ theme }) => ({
 export const Subtitle = styled(Typography)(({ theme }) => ({
   color: (theme.vars ?? theme).palette.text.secondary,
 }));
-
-export const RunList = styled(Box)(({ theme }) => ({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: theme.spacing(1),
-}));

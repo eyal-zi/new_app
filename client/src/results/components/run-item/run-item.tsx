@@ -1,5 +1,5 @@
 import { Box, Button } from '@mui/material';
-import { useId, useState } from 'react';
+import { useId } from 'react';
 
 import type { RunImageDto, RunImagesDto } from '@/api/generated/model';
 import { ImageGallery } from '@/shared/components/image-gallery/image-gallery';
@@ -22,18 +22,37 @@ const getGalleryImage = ({ image_name, url }: RunImageDto) => ({
   caption: image_name,
 });
 
-/** One run of a training session: its latest image, or all of them in order. */
-export const RunItem = ({ run }: { run: RunImagesDto }) => {
-  const [showAll, setShowAll] = useState(false);
+type RunItemProps = {
+  run: RunImagesDto;
+  expanded: boolean;
+  onToggleExpanded: () => void;
+  /** Whether all of the run's images show, rather than only the latest. */
+  showAll: boolean;
+  onToggleShowAll: () => void;
+};
+
+/**
+ * One run of a training session: its latest image, or all of them in order.
+ * Its state lives in the parent, since the run unmounts when scrolled away.
+ */
+export const RunItem = ({
+  run,
+  expanded,
+  onToggleExpanded,
+  showAll,
+  onToggleShowAll,
+}: RunItemProps) => {
   const galleryId = useId();
 
   const images = sortRunImages(run.images);
   const visibleImages = showAll ? images : images.slice(-1);
 
-  const toggleShowAll = () => setShowAll((current) => !current);
-
   return (
-    <ResultAccordion title={run.run_name}>
+    <ResultAccordion
+      title={run.run_name}
+      expanded={expanded}
+      onToggle={onToggleExpanded}
+    >
       <Box id={galleryId}>
         <ImageGallery
           items={visibleImages}
@@ -51,7 +70,7 @@ export const RunItem = ({ run }: { run: RunImagesDto }) => {
         <ToggleRow>
           <Button
             variant="outlined"
-            onClick={toggleShowAll}
+            onClick={onToggleShowAll}
             aria-expanded={showAll}
             aria-controls={galleryId}
           >
