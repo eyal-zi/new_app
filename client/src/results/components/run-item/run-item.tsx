@@ -16,7 +16,6 @@ import {
 } from './consts';
 import { sortRunImages } from './utils/sort-run-images';
 
-const getImageId = ({ image_name, url }: RunImageDto) => `${image_name}:${url}`;
 const getGalleryImage = ({ image_name, url }: RunImageDto) => ({
   src: url,
   alt: image_name,
@@ -38,14 +37,15 @@ export const RunItem = ({ run, selectedIds, onToggleImage }: RunItemProps) => {
   const visibleImages = showAll ? images : images.slice(-1);
 
   // Ids are scoped to the run, as image names are only unique within one.
-  const getSelectedImage = (item: RunImageDto): SelectedImage => ({
-    id: `${run.run_id}:${getImageId(item)}`,
-    src: item.url,
-    label: `${run.run_name} - ${item.image_name}`,
-  });
+  const getImageId = ({ image_name }: RunImageDto) =>
+    `${run.run_id}:${image_name}`;
 
   const toggleImage = (item: RunImageDto) =>
-    onToggleImage(getSelectedImage(item));
+    onToggleImage({
+      id: getImageId(item),
+      src: item.url,
+      label: `${run.run_name} - ${item.image_name}`,
+    });
 
   const toggleShowAll = () => setShowAll((current) => !current);
 
@@ -54,7 +54,7 @@ export const RunItem = ({ run, selectedIds, onToggleImage }: RunItemProps) => {
       <Box id={galleryId}>
         <ImageGallery
           items={visibleImages}
-          getId={(item) => getSelectedImage(item).id}
+          getId={getImageId}
           getImage={getGalleryImage}
           label={run.run_name}
           rowTileWidth={showAll ? RUN_ALL_IMAGES_WIDTH : RUN_LATEST_IMAGE_WIDTH}
