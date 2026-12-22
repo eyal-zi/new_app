@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import type { RunImageDto, RunImagesDto } from '@/api/generated/model';
 import { ImageGallery } from '@/shared/components/image-gallery/image-gallery';
 
+import type { SelectedImage } from '../../types';
 import { ResultAccordion } from '../result-accordion/result-accordion';
 import { ToggleRow } from '../toggle-row/toggle-row.styles';
 import {
@@ -22,13 +23,29 @@ const getGalleryImage = ({ image_name, url }: RunImageDto) => ({
   caption: image_name,
 });
 
+type RunItemProps = {
+  run: RunImagesDto;
+  selectedIds: ReadonlySet<string>;
+  onToggleImage: (image: SelectedImage) => void;
+};
+
 /** One run of a training session: its latest image, or all of them in order. */
-export const RunItem = ({ run }: { run: RunImagesDto }) => {
+export const RunItem = ({ run, selectedIds, onToggleImage }: RunItemProps) => {
   const [showAll, setShowAll] = useState(false);
   const galleryId = useId();
 
   const images = sortRunImages(run.images);
   const visibleImages = showAll ? images : images.slice(-1);
+
+  // Ids are scoped to the run, as image names are only unique within one.
+  const getSelectedImage = (item: RunImageDto): SelectedImage => ({
+    id: `${run.run_id}:${getImageId(item)}`,
+    src: item.url,
+    label: `${run.run_name} - ${item.image_name}`,
+  });
+
+  const toggleImage = (item: RunImageDto) =>
+    onToggleImage(getSelectedImage(item));
 
   const toggleShowAll = () => setShowAll((current) => !current);
 
@@ -37,12 +54,13 @@ export const RunItem = ({ run }: { run: RunImagesDto }) => {
       <Box id={galleryId}>
         <ImageGallery
           items={visibleImages}
-          getId={getImageId}
+          getId={(item) => getSelectedImage(item).id}
           getImage={getGalleryImage}
           label={run.run_name}
           rowTileWidth={showAll ? RUN_ALL_IMAGES_WIDTH : RUN_LATEST_IMAGE_WIDTH}
           fit="contain"
           downloadable
+          selection={{ selectedIds, onToggle: toggleImage }}
           controlsOnHover
           emptyMessage={NO_RUN_IMAGES_MESSAGE}
         />

@@ -44,6 +44,15 @@ export type ImageGalleryProps<T> = {
    * Defaults to `false`, so delete buttons stay visible without hover.
    */
   controlsOnHover?: boolean;
+  /**
+   * Adds a select checkbox to each tile (ctrl/cmd + click toggles it too).
+   * The caller owns the selection: `selectedIds` holds the `getId` of each
+   * selected item.
+   */
+  selection?: {
+    selectedIds: ReadonlySet<string>;
+    onToggle: (item: T) => void;
+  };
   /** Open a full-screen viewer when a tile is clicked. Defaults to `true`. */
   lightbox?: boolean;
   /** Space between tiles, in theme spacing units. Defaults to `1`. */
@@ -82,6 +91,7 @@ export const ImageGallery = <T,>({
   getDeleteButtonRef,
   downloadable = false,
   controlsOnHover = false,
+  selection,
   lightbox = true,
   gap = DEFAULT_GALLERY_GAP,
   columns,
@@ -148,6 +158,12 @@ export const ImageGallery = <T,>({
           zoomOnWheel={zoomOnWheel}
           onClick={isInteractive ? () => select(item, index) : undefined}
           onDownload={downloadable ? download : undefined}
+          selection={
+            selection && {
+              selected: selection.selectedIds.has(getId(item)),
+              onChange: () => selection.onToggle(item),
+            }
+          }
           onDelete={onDelete && (() => onDelete(item, index))}
           deleteLabel={deleteLabel}
           controlsOnHover={controlsOnHover}

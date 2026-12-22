@@ -1,12 +1,12 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
 
+import { useImageSelection } from '../../hooks/use-image-selection';
 import type { ResultSelection } from '../../types';
 import { CompareDialog } from '../compare-dialog/compare-dialog';
 import { SelectionBar } from '../selection-bar/selection-bar';
 import { SelectionItem } from '../selection-item/selection-item';
 import { INFERENCE_RESULTS_SUBTITLE, INFERENCE_RESULTS_TITLE } from './consts';
-import { useImageSelection } from './hooks/use-image-selection';
 
 /** Results of a completed inference session: one selection per statistic. */
 export const InferenceResultsPage = ({
