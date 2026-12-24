@@ -3,6 +3,7 @@ import { useId, useState } from 'react';
 
 import type { RunImageDto, RunImagesDto } from '@/api/generated/model';
 import { ImageGallery } from '@/shared/components/image-gallery/image-gallery';
+import { toThumbnailUrl } from '@/shared/utils/to-thumbnail-url';
 
 import type { SelectedImage } from '../../types';
 import { ResultAccordion } from '../result-accordion/result-accordion';
@@ -11,6 +12,7 @@ import {
   getViewAllImagesLabel,
   NO_RUN_IMAGES_MESSAGE,
   RUN_ALL_IMAGES_WIDTH,
+  RUN_IMAGE_THUMB_WIDTH_PX,
   RUN_LATEST_IMAGE_WIDTH,
   SHOW_LATEST_IMAGE_LABEL,
 } from './consts';
@@ -18,6 +20,7 @@ import { sortRunImages } from './utils/sort-run-images';
 
 const getGalleryImage = ({ image_name, url }: RunImageDto) => ({
   src: url,
+  thumbnailSrc: toThumbnailUrl(url, RUN_IMAGE_THUMB_WIDTH_PX),
   alt: image_name,
   caption: image_name,
 });
