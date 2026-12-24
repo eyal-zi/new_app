@@ -91,3 +91,6 @@ export const FORMAT_UNAVAILABLE_MESSAGE =
 
 /** The pathless route that wraps every signed-in page. */
 export const LAYOUT_ROUTE_ID = 'layout';
+
+/** Query param that asks the image server for a thumbnail of this width (px). */
+export const IMAGE_THUMB_WIDTH_PARAM = 'width';
